@@ -10,11 +10,17 @@
 
 ## 模型运行与资源账本
 
-已完成 `kernel-witness`：seeded 8×8 CUDA 矩阵乘法通过，独立检查者按文档执行验证，消耗约 0.000742 GPU 小时。真实训练和模型评测尚未开始。
+已完成 `kernel-witness`：seeded 8×8 CUDA 矩阵乘法通过，独立检查者按文档执行验证，消耗约 0.000742 GPU 小时。模型试跑及 E0 开发集评测已完成，数值与原始证据索引见 [experiments.json](../reports/experiments.json) 和 [runs.json](../artifacts/manifests/runs.json)。
 
 首次模型运行前纠正自动数据的无需工具分组：train 复制、dev 求和、test 比较；更新同一规范数据路径及校验值，不保留旧的未审核副本。旧数据未用于任何模型实验。
 
 汇总命令：`uv run --locked --extra train tool-lab report`。规范小型比较结果为 `reports/experiments.json`，原始证据索引为 `artifacts/manifests/runs.json`，不复制完整运行记录。
+
+## 首轮实测进展
+
+- `model-probe`：4 个最长 teacher-prefix 动作样本完成前反向、适配器保存重载；峰值约 4065.6MiB，局部输入吞吐约 1639.8 token/s。此探测仅覆盖实际任务长度（最长 598 token），不代表任意 2048 上下文均已测量。
+- `E0-dev`：72 条自动开发任务中成功 8 条；主要失败为跳过工具直接给出业务答案，以及非法格式。需要检查协议适配而不是预设基础模型没有工具能力。
+- 后续按固定提示词、无约束贪心解码、200000 输入 token 目标（1% 容差）、相同 LoRA 配置比较 E1/E2/E3；尚无正式结论。
 
 ## 单次运行模板
 

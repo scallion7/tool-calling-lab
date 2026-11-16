@@ -31,3 +31,5 @@ effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 
 
 - 首轮假设审查发现 5 个语义遗漏及 2 个不一致，记录见 SILENT_ASSUMPTION_SWEEP.json。已修正无工具骨架隔离、层内抽样归一化、completion token 目标归一化、禁止工具和重复调用统计；错误归因与恢复语义补入账本。资源账本改为紧凑引用，不复制 run.json。
 - 独立文档执行验证：环境同步、19 项测试及 seeded CUDA witness 均退出 0；首次模型运行前待复审。
+
+- F4 探测与 E0-dev：均退出 0；保存重载一致。E0-dev 8/72，尚未使用冻结测试；下一步候选池诊断及等 token 训练。规范小报告 reports/experiments.json，原始索引 artifacts/manifests/runs.json。

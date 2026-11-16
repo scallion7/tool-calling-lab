@@ -1,0 +1,93 @@
+{
+  "root": "/home/mxc/artifacts/tool-calling-lab",
+  "runs": [
+    {
+      "run_id": "kernel-witness",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/kernel-witness/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "258b535b1fe0b114b384d2c4b56426a25879491d0bbfb4237e5126f6d5c1f27b",
+          "bytes": 60
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "35110fb1b2c966b1e608b41fb06f31ac0232451ed505853df32922df5e9b69b9",
+          "bytes": 1145
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "2b1bcfafc0fe9ccfa8130560af262d837d2a261a9aa71b1646b06407bc3a1e84",
+          "bytes": 51
+        }
+      ]
+    },
+    {
+      "run_id": "model-probe",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/model-probe/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/README.md",
+          "sha256": "4174d84a0c30eedbf5e488d52c6086ffa4b009f632bf4011b1f2fd6702277b13",
+          "bytes": 5206
+        },
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "fc31dacc0c0bcb56478eae8e81ee35281fabcc1eb5d8c1066993fa42003ef094",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "6062fb74320e064a2fac76e302352d4a9bc288eb7d8129af05897393fdcdf1fb",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "ec879bd9d6a77bc9825c1a5b4aca0a0ca753693bfb799f4ce55031bbe18438ca",
+          "bytes": 514
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "e94ef342232111eb7ef5be24839a690ec033d2a63e0f634c95eac4d180693ca1",
+          "bytes": 1138
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "171787118a616f99f41f33586ef8628dfe95aa7c20d7e24444d12e869f6c6542",
+          "bytes": 333
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "fea8463b6a3d5686f21025eee9f2cb6b5a70f807fd885e753c876af5af23162d",
+          "bytes": 426
+        }
+      ]
+    },
+    {
+      "run_id": "E0-dev",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "238ce52cdff56b0286dab879d3092fc331b14638dae4d5e163f1b831c7192bfa",
+          "bytes": 1295
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "85d3fc3f14a11a7a51afbfe23ca057dce9d4edcae7f4b596a630567d1a4a5326",
+          "bytes": 1122
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7d3284800553e3175a5ca0535a1befe8aae2d09a1ea5b71f8521dc12770664cc",
+          "bytes": 206
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "31568460b9142d6d6edfda3502649ba328cf5367b00bc190e5eb37e9fe6bc001",
+          "bytes": 35719
+        }
+      ]
+    }
+  ]
+}

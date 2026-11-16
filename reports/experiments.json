@@ -1,0 +1,62 @@
+{
+  "evidence_level": "exploratory_automatic_data_single_seed",
+  "runs": [
+    {
+      "run_id": "kernel-witness",
+      "status": "completed",
+      "kind": "witness",
+      "git_commit": "d4820753d52ec847a5fae23cb215dfc99b4d6437",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.000741556551721361,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/kernel-witness/run.json",
+      "summary": {}
+    },
+    {
+      "run_id": "model-probe",
+      "status": "completed",
+      "kind": "probe",
+      "git_commit": "aea7724756a0d8187d696fd0497f3460c3f48d3f",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.003468143145243327,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/model-probe/run.json",
+      "summary": {
+        "actual_input_tokens": 2391,
+        "actual_loss_tokens": 60,
+        "optimizer_steps": 1,
+        "training_tokens_per_second": 1639.7892206458537,
+        "peak_allocated_mib": 4065.59228515625,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "E0-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "aea7724756a0d8187d696fd0497f3460c3f48d3f",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.01352488378683726,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 8,
+        "task_success_rate": 0.1111111111111111,
+        "mean_latency_seconds": 0.5802279853184397
+      }
+    }
+  ],
+  "total_gpu_hours": 0.017734583483801948,
+  "resource_ledger": "/home/mxc/artifacts/tool-calling-lab/resource_usage.json",
+  "limitations": [
+    "非人工核验数据",
+    "单训练种子",
+    "开发集用于选样和分析",
+    "未做正式冻结测试比较"
+  ]
+}
