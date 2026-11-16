@@ -49,9 +49,26 @@
         "task_success_rate": 0.1111111111111111,
         "mean_latency_seconds": 0.5802279853184397
       }
+    },
+    {
+      "run_id": "E0-pool",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "d76c55bbdbb8ef9f08156aa1eef60fe4c6e04693",
+      "seed": 42,
+      "strategy": "random",
+      "split": "train",
+      "gpu_hours": 0.0863571666346656,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/run.json",
+      "summary": {
+        "tasks": 432,
+        "successes": 48,
+        "task_success_rate": 0.1111111111111111,
+        "mean_latency_seconds": 0.7039345431495113
+      }
     }
   ],
-  "total_gpu_hours": 0.017734583483801948,
+  "total_gpu_hours": 0.10409175011846755,
   "resource_ledger": "/home/mxc/artifacts/tool-calling-lab/resource_usage.json",
   "limitations": [
     "非人工核验数据",
