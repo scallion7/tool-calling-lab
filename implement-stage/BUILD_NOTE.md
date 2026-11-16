@@ -1,0 +1,24 @@
+# 分阶段实现记录
+
+effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 2 轮，same-family / provisional。
+
+| Rung | 交付 | 验证命令 | Tier | 状态 |
+|---|---|---|---|---|
+| F0 | 隔离环境、CLI 到环境报告 | `uv run tool-lab inspect --output reports/environment.json` | MUST | passed |
+| F1 | 确定性沙箱与评测器 | `uv run pytest tests/test_sandbox.py` | MUST | pending |
+| F2 | 按组划分的数据及完整参考轨迹 | `uv run pytest tests/test_data.py` | MUST | pending |
+| F3 | token 选样、资源门禁与模型运行入口 | `uv run pytest` | MUST | pending |
+| F4 | 真实模型冒烟、基线和对照 | 依预算和试跑测量确定；必须记录实际命令 | DEFERRED | budget_pending |
+
+## Run record
+
+- F0：`uv run tool-lab inspect --output reports/environment.json` 退出 0。独立 Python 3.11.18 已建立；GPU 0 基本空闲。用户确认 12 GPU 小时、单次 2 小时、外部费用 0。
+
+## Deferred
+
+- F4：总 GPU 小时与单次运行额度等待用户回答；正式数据人工核验尚未完成。
+- BFCL 外部评测、动态生成和强化学习不在本轮实现范围。
+
+## Blockers
+
+- 资源额度已确认。P0 仍需模型小批次测量。

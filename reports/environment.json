@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-11-16T20:35:22.470616+08:00",
+  "git_commit": "103e5bc244f842c7277848adb9d7f8fe113dc77b",
+  "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]",
+  "executable": "/home/mxc/projects/tool-calling-lab/.venv/bin/python",
+  "os": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "disk_free_bytes": 696453304320,
+  "gpus": [
+    {
+      "index": "0",
+      "uuid": "GPU-1d485f43-8e29-a240-21e7-535eabbe7d3e",
+      "name": "NVIDIA GeForce RTX 3090",
+      "memory_total_mib": "24576",
+      "memory_used_mib": "18",
+      "utilization_percent": "0",
+      "driver": "570.133.20"
+    },
+    {
+      "index": "1",
+      "uuid": "GPU-55e0bb86-64ec-f95a-1f74-0353410eb826",
+      "name": "NVIDIA GeForce RTX 3090",
+      "memory_total_mib": "24576",
+      "memory_used_mib": "20385",
+      "utilization_percent": "0",
+      "driver": "570.133.20"
+    },
+    {
+      "index": "2",
+      "uuid": "GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e",
+      "name": "NVIDIA GeForce RTX 3090",
+      "memory_total_mib": "24576",
+      "memory_used_mib": "20757",
+      "utilization_percent": "0",
+      "driver": "570.133.20"
+    }
+  ],
+  "packages": {
+    "torch": null,
+    "transformers": null,
+    "peft": null,
+    "accelerate": null,
+    "pytest": "8.4.2"
+  },
+  "budget_status": "see configs/budget.json; unknown until confirmed"
+}

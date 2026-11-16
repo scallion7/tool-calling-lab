@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tool-calling-lab"
+version = "0.1.0"
+description = "Deterministic tool execution and controlled data-selection experiments"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[project.scripts]
+tool-lab = "tool_calling_lab.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tool_calling_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
