@@ -11,3 +11,6 @@ ASK mode: never；用户明确要求询问的资源额度单独待确认。
 | A-005 | 运行和文件位置 | `.venv` 独立 Python 3.11；大产物统一 `~/artifacts/tool-calling-lab`；仓库只存小型报告及清单，不生成快照或重复格式 | interface | default |
 | A-006 | 训练 token 口径 | 非 padding 输入 token 为主预算，另记 loss token；assistant completion-only loss，不 packing；不截断任务，超长拒绝，预算不足以容纳完整样本时停止 | semantic | default |
 | A-007 | 项目资源预算 | 用户确认总计 12 GPU 小时、单次最多 2 小时、外部费用 0；含失败重跑；单卡运行 | semantic | user |
+| A-008 | 模板簇定义 | 单步以工具及请求字段组合为簇，多步以目标计算为簇；相同簇所有实体实例留在同一 split；dev/test 是未见字段组合，不将改写当作独立模板 | semantic | default |
+| A-009 | 模型候选 | Qwen/Qwen2.5-1.5B-Instruct，Apache-2.0，revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306；先 BF16 LoRA，测量后决定是否需要量化 | interface | default |
+| A-010 | 首轮证据等级 | 自动数据、单训练种子、开发集对照只构成探索；冻结测试集不用于选策略或调参；人工审核及三种子正式比较仍待后续 | semantic | default |

@@ -6,6 +6,8 @@
 
 - F1：`uv run pytest tests/test_sandbox.py`，12 passed。此结果是评测基础设施验证，不是模型任务成功率。
 
+- F2：累计 15 passed；生成 432 条候选训练任务及 240 条开发/测试任务。672 条参考轨迹全部通过；详见 [数据清单](../data/manifests/synthetic.json)。没有运行模型，不代表模型成功率。
+
 ## 单次运行模板
 
 | 字段 | 内容 |
