@@ -2,6 +2,10 @@
 
 当前没有模型实验结果。P0 环境检查已执行，机器可读记录见 [environment.json](../reports/environment.json)。独立环境 `.venv`（Python 3.11.18）；首版单卡 GPU 0。用户确认总预算 12 GPU 小时、每次最多 2 小时，外部费用 0；模型运行累计消耗在服务器账本中记录，失败同样计入。以下模板用于后续运行。
 
+## CPU 开发验证
+
+- F1：`uv run pytest tests/test_sandbox.py`，12 passed。此结果是评测基础设施验证，不是模型任务成功率。
+
 ## 单次运行模板
 
 | 字段 | 内容 |

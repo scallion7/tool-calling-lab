@@ -1,0 +1,59 @@
+from copy import deepcopy
+import pytest
+from tool_calling_lab.sandbox import Sandbox, SEEN_TOOLS
+from tool_calling_lab.evaluation import evaluate
+
+
+@pytest.fixture
+def task():
+    return {"id": "t", "group": "g", "family": "shipping", "state": {
+        "shipping": {"O1": {"status": "in_transit"}}}, "tools": SEEN_TOOLS,
+        "goal": {"required_calls": [{"tool": "get_shipping", "arguments": {"order_id": "O1"}}],
+                 "terminal": {"type": "answer", "value": {"status": "in_transit"}}}}
+
+
+def test_reference_and_state_isolation(task):
+    state = deepcopy(task["state"])
+    env = Sandbox(state, SEEN_TOOLS)
+    output = env.call("get_shipping", {"order_id": "O1"})
+    output["status"] = "corrupted"
+    assert env.call("get_shipping", {"order_id": "O1"})["status"] == "in_transit"
+    assert task["state"] == state
+    actions = [{"type": "call", **task["goal"]["required_calls"][0]}, task["goal"]["terminal"]]
+    assert evaluate(task, actions)["success"]
+
+
+def test_no_gold_answer_without_execution(task):
+    assert not evaluate(task, [task["goal"]["terminal"]])["success"]
+
+
+@pytest.mark.parametrize("arguments", [{}, {"order_id": 1}, {"order_id": "O1", "extra": "x"}])
+def test_bad_arguments(task, arguments):
+    assert Sandbox(task["state"], SEEN_TOOLS).call("get_shipping", arguments) == {"error": "invalid_arguments"}
+
+
+def test_wrong_tool_and_unknown_id(task):
+    assert Sandbox(task["state"], SEEN_TOOLS).call("delete_order", {})["error"] == "tool_not_allowed"
+    result = evaluate(task, [{"type": "call", "tool": "get_shipping", "arguments": {"order_id": "O2"}}, task["goal"]["terminal"]])
+    assert not result["success"] and result["failure"] == "not_found"
+
+
+def test_recovery_and_terminal_limits(task):
+    good = {"type": "call", **task["goal"]["required_calls"][0]}
+    bad = {"type": "call", "tool": "get_shipping", "arguments": {"order_id": "bad"}}
+    assert evaluate(task, [bad, good, task["goal"]["terminal"]])["success"]
+    assert not evaluate(task, [good, task["goal"]["terminal"], good])["success"]
+    assert not evaluate(task, [good] * 4 + [task["goal"]["terminal"]])["success"]
+
+
+def test_missing_parameter_and_no_tool(task):
+    task["goal"] = {"required_calls": [], "terminal": {"type": "clarify", "field": "order_id"}}
+    assert evaluate(task, [task["goal"]["terminal"]])["success"]
+    assert not evaluate(task, [{"type": "answer", "value": "请给我信息"}])["success"]
+    task["goal"]["terminal"] = {"type": "answer", "value": {"message": "你好"}}
+    assert evaluate(task, [task["goal"]["terminal"]])["success"]
+
+
+@pytest.mark.parametrize("raw", ['```json\n{}\n```', '[]', '{', '{"type":"answer","value":1,"extra":2}'])
+def test_invalid_format(task, raw):
+    assert not evaluate(task, [raw])["format_valid"]
