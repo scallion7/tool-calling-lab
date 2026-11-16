@@ -28,6 +28,8 @@ def main():
     run.add_argument("--limit-tasks", type=int)
     report = commands.add_parser("report")
     report.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    replay = commands.add_parser("replay-eval")
+    replay.add_argument("--run-dir", required=True)
     args = parser.parse_args()
     if args.command == "inspect":
         from .environment import inspect_environment
@@ -43,3 +45,10 @@ def main():
     elif args.command == "report":
         from .reporting import collect
         print(json.dumps(collect(args.root), ensure_ascii=False, indent=2))
+    elif args.command == "replay-eval":
+        from .replay import replay
+        print(json.dumps(replay(args.run_dir), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

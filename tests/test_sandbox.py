@@ -1,7 +1,7 @@
 from copy import deepcopy
 import pytest
 from tool_calling_lab.sandbox import Sandbox, SEEN_TOOLS
-from tool_calling_lab.evaluation import evaluate
+from tool_calling_lab.evaluation import equal, evaluate
 
 
 @pytest.fixture
@@ -61,3 +61,10 @@ def test_missing_parameter_and_no_tool(task):
 @pytest.mark.parametrize("raw", ['```json\n{}\n```', '[]', '{', '{"type":"answer","value":1,"extra":2}'])
 def test_invalid_format(task, raw):
     assert not evaluate(task, [raw])["format_valid"]
+
+
+def test_numeric_equivalence_without_boolean_coercion():
+    assert equal({"total": 144}, {"total": 144.0})
+    assert not equal({"eligible": True}, {"eligible": 1})
+    assert not equal(144, "144")
+    assert not equal(float("nan"), float("nan"))

@@ -5,7 +5,7 @@ import sys
 import time
 
 from .data import reference_actions
-from .evaluation import evaluate, parse_action, summarize
+from .evaluation import EVALUATOR_VERSION, evaluate, parse_action, summarize
 from .io import read_jsonl, sha256, write_json, write_jsonl
 from .protocol import initial_messages, append_observation, training_examples
 from .sandbox import Sandbox
@@ -75,7 +75,7 @@ def eval_model(record, config, model, tokenizer):
             if len(results) % 12 == 0:
                 print(f"evaluated {len(results)}/{len(tasks)} success={sum(r['success'] for r in results)}", flush=True)
     stats = summarize(results)
-    stats.update(split=record["split"], limit_tasks=record["limit_tasks"],
+    stats.update(split=record["split"], limit_tasks=record["limit_tasks"], evaluator_version=EVALUATOR_VERSION,
                  mean_latency_seconds=sum(latencies)/len(latencies) if latencies else None,
                  trajectories_sha256=sha256(path), evidence_level="exploratory_automatic_data_single_seed")
     write_json(Path(record["run_dir"])/"metrics.json", stats)
@@ -90,12 +90,18 @@ def prepare_bundles(record, config, tokenizer):
             path = Path(record[key] or "")
             if not path.is_file(): raise ValueError(f"{key} file is required")
             meta = json.loads((path.parent/"run.json").read_text())
+            metrics = json.loads((path.parent/"metrics.json").read_text())
+            if meta["status"] != "completed" or sha256(path) != metrics["trajectories_sha256"]:
+                raise ValueError("E0 diagnostics are incomplete or changed")
+            if metrics.get("evaluator_version") != EVALUATOR_VERSION:
+                raise ValueError("Replay E0 actions with the current evaluator before selection")
             if meta["kind"] != "eval" or meta["split"] != split or meta["adapter"] or meta["limit_tasks"]:
                 raise ValueError("Weights require complete unadapted E0 dev and train runs")
             if meta["config_sha256"] != record["config_sha256"] or meta["manifest_sha256"] != record["manifest_sha256"]:
                 raise ValueError("E0 diagnostics must use the same frozen model config and data")
             rows = read_jsonl(path)
-            if {r["task_id"] for r in rows} != {t["id"] for t in load_split(record, split)}:
+            expected_ids = {t["id"] for t in load_split(record, split)}
+            if len(rows) != len(expected_ids) or {r["task_id"] for r in rows} != expected_ids:
                 raise ValueError("Diagnostic coverage mismatch")
             if split == "dev": weights, counts = error_weights(rows)
             else: assignments = {r["task_id"]: r["failure"] or "correct" for r in rows}
@@ -106,7 +112,7 @@ def prepare_bundles(record, config, tokenizer):
                         "stratum": assignments.get(task["id"], "unclassified"), "examples": examples,
                         "input_tokens": sum(e["input_tokens"] for e in examples),
                         "loss_tokens": sum(e["loss_tokens"] for e in examples)})
-    selected, report = choose(bundles, record["strategy"], config["input_token_budget"], record["seed"], weights,
+    selected, report = choose(bundles, record["strategy"], config["input_token_budget"], config["seed"], weights,
                               config["token_budget_tolerance"])
     report.update(error_weights=weights, dev_error_counts=counts)
     write_json(Path(record["run_dir"])/"selection.json", report)

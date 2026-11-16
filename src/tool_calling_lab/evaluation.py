@@ -1,12 +1,23 @@
 """Execution evaluator. Gold state and goal never enter the model prompt."""
 import json
+import math
 from collections import Counter
 
 from .sandbox import Sandbox
 
+EVALUATOR_VERSION = "execution-v1.1-numeric"
+
 
 def equal(a, b):
-    return json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False)
+    if type(a) is bool or type(b) is bool:
+        return type(a) is bool and type(b) is bool and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return math.isfinite(a) and math.isfinite(b) and a == b
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(equal(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(equal(x, y) for x, y in zip(a, b))
+    return type(a) is type(b) and a == b
 
 
 def parse_action(raw):

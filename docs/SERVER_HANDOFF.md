@@ -119,3 +119,13 @@ uv run --locked --extra train tool-lab run --run-id E3-seed42 --kind train --str
 服务器唯一资源账本为 `~/artifacts/tool-calling-lab/resource_usage.json`，每次消耗按进程全部墙钟时长保守计入 GPU 小时，包含加载、失败和重跑；单次最多 2 小时，全项目 12 小时。互斥锁阻止本项目并发抢同一 GPU；超时会终止子进程组。若 supervisor 被 SIGKILL，running 项按完整预留额度扣减，核对真实进程后人工结算，不能直接删除记录恢复额度。
 
 原始数据、HF 缓存、每次运行的 `run.json`、`stdout.log`、轨迹、选样清单及 adapter 均在 `~/artifacts/tool-calling-lab`。每个 run-id 代表不同配置/种子或一次失败后重跑；禁止覆盖已有运行。首版无中途训练恢复，失败后保留原记录并重新启动不同 run-id。Git 提交、依赖锁定及输入清单校验值记录在 run.json。
+
+### 预定三种子探索
+
+本轮冻结配置后预定种子 42/43/44，E1/E2/E3 全部在同一 dev、已知 test 和 unseen_test 上评测。`config.seed=42` 固定各策略的选样子集；运行 seed 只改变训练初始化和动作样本顺序。已知测试和未见工具结果不用于追加调参。自动审核数据仍不构成正式验证。
+
+```bash
+uv run --locked --extra train python scripts/run_baselines.py
+```
+
+此入口复用已完成且输入一致的运行，拒绝覆盖失败或不同配置的记录。E0 在数值比较规则修正前生成的动作需先由 `tool-lab replay-eval --run-dir <existing-run-dir>` 在 CPU 重放；动作内容和 GPU 用量保持原记录，更新同一规范评测文件并注明重放提交。候选诊断消费前检查已有校验值和每任务唯一性。

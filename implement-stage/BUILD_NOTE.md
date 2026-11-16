@@ -33,3 +33,5 @@ effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 
 - 独立文档执行验证：环境同步、19 项测试及 seeded CUDA witness 均退出 0；首次模型运行前待复审。
 
 - F4 探测与 E0-dev：均退出 0；保存重载一致。E0-dev 8/72，尚未使用冻结测试；下一步候选池诊断及等 token 训练。规范小报告 reports/experiments.json，原始索引 artifacts/manifests/runs.json。
+
+- 第二轮（最后一轮）审查提出 JSON 数值表示及 E0 诊断重复行/现有校验未使用两项。已增加数值语义、固定诊断校验和唯一性验证，并提供 CPU 原动作重放；修复后仅执行者验证，不能宣称经过第三轮复审。审查始终 same-family / provisional。

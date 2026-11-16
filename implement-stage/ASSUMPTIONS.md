@@ -21,3 +21,7 @@ ASK mode: never；用户明确要求询问的资源额度单独待确认。
 | A-015 | 错误归因 | 失败时采用最早错误；context_limit 覆盖该标签；成功恢复计 correct；错误标签是用于静态分层的操作性定义，非唯一因果解释 | semantic | sweep |
 | A-016 | 训练目标归一化 | 完整轨迹拆成动作样本再打乱；每个梯度累积组按所有 completion loss token 总数归一化，末组按实际 token 数计算；非 padding 输入 token 仍为主预算 | semantic | sweep |
 | A-017 | 长度与分层交互 | 每一步只从剩余预算可容纳的完整轨迹抽样，因此尾部受到长度约束；不补齐 padding、不截断来制造等预算 | semantic | sweep |
+| A-018 | 跨种子的选样一致性 | config.seed=42 固定每种方法的选样；run seed 控制模型初始化、dropout 与动作样本顺序；多种子变化不同时更换训练子集 | semantic | default |
+| A-019 | JSON 数值语义 | 整数和数值相等的浮点数视为等价；布尔不能和 0/1 混同，字符串不转换成数值；有限数值才可相等 | semantic | sweep |
+| A-020 | E0 诊断固定性 | 消费前复用已有 trajectories_sha256 校验，要求 completed、每任务恰好一条结果且评测器版本一致；评测语义修正时只重放原始动作并在原记录注明，不重新生成或保留重复轨迹 | interface | sweep |
+| A-021 | 本轮预定比较 | 固定配置后使用训练种子 42/43/44，每种方法训练一次固定子集；三方法全部在同一 dev、test、unseen_test 上评测，禁止看测试后调参；自动数据使证据仍属探索 | semantic | default |

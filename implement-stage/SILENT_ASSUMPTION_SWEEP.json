@@ -49,6 +49,26 @@
       ],
       "semantic_undeclared": 5,
       "verdict": "gaps"
+    },
+    {
+      "undeclared": [
+        {
+          "site": "src/tool_calling_lab/evaluation.py:8-9,57",
+          "decision": "终止答案按排序后的 JSON 序列化文本严格比较，数值相等但整数/浮点表示不同也判错。",
+          "why_it_matters": "已直接复现：成功查询 total=144 后回答 {\"total\":144.0}，得到 success=false、failure=wrong_answer。A-002 未声明这种数字表示要求；它会影响成功率及 E0 错误分层。应明确该选择或采用明确的数值相等规则。",
+          "class": "semantic"
+        },
+        {
+          "site": "src/tool_calling_lab/worker.py:80,89-101",
+          "decision": "消费 E0 诊断时仅检查 task_id 集合覆盖，不验证已生成的 trajectories_sha256，也不拒绝重复 task_id。",
+          "why_it_matters": "已用内存替身直接执行 prepare_bundles 复现：开发集两个任务，其中一个 wrong_answer 记录重复一次，仍通过覆盖检查，并将 wrong_answer 计为 2。意外编辑或拼接诊断文件可因此改变分层权重；这不符合 A-011 的固定 E0 诊断含义。应复用现有校验值并检查每个任务恰有一条结果，无需新增哈希体系。",
+          "class": "semantic"
+        }
+      ],
+      "stale_rows": [],
+      "semantic_undeclared": 2,
+      "verdict": "gaps"
     }
-  ]
+  ],
+  "post_review_verification": "Second-round findings corrected and regression-tested by executor only; no third sweep. Review cannot acquit correctness."
 }
