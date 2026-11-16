@@ -26,6 +26,8 @@ def main():
     run.add_argument("--dev-errors")
     run.add_argument("--pool-errors")
     run.add_argument("--limit-tasks", type=int)
+    report = commands.add_parser("report")
+    report.add_argument("--root", default="~/artifacts/tool-calling-lab")
     args = parser.parse_args()
     if args.command == "inspect":
         from .environment import inspect_environment
@@ -38,3 +40,6 @@ def main():
     elif args.command == "run":
         from .runtime import supervise
         supervise(args)
+    elif args.command == "report":
+        from .reporting import collect
+        print(json.dumps(collect(args.root), ensure_ascii=False, indent=2))

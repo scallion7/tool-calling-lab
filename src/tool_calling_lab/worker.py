@@ -145,7 +145,9 @@ def train_model(record, config, model, tokenizer, probe=False):
             loss = model(input_ids=ids, attention_mask=torch.ones_like(ids), labels=labels).loss
             if not torch.isfinite(loss): raise ValueError("Non-finite training loss")
             group_size = min(accumulation, len(examples)-(i//accumulation)*accumulation)
-            (loss/group_size).backward()
+            group_start = (i//accumulation)*accumulation
+            group_loss_tokens = sum(e["loss_tokens"] for e in examples[group_start:group_start+group_size])
+            (loss*ex["loss_tokens"]/group_loss_tokens).backward()
             tokens += ex["input_tokens"]; loss_tokens += ex["loss_tokens"]
             losses.append(float(loss.detach()))
             if (i+1)%accumulation == 0 or i+1 == len(examples):

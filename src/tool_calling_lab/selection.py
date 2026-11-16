@@ -30,8 +30,14 @@ def choose(bundles, strategy, budget, seed, weights=None, tolerance=0.01):
         if strategy == "random":
             b = rng.choice(fitting)
         else:
-            scores = [weights.get(b["stratum"], min(weights.values())) / (1+groups[b["group"]] if strategy == "diverse" else 1) for b in fitting]
-            b = rng.choices(fitting, weights=scores, k=1)[0]
+            strata = sorted({b["stratum"] for b in fitting})
+            stratum = rng.choices(strata, weights=[weights.get(s, min(weights.values())) for s in strata], k=1)[0]
+            local = [b for b in fitting if b["stratum"] == stratum]
+            if strategy == "diverse":
+                available_groups = sorted({b["group"] for b in local})
+                group = rng.choices(available_groups, weights=[1/(1+groups[g]) for g in available_groups], k=1)[0]
+                local = [b for b in local if b["group"] == group]
+            b = rng.choice(local)
         remaining.remove(b)
         picked.append(b)
         used += b["input_tokens"]

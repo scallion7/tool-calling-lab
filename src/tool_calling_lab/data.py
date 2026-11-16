@@ -78,18 +78,28 @@ def generate(seed=42):
                 serial += 1
                 t, _ = base_task("clarify:"+tool, split, i, serial)
                 field = SEEN_TOOLS[tool]["parameters"]["required"][0]
-                t.update(family="clarify", user=f"请{SEEN_TOOLS[tool]['description']}，但是我还没有提供{field}。")
+                t.update(family="clarify", user=f"我是客户{serial}。请{SEEN_TOOLS[tool]['description']}，但是我还没有提供{field}。")
                 t["goal"] = {"required_calls": [], "terminal": {"type": "clarify", "field": field}}
                 splits[split].append(t)
         greetings = {"train": ["你好", "再见"], "dev": ["欢迎"], "test": ["谢谢"]}[split]
-        for word in greetings:
+        for word_index, word in enumerate(greetings):
             for i in range(per_group):
                 serial += 1
-                t, _ = base_task("direct:"+word, split, i, serial)
-                # Unique literal content prevents identical paraphrases appearing as separate examples.
-                value = f"{word}{serial}"
-                t.update(family="no_tool", user=f"无需查询任何业务，请原样回复消息 {value}，value 使用对象，键为 message。")
-                t["goal"] = {"required_calls": [], "terminal": {"type": "answer", "value": {"message": value}}}
+                skeleton = {"train": "copy_literal", "dev": "add_integers", "test": "compare_integers"}[split]
+                t, _ = base_task("direct:"+skeleton, split, i+word_index*per_group, serial)
+                if split == "train":
+                    value = {"message": f"{word}{serial}"}
+                    user = f"无需查询任何业务，请原样回复消息 {word}{serial}，value 使用对象，键为 message。"
+                elif split == "dev":
+                    a,b = serial%23,serial%17
+                    value = {"sum": a+b}
+                    user = f"不用工具，计算 {a}+{b}，value 返回对象，键为 sum。"
+                else:
+                    a,b = serial%19,serial%31
+                    value = {"greater": a>b}
+                    user = f"不用工具，判断 {a} 是否大于 {b}，value 返回对象，键为 greater，值为布尔类型。"
+                t.update(family="no_tool", user=user)
+                t["goal"] = {"required_calls": [], "terminal": {"type": "answer", "value": value}}
                 splits[split].append(t)
         targets = {"train": [("eligible",), ("window_days",)], "dev": [("remaining_days",)], "test": [("eligible", "remaining_days")]}[split]
         for fields in targets:

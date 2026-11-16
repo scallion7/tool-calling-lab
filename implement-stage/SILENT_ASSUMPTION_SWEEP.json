@@ -1,0 +1,54 @@
+{
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "rounds": [
+    {
+      "undeclared": [
+        {
+          "site": "src/tool_calling_lab/evaluation.py:55-64",
+          "decision": "需要调用工具的任务只要求所需调用曾成功执行且终止答案正确；额外调用、失败调用甚至 tool_not_allowed 均不直接阻止成功。unnecessary_calls 只统计不匹配参考调用的参数组合，重复执行所需调用不计入。",
+          "why_it_matters": "这决定任务成功率和不必要调用指标的含义。已实际验证：先调用 delete_order，再执行正确物流轨迹，仍得到 success=true，同时保留 tool_not_allowed。A-002 没有声明这种宽容范围。",
+          "class": "semantic"
+        },
+        {
+          "site": "src/tool_calling_lab/evaluation.py:65-72; src/tool_calling_lab/worker.py:70-71,101",
+          "decision": "每条失败轨迹仅用最早出现的执行或格式错误作为 failure；后续最终答案错误不覆盖该标签，context_limit 是例外覆盖项。成功恢复的轨迹则归入 correct。",
+          "why_it_matters": "该归因规则直接决定 E0 错误分布和 E2/E3 分层。已实际验证：先出现 not_found、随后成功执行正确调用但最终答案错误，仍归为 not_found，而非 wrong_answer。A-011 声明使用错误类型，却没有声明归因规则。",
+          "class": "semantic"
+        },
+        {
+          "site": "src/tool_calling_lab/selection.py:26-34",
+          "decision": "E2 将开发集错误权重赋给每个候选样本后抽样，不按错误层分配固定配额；因此某层的总抽样质量还乘以当前候选数量。每一步先剔除剩余预算放不下的轨迹；E3 在此基础上除以 1+已选同组数量。",
+          "why_it_matters": "实际选样分布同时受开发集错误频率、候选池层大小和轨迹长度影响。A-011 的错误分层描述没有确定采用按候选样本加权的这一解释，影响方法比较的含义。",
+          "class": "semantic"
+        },
+        {
+          "site": "src/tool_calling_lab/worker.py:113,134-148",
+          "decision": "完整轨迹选中后拆成独立动作样本并打乱；每个动作样本先对其 completion token 求平均 loss，再在梯度累积组内按样本等权平均，而不是按该组 loss token 总数归一化。",
+          "why_it_matters": "completion 长度不同的动作具有相同样本权重，多步轨迹贡献多个动作样本。A-006/A-012 确定了选样单位和 token 预算，但没有声明训练目标的这一归一化单位。",
+          "class": "semantic"
+        },
+        {
+          "site": "src/tool_calling_lab/data.py:83-92",
+          "decision": "无需工具任务以消息词生成 direct:你好、direct:欢迎等不同组，并跨 train/dev/test 放置同一套原样复制消息的任务骨架；变化的是待复制的字面值。",
+          "why_it_matters": "这部分开发及测试任务检验的是同一复制骨架上的新内容，不能解释为未见任务模板。组 ID 不重叠检查无法发现这种共享骨架，账本未声明该例外。",
+          "class": "semantic"
+        }
+      ],
+      "stale_rows": [
+        {
+          "id": "A-008",
+          "site": "implement-stage/ASSUMPTIONS.md:A-008; src/tool_calling_lab/data.py:83-92",
+          "mismatch": "账本写明不将改写当作独立模板，并将 dev/test 描述为未见字段组合；无需工具任务实际共享同一复制骨架、相同 message 输出字段，仅用待复制消息词区分组。应明确这一覆盖范围例外，或让数据实现满足所声明的分组规则。"
+        },
+        {
+          "id": "A-005",
+          "site": "src/tool_calling_lab/runtime.py:49-60,81-84",
+          "mismatch": "同一个完整 record 同时写入 resource_usage.json 的 entries 和每次运行的 run.json，运行结束后再次同步保存两份完整内容。这与用户要求清单、日志和审计记录引用既有产物、不复制整份正文的文件规则不一致；资源账本具有独立用途，但当前重复保存了整套运行记录。"
+        }
+      ],
+      "semantic_undeclared": 5,
+      "verdict": "gaps"
+    }
+  ]
+}

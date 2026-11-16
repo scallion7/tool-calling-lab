@@ -56,12 +56,11 @@ def evaluate(task, actions, max_actions=4):
                    and "error" not in c["result"] for c in calls) for r in goal["required_calls"]]
     answer_ok = terminal is not None and equal(terminal, goal["terminal"])
     success = answer_ok and all(matched) and format_valid and not any(
-        e in errors for e in ["action_limit", "action_after_terminal"])
+        e in errors for e in ["action_limit", "action_after_terminal", "tool_not_allowed"])
     if not goal["required_calls"] and calls:
         success = False
         errors.append("unnecessary_call")
-    extra = sum(not any(c["tool"] == r["tool"] and equal(c["arguments"], r["arguments"])
-                        for r in goal["required_calls"]) for c in calls)
+    extra = len(calls) - sum(matched)
     if not success:
         if not errors:
             if goal["terminal"]["type"] == "clarify": errors.append("missing_clarification")

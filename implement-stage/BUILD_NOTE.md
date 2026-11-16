@@ -28,3 +28,6 @@ effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 
 - F2：15 项累计测试通过；432 train、72 dev、72 test、96 unseen_test，共 672 条参考轨迹通过执行验证。此成功率仅属于参考轨迹，非模型成绩。完整数据留服务器，版本及 SHA-256 见 data/manifests/synthetic.json。人工审核未完成。
 
 - F3：19 项累计测试通过，依赖 import 成功。增加总预算/单次上限/失败计费/显存检查/源码版本门禁；token 预算完整轨迹、1% 容差。模型 kernel 和 LoRA 前反向尚待 F4 验证，不能仅凭 import 宣称训练环境可用。
+
+- 首轮假设审查发现 5 个语义遗漏及 2 个不一致，记录见 SILENT_ASSUMPTION_SWEEP.json。已修正无工具骨架隔离、层内抽样归一化、completion token 目标归一化、禁止工具和重复调用统计；错误归因与恢复语义补入账本。资源账本改为紧凑引用，不复制 run.json。
+- 独立文档执行验证：环境同步、19 项测试及 seeded CUDA witness 均退出 0；首次模型运行前待复审。

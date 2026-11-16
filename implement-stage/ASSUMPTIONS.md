@@ -11,9 +11,13 @@ ASK mode: never；用户明确要求询问的资源额度单独待确认。
 | A-005 | 运行和文件位置 | `.venv` 独立 Python 3.11；大产物统一 `~/artifacts/tool-calling-lab`；仓库只存小型报告及清单，不生成快照或重复格式 | interface | default |
 | A-006 | 训练 token 口径 | 非 padding 输入 token 为主预算，另记 loss token；assistant completion-only loss，不 packing；不截断任务，超长拒绝，预算不足以容纳完整样本时停止 | semantic | default |
 | A-007 | 项目资源预算 | 用户确认总计 12 GPU 小时、单次最多 2 小时、外部费用 0；含失败重跑；单卡运行 | semantic | user |
-| A-008 | 模板簇定义 | 单步以工具及请求字段组合为簇，多步以目标计算为簇；相同簇所有实体实例留在同一 split；dev/test 是未见字段组合，不将改写当作独立模板 | semantic | default |
+| A-008 | 模板簇定义 | 单步以工具及请求字段组合为簇，多步以目标计算为簇；相同簇所有实体实例留在同一 split；dev/test 隔离字段组合及目标计算骨架；无需工具分别使用复制字面值、整数求和、整数比较，不将改写当作独立模板 | semantic | default |
 | A-009 | 模型候选 | Qwen/Qwen2.5-1.5B-Instruct，Apache-2.0，revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306；先 BF16 LoRA，测量后决定是否需要量化 | interface | default |
 | A-010 | 首轮证据等级 | 自动数据、单训练种子、开发集对照只构成探索；冻结测试集不用于选策略或调参；人工审核及三种子正式比较仍待后续 | semantic | default |
-| A-011 | 静态错误分层 | 固定 E0 同时诊断开发集及候选训练池；开发集错误类型分布决定 Laplace 平滑权重，候选池 E0 失败类型决定 stratum；正确样本单列 correct，E3 再以已选模板簇数量倒数鼓励多样性；池诊断成本单列 | semantic | default |
+| A-011 | 静态错误分层 | 固定 E0 同时诊断开发集及候选训练池；开发集错误类型分布决定 Laplace 平滑权重，候选池 E0 失败类型决定 stratum；正确样本单列 correct，先按可容纳错误层的权重抽层再层内均匀抽样，避免层大小乘入权重；E3 层内按 1/(1+已选同组数) 抽模板簇再均匀抽样；池诊断成本单列 | semantic | default |
 | A-012 | 预算容差和采样单位 | 完整参考轨迹作为选样单位；无放回静态选择，训练一次；输入 token 预算容差 1%，超限拒绝；loss token 单独报告 | semantic | default |
 | A-013 | 恢复策略 | 首版不支持中途恢复；失败保留配置、日志和已用额度，新运行重新开始；不声称可恢复检查点 | interface | default |
+| A-014 | 允许的恢复与额外调用 | 工具任务允许合法工具中的参数/未找到错误恢复及额外合法调用，禁止工具使整轨迹失败；重复及失败调用都计额外调用；缺参和无需工具任务要求零调用 | semantic | sweep |
+| A-015 | 错误归因 | 失败时采用最早错误；context_limit 覆盖该标签；成功恢复计 correct；错误标签是用于静态分层的操作性定义，非唯一因果解释 | semantic | sweep |
+| A-016 | 训练目标归一化 | 完整轨迹拆成动作样本再打乱；每个梯度累积组按所有 completion loss token 总数归一化，末组按实际 token 数计算；非 padding 输入 token 仍为主预算 | semantic | sweep |
+| A-017 | 长度与分层交互 | 每一步只从剩余预算可容纳的完整轨迹抽样，因此尾部受到长度约束；不补齐 padding、不截断来制造等预算 | semantic | sweep |

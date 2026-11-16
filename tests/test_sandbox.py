@@ -42,6 +42,9 @@ def test_recovery_and_terminal_limits(task):
     good = {"type": "call", **task["goal"]["required_calls"][0]}
     bad = {"type": "call", "tool": "get_shipping", "arguments": {"order_id": "bad"}}
     assert evaluate(task, [bad, good, task["goal"]["terminal"]])["success"]
+    assert evaluate(task, [good, good, task["goal"]["terminal"]])["unnecessary_calls"] == 1
+    forbidden = {"type": "call", "tool": "delete_order", "arguments": {}}
+    assert not evaluate(task, [forbidden, good, task["goal"]["terminal"]])["success"]
     assert not evaluate(task, [good, task["goal"]["terminal"], good])["success"]
     assert not evaluate(task, [good] * 4 + [task["goal"]["terminal"]])["success"]
 

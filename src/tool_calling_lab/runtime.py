@@ -55,7 +55,9 @@ def supervise(args):
                   "adapter": args.adapter, "dev_errors": args.dev_errors, "pool_errors": args.pool_errors,
                   "artifact_root": str(root), "run_dir": str(run_dir), "gpu_uuid": budget["gpu_uuid"],
                   "limit_tasks": args.limit_tasks, "started_unix": time.time()}
-        entries.append(record)
+        entry = {"run_id": args.run_id, "record": str(run_dir/"run.json"),
+                 "status": "running", "reserved_hours": limit}
+        entries.append(entry)
         write_json(ledger, entries)
         write_json(run_dir / "run.json", record)
         env = os.environ.copy()
@@ -80,6 +82,7 @@ def supervise(args):
         finally:
             record["ended_unix"] = time.time()
             record["gpu_hours"] = (record["ended_unix"]-record["started_unix"])/3600
+            entry.update(status=record["status"], gpu_hours=record["gpu_hours"])
             write_json(run_dir / "run.json", record)
             write_json(ledger, entries)
         print(json.dumps({"run_id": args.run_id, "status": record["status"], "gpu_hours": record["gpu_hours"]}))

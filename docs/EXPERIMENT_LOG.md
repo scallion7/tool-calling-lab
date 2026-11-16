@@ -8,6 +8,14 @@
 
 - F2：累计 15 passed；生成 432 条候选训练任务及 240 条开发/测试任务。672 条参考轨迹全部通过；详见 [数据清单](../data/manifests/synthetic.json)。没有运行模型，不代表模型成功率。
 
+## 模型运行与资源账本
+
+已完成 `kernel-witness`：seeded 8×8 CUDA 矩阵乘法通过，独立检查者按文档执行验证，消耗约 0.000742 GPU 小时。真实训练和模型评测尚未开始。
+
+首次模型运行前纠正自动数据的无需工具分组：train 复制、dev 求和、test 比较；更新同一规范数据路径及校验值，不保留旧的未审核副本。旧数据未用于任何模型实验。
+
+汇总命令：`uv run --locked --extra train tool-lab report`。规范小型比较结果为 `reports/experiments.json`，原始证据索引为 `artifacts/manifests/runs.json`，不复制完整运行记录。
+
 ## 单次运行模板
 
 | 字段 | 内容 |
@@ -15,7 +23,7 @@
 | Run ID 与日期 | 待填写 |
 | 实验编号和问题 | 待填写 |
 | 状态 | planned / running / failed / completed |
-| Git commit 与源码快照 | 待填写；说明是否包含未提交修改 |
+| Git commit 与源码状态 | 待填写；说明是否包含未提交修改 |
 | 模型标识与 revision | 待填写 |
 | 数据、划分和工具版本及 SHA-256 | 待填写 |
 | 依赖环境、GPU 与实际可用显存 | 待填写 |
