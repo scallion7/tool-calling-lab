@@ -14,3 +14,6 @@ ASK mode: never；用户明确要求询问的资源额度单独待确认。
 | A-008 | 模板簇定义 | 单步以工具及请求字段组合为簇，多步以目标计算为簇；相同簇所有实体实例留在同一 split；dev/test 是未见字段组合，不将改写当作独立模板 | semantic | default |
 | A-009 | 模型候选 | Qwen/Qwen2.5-1.5B-Instruct，Apache-2.0，revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306；先 BF16 LoRA，测量后决定是否需要量化 | interface | default |
 | A-010 | 首轮证据等级 | 自动数据、单训练种子、开发集对照只构成探索；冻结测试集不用于选策略或调参；人工审核及三种子正式比较仍待后续 | semantic | default |
+| A-011 | 静态错误分层 | 固定 E0 同时诊断开发集及候选训练池；开发集错误类型分布决定 Laplace 平滑权重，候选池 E0 失败类型决定 stratum；正确样本单列 correct，E3 再以已选模板簇数量倒数鼓励多样性；池诊断成本单列 | semantic | default |
+| A-012 | 预算容差和采样单位 | 完整参考轨迹作为选样单位；无放回静态选择，训练一次；输入 token 预算容差 1%，超限拒绝；loss token 单独报告 | semantic | default |
+| A-013 | 恢复策略 | 首版不支持中途恢复；失败保留配置、日志和已用额度，新运行重新开始；不声称可恢复检查点 | interface | default |

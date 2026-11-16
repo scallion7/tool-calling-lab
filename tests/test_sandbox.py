@@ -52,6 +52,7 @@ def test_missing_parameter_and_no_tool(task):
     assert not evaluate(task, [{"type": "answer", "value": "请给我信息"}])["success"]
     task["goal"]["terminal"] = {"type": "answer", "value": {"message": "你好"}}
     assert evaluate(task, [task["goal"]["terminal"]])["success"]
+    assert not evaluate(task, [{"type": "call", "tool": "get_shipping", "arguments": {"order_id": "O1"}}, task["goal"]["terminal"]])["success"]
 
 
 @pytest.mark.parametrize("raw", ['```json\n{}\n```', '[]', '{', '{"type":"answer","value":1,"extra":2}'])

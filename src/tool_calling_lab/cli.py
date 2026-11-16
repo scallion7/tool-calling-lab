@@ -12,6 +12,20 @@ def main():
     data = commands.add_parser("build-data")
     data.add_argument("--root", default="~/artifacts/tool-calling-lab")
     data.add_argument("--manifest", default="data/manifests/synthetic.json")
+    run = commands.add_parser("run")
+    run.add_argument("--run-id", required=True)
+    run.add_argument("--kind", choices=["witness", "probe", "eval", "train"], required=True)
+    run.add_argument("--budget", default="configs/budget.json")
+    run.add_argument("--config", default="configs/model.json")
+    run.add_argument("--manifest", default="data/manifests/synthetic.json")
+    run.add_argument("--hours", type=float, default=2)
+    run.add_argument("--strategy", choices=["random", "error", "diverse"], default="random")
+    run.add_argument("--split", choices=["train", "dev", "test", "unseen_test"], default="dev")
+    run.add_argument("--seed", type=int, default=42)
+    run.add_argument("--adapter")
+    run.add_argument("--dev-errors")
+    run.add_argument("--pool-errors")
+    run.add_argument("--limit-tasks", type=int)
     args = parser.parse_args()
     if args.command == "inspect":
         from .environment import inspect_environment
@@ -21,3 +35,6 @@ def main():
     elif args.command == "build-data":
         from .data import build_dataset
         print(json.dumps(build_dataset(args.root, args.manifest), ensure_ascii=False, indent=2))
+    elif args.command == "run":
+        from .runtime import supervise
+        supervise(args)

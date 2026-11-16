@@ -9,6 +9,17 @@ description = "Deterministic tool execution and controlled data-selection experi
 requires-python = ">=3.11,<3.12"
 dependencies = []
 
+[project.optional-dependencies]
+train = ["torch==2.8.0", "transformers==4.57.6", "peft==0.18.0", "accelerate==1.12.0"]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126", marker = "sys_platform == 'linux'" }
+
 [project.scripts]
 tool-lab = "tool_calling_lab.cli:main"
 

@@ -7,8 +7,8 @@ effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 
 | F0 | 隔离环境、CLI 到环境报告 | `uv run tool-lab inspect --output reports/environment.json` | MUST | passed |
 | F1 | 确定性沙箱与评测器 | `uv run pytest tests/test_sandbox.py` | MUST | passed |
 | F2 | 按组划分的数据及完整参考轨迹 | `uv run pytest tests/test_data.py` | MUST | passed |
-| F3 | token 选样、资源门禁与模型运行入口 | `uv run pytest` | MUST | pending |
-| F4 | 真实模型冒烟、基线和对照 | 依预算和试跑测量确定；必须记录实际命令 | DEFERRED | budget_pending |
+| F3 | token 选样、资源门禁与模型运行入口 | `uv run --extra train pytest` | MUST | passed |
+| F4 | 真实模型冒烟、基线和对照 | 依预算和试跑测量确定；必须记录实际命令 | DEFERRED | probe_pending |
 
 ## Run record
 
@@ -16,7 +16,7 @@ effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 
 
 ## Deferred
 
-- F4：总 GPU 小时与单次运行额度等待用户回答；正式数据人工核验尚未完成。
+- F4：预算已确认，待真实小批次试跑；正式数据人工核验尚未完成。
 - BFCL 外部评测、动态生成和强化学习不在本轮实现范围。
 
 ## Blockers
@@ -26,3 +26,5 @@ effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 
 - F1：12 项沙箱与评测测试通过，包括状态隔离、错工具/错参数、缺参、非法 JSON、越界调用、错误后恢复和禁止跳过执行直接猜答案；F0 复检退出 0。
 
 - F2：15 项累计测试通过；432 train、72 dev、72 test、96 unseen_test，共 672 条参考轨迹通过执行验证。此成功率仅属于参考轨迹，非模型成绩。完整数据留服务器，版本及 SHA-256 见 data/manifests/synthetic.json。人工审核未完成。
+
+- F3：19 项累计测试通过，依赖 import 成功。增加总预算/单次上限/失败计费/显存检查/源码版本门禁；token 预算完整轨迹、1% 容差。模型 kernel 和 LoRA 前反向尚待 F4 验证，不能仅凭 import 宣称训练环境可用。

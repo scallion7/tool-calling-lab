@@ -2,7 +2,7 @@
 
 本项目采用本地与服务器各持有一份 Git 克隆、通过 GitHub 交换提交的方式。Git 同步已提交的文件；运行中的训练进程、环境和服务器硬件状态需要另外记录。
 
-私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。当前交付为规划文档，服务器连接、环境检查和训练实验尚未执行。以下服务器命令供后续接续使用。
+私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。服务器已接续，开发分支为 `codex/baseline`；实际阶段以实验记录和下方运行入口为准。首次克隆命令仅供新机器使用。
 
 ## 文件如何存放
 
@@ -83,10 +83,39 @@ git switch --track origin/codex/baseline
 
 若本地已有同名分支，改用 `git switch codex/baseline`，随后检查是否需要更新。后续双端在同一分支上依次工作、提交、推送和拉取；并行修改则各开分支后合并。
 
-启动长训练前固定代码提交、配置和数据版本，运行过程中使用独立 checkout 或保存的源码快照。每个结果记录启动时的代码版本；避免运行中拉取更新导致版本记录与实际执行不一致。
+启动长训练前固定代码提交、配置和数据版本，运行过程中使用独立 checkout（不自动创建重复源码快照）。每个结果记录启动时的代码版本；避免运行中拉取更新导致版本记录与实际执行不一致。
 
 模型文件和未纳入 Git 的运行目录不会随这些命令同步，也不会被这些命令主动删除。大产物的备份与跨机复制另行安排。
 
 ## 交给服务器端助手的接续文本
 
 > 这是一个面向大模型和 Agent 算法岗位的工具调用训练项目，私有远端为 scallion7/tool-calling-lab。先阅读 README.md、docs/PROJECT_PLAN.md 和 docs/EXPERIMENT_LOG.md，并核对当前文件与分支状态。服务器 GPU 用户报告为 3090，现场核验数量、显存、驱动和可用资源。初始交付只有规划文档，后续接续以仓库实际内容为准。先明确全项目 GPU 小时或费用上限，完成任务 schema、确定性沙箱、数据划分和评测器，再运行原始模型及随机选样 SFT 基线。首轮选样实验从同一个固定候选池取样，控制训练 token 预算，开发集用于改进，冻结测试集用于比较。所有实测结果记录版本、配置、随机种子、资源和原始产物索引。后续按用户在服务器会话中的授权提交代码、配置、规划更新和小型结果，保持仓库私有；权重、原始数据和运行日志保留在服务器并记录产物清单。
+
+## 当前服务器运行入口
+
+规范项目目录：`/home/mxc/projects/tool-calling-lab`；唯一虚拟环境：`.venv`，Python 3.11。声明式依赖规范为 `pyproject.toml` + `uv.lock`，不再导出重复 requirements。环境实测及版本见 [environment.json](../reports/environment.json)。
+
+```bash
+cd /home/mxc/projects/tool-calling-lab
+uv sync --locked --extra train
+uv run --locked --extra train pytest
+uv run --locked --extra train tool-lab run --run-id kernel-witness --kind witness --hours 0.05
+```
+
+最后一条是 seeded CUDA kernel witness，stdout 日志应包含 `WITNESS torch.Size([8, 8]) NVIDIA GeForce RTX 3090`。此命令只执行一次；已有同名运行应检查结果，不能覆盖。模型运行前 Git 工作区必须干净。GPU 由 [budget.json](../configs/budget.json) 的 UUID 绑定，显存占用低于 500MiB 且空闲显存至少 18000MiB 才启动；不操作 GPU 1、2 上已有进程。运行环境限定 4 个 CPU 线程。CUDA wheel 为 cu126，不代表系统安装 CUDA Toolkit。
+
+```bash
+uv run --locked --extra train tool-lab run --run-id model-probe --kind probe --hours 0.25
+uv run --locked --extra train tool-lab run --run-id E0-dev --kind eval --split dev
+uv run --locked --extra train tool-lab run --run-id E0-pool --kind eval --split train
+uv run --locked --extra train tool-lab run --run-id E1-seed42 --kind train --strategy random
+uv run --locked --extra train tool-lab run --run-id E1-dev --kind eval --split dev --adapter /home/mxc/artifacts/tool-calling-lab/runs/E1-seed42/adapter
+uv run --locked --extra train tool-lab run --run-id E2-seed42 --kind train --strategy error --dev-errors /home/mxc/artifacts/tool-calling-lab/runs/E0-dev/trajectories.jsonl --pool-errors /home/mxc/artifacts/tool-calling-lab/runs/E0-pool/trajectories.jsonl
+uv run --locked --extra train tool-lab run --run-id E3-seed42 --kind train --strategy diverse --dev-errors /home/mxc/artifacts/tool-calling-lab/runs/E0-dev/trajectories.jsonl --pool-errors /home/mxc/artifacts/tool-calling-lab/runs/E0-pool/trajectories.jsonl
+```
+
+先看 probe 的显存峰值、吞吐、长度和保存重载结果再训练。默认配置见 [model.json](../configs/model.json)，修改配置后必须重新固定 E0 诊断，不能复用不同配置的权重。训练只用 train，权重只用 dev；不提前用冻结测试结果调参。E2、E3 的 dev 评测只需替换相应 adapter 与独立 run-id。
+
+服务器唯一资源账本为 `~/artifacts/tool-calling-lab/resource_usage.json`，每次消耗按进程全部墙钟时长保守计入 GPU 小时，包含加载、失败和重跑；单次最多 2 小时，全项目 12 小时。互斥锁阻止本项目并发抢同一 GPU；超时会终止子进程组。若 supervisor 被 SIGKILL，running 项按完整预留额度扣减，核对真实进程后人工结算，不能直接删除记录恢复额度。
+
+原始数据、HF 缓存、每次运行的 `run.json`、`stdout.log`、轨迹、选样清单及 adapter 均在 `~/artifacts/tool-calling-lab`。每个 run-id 代表不同配置/种子或一次失败后重跑；禁止覆盖已有运行。首版无中途训练恢复，失败后保留原记录并重新启动不同 run-id。Git 提交、依赖锁定及输入清单校验值记录在 run.json。

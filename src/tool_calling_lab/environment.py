@@ -29,5 +29,5 @@ def inspect_environment():
         "os": platform.platform(), "disk_free_bytes": disk.free,
         "gpus": [dict(zip(keys, map(str.strip, line.split(",")))) for line in gpu.stdout.splitlines()],
         "packages": packages,
-        "budget_status": "see configs/budget.json; unknown until confirmed",
+        "budget_config": "configs/budget.json",
     }

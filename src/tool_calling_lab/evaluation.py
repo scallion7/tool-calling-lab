@@ -49,14 +49,17 @@ def evaluate(task, actions, max_actions=4):
             terminal = action
     if len(actions) > max_actions:
         errors.append("action_limit")
+    if terminal is None and len(actions) >= max_actions and "action_limit" not in errors:
+        errors.append("action_limit")
     goal = task["goal"]
     matched = [any(c["tool"] == r["tool"] and equal(c["arguments"], r["arguments"])
                    and "error" not in c["result"] for c in calls) for r in goal["required_calls"]]
     answer_ok = terminal is not None and equal(terminal, goal["terminal"])
     success = answer_ok and all(matched) and format_valid and not any(
         e in errors for e in ["action_limit", "action_after_terminal"])
-    if goal["terminal"]["type"] == "clarify" and calls:
+    if not goal["required_calls"] and calls:
         success = False
+        errors.append("unnecessary_call")
     extra = sum(not any(c["tool"] == r["tool"] and equal(c["arguments"], r["arguments"])
                         for r in goal["required_calls"]) for c in calls)
     if not success:

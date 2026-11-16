@@ -1,0 +1,21 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "license": "Apache-2.0",
+  "seed": 42,
+  "max_length": 2048,
+  "max_new_tokens": 160,
+  "max_actions": 4,
+  "dtype": "bfloat16",
+  "learning_rate": 0.0002,
+  "gradient_accumulation": 4,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.0,
+  "lora_targets": ["q_proj", "v_proj"],
+  "input_token_budget": 200000,
+  "token_budget_tolerance": 0.01,
+  "packing": false,
+  "loss": "assistant_completion_only",
+  "evaluation_scope": "exploratory_dev_only"
+}

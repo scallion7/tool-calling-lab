@@ -1,0 +1,205 @@
+"""Invoked by the supervisor; use `tool-lab run`, not this module directly."""
+import json
+from pathlib import Path
+import sys
+import time
+
+from .data import reference_actions
+from .evaluation import evaluate, parse_action, summarize
+from .io import read_jsonl, sha256, write_json, write_jsonl
+from .protocol import initial_messages, append_observation, training_examples
+from .sandbox import Sandbox
+from .selection import choose, error_weights
+
+
+def load_model(config, adapter=None):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from peft import PeftModel
+    tokenizer = AutoTokenizer.from_pretrained(config["model_id"], revision=config["revision"], trust_remote_code=False)
+    model = AutoModelForCausalLM.from_pretrained(config["model_id"], revision=config["revision"],
+                                                torch_dtype=torch.bfloat16, attn_implementation="sdpa", trust_remote_code=False).to("cuda")
+    if adapter:
+        model = PeftModel.from_pretrained(model, adapter)
+    return model, tokenizer
+
+
+def load_split(record, split):
+    manifest = json.loads(Path(record["manifest"]).read_text())
+    item = manifest["files"][split]
+    if sha256(item["path"]) != item["sha256"]:
+        raise ValueError("Frozen dataset checksum mismatch")
+    return read_jsonl(item["path"])
+
+
+def eval_model(record, config, model, tokenizer):
+    import torch
+    tasks = load_split(record, record["split"])
+    if record["limit_tasks"]:
+        tasks = tasks[:record["limit_tasks"]]
+    model.eval()
+    results, latencies = [], []
+    path = Path(record["run_dir"]) / "trajectories.jsonl"
+    with path.open("w") as out:
+        for task in tasks:
+            messages = initial_messages(task)
+            env = Sandbox(task["state"], task["tools"])
+            actions = []
+            started = time.perf_counter()
+            for _ in range(config["max_actions"]):
+                ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_tensors="pt").to("cuda")
+                if ids.shape[1] + config["max_new_tokens"] > config["max_length"]:
+                    actions.append("CONTEXT_LIMIT")
+                    break
+                with torch.inference_mode():
+                    output = model.generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=config["max_new_tokens"],
+                                            do_sample=False, temperature=None, top_p=None, top_k=None,
+                                            pad_token_id=tokenizer.eos_token_id, use_cache=True)
+                raw = tokenizer.decode(output[0, ids.shape[1]:], skip_special_tokens=True).strip()
+                actions.append(raw)
+                try:
+                    action = parse_action(raw)
+                except (ValueError, TypeError):
+                    break
+                if action["type"] != "call":
+                    break
+                append_observation(messages, action, env.call(action["tool"], action["arguments"]))
+            torch.cuda.synchronize()
+            duration = time.perf_counter() - started
+            result = evaluate(task, actions, config["max_actions"])
+            if actions and actions[-1] == "CONTEXT_LIMIT":
+                result["failure"] = "context_limit"
+            result.update(actions=actions, latency_seconds=duration)
+            out.write(json.dumps(result, ensure_ascii=False)+"\n"); out.flush()
+            results.append(result); latencies.append(duration)
+            if len(results) % 12 == 0:
+                print(f"evaluated {len(results)}/{len(tasks)} success={sum(r['success'] for r in results)}", flush=True)
+    stats = summarize(results)
+    stats.update(split=record["split"], limit_tasks=record["limit_tasks"],
+                 mean_latency_seconds=sum(latencies)/len(latencies) if latencies else None,
+                 trajectories_sha256=sha256(path), evidence_level="exploratory_automatic_data_single_seed")
+    write_json(Path(record["run_dir"])/"metrics.json", stats)
+
+
+def prepare_bundles(record, config, tokenizer):
+    pool = load_split(record, "train")
+    assignments = {}
+    weights, counts = None, None
+    if record["strategy"] != "random":
+        for key, split in [("dev_errors", "dev"), ("pool_errors", "train")]:
+            path = Path(record[key] or "")
+            if not path.is_file(): raise ValueError(f"{key} file is required")
+            meta = json.loads((path.parent/"run.json").read_text())
+            if meta["kind"] != "eval" or meta["split"] != split or meta["adapter"] or meta["limit_tasks"]:
+                raise ValueError("Weights require complete unadapted E0 dev and train runs")
+            if meta["config_sha256"] != record["config_sha256"] or meta["manifest_sha256"] != record["manifest_sha256"]:
+                raise ValueError("E0 diagnostics must use the same frozen model config and data")
+            rows = read_jsonl(path)
+            if {r["task_id"] for r in rows} != {t["id"] for t in load_split(record, split)}:
+                raise ValueError("Diagnostic coverage mismatch")
+            if split == "dev": weights, counts = error_weights(rows)
+            else: assignments = {r["task_id"]: r["failure"] or "correct" for r in rows}
+    bundles = []
+    for task in pool:
+        examples = training_examples(task, tokenizer, config["max_length"])
+        bundles.append({"id": task["id"], "family": task["family"], "group": task["group"],
+                        "stratum": assignments.get(task["id"], "unclassified"), "examples": examples,
+                        "input_tokens": sum(e["input_tokens"] for e in examples),
+                        "loss_tokens": sum(e["loss_tokens"] for e in examples)})
+    selected, report = choose(bundles, record["strategy"], config["input_token_budget"], record["seed"], weights,
+                              config["token_budget_tolerance"])
+    report.update(error_weights=weights, dev_error_counts=counts)
+    write_json(Path(record["run_dir"])/"selection.json", report)
+    return [e for b in selected for e in b["examples"]], report
+
+
+def train_model(record, config, model, tokenizer, probe=False):
+    import random
+    import torch
+    from peft import LoraConfig, get_peft_model, PeftModel
+    model = get_peft_model(model, LoraConfig(r=config["lora_rank"], lora_alpha=config["lora_alpha"],
+                                            lora_dropout=config["lora_dropout"], target_modules=config["lora_targets"],
+                                            task_type="CAUSAL_LM"))
+    model.config.use_cache = False
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
+    if probe:
+        # Cover longest teacher prefix and all task families without a large run.
+        candidates = load_split(record, "train")
+        examples = [e for t in candidates for e in training_examples(t, tokenizer, config["max_length"])]
+        examples = sorted(examples, key=lambda e: len(e["input_ids"]), reverse=True)[:4]
+        selection = {"probe": True, "examples": len(examples)}
+    else:
+        examples, selection = prepare_bundles(record, config, tokenizer)
+        random.Random(record["seed"]).shuffle(examples)
+    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=config["learning_rate"])
+    model.train(); optimizer.zero_grad(set_to_none=True)
+    losses, tokens, loss_tokens, steps = [], 0, 0, 0
+    accumulation = config["gradient_accumulation"]
+    torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize()
+    start = time.perf_counter()
+    with (Path(record["run_dir"])/"training.jsonl").open("w") as log:
+        for i, ex in enumerate(examples):
+            ids = torch.tensor([ex["input_ids"]], device="cuda")
+            labels = torch.tensor([ex["labels"]], device="cuda")
+            loss = model(input_ids=ids, attention_mask=torch.ones_like(ids), labels=labels).loss
+            if not torch.isfinite(loss): raise ValueError("Non-finite training loss")
+            group_size = min(accumulation, len(examples)-(i//accumulation)*accumulation)
+            (loss/group_size).backward()
+            tokens += ex["input_tokens"]; loss_tokens += ex["loss_tokens"]
+            losses.append(float(loss.detach()))
+            if (i+1)%accumulation == 0 or i+1 == len(examples):
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                optimizer.step(); optimizer.zero_grad(set_to_none=True); steps += 1
+            row = {"example": i+1, "optimizer_steps": steps, "loss": losses[-1], "input_tokens": tokens, "loss_tokens": loss_tokens}
+            log.write(json.dumps(row)+"\n"); log.flush()
+            if (i+1)%20 == 0: print(row, flush=True)
+    torch.cuda.synchronize(); elapsed = time.perf_counter()-start
+    peak = torch.cuda.max_memory_allocated()/2**20
+    adapter = Path(record["run_dir"])/"adapter"
+    model.save_pretrained(adapter, safe_serialization=True)
+    # Reload the SAME saved adapter; compare a seeded teacher forward pass.
+    model.eval()
+    sample = torch.tensor([examples[0]["input_ids"]], device="cuda")
+    with torch.inference_mode(): before = model(input_ids=sample).logits[:, -1, :].float().cpu()
+    base = model.unload()
+    del model, optimizer
+    torch.cuda.empty_cache()
+    reloaded = PeftModel.from_pretrained(base, adapter).eval()
+    with torch.inference_mode(): after = reloaded(input_ids=sample).logits[:, -1, :].float().cpu()
+    if not torch.allclose(before, after, atol=1e-3, rtol=1e-3):
+        raise ValueError("Saved adapter reload changed logits")
+    stats = {"probe": probe, "examples": len(examples), "optimizer_steps": steps,
+             "actual_input_tokens": tokens, "actual_loss_tokens": loss_tokens,
+             "training_seconds": elapsed, "training_tokens_per_second": tokens/elapsed,
+             "peak_allocated_mib": peak, "mean_loss": sum(losses)/len(losses),
+             "first_loss": losses[0], "last_loss": losses[-1], "save_reload_verified": True,
+             "max_observed_length": max(len(e['input_ids']) for e in examples),
+             "selection": {k: v for k, v in selection.items() if k not in {"task_ids", "groups"}},
+             "resume_supported": False}
+    write_json(Path(record["run_dir"])/"metrics.json", stats)
+
+
+def main():
+    import torch
+    from transformers import set_seed
+    record = json.loads(Path(sys.argv[1]).read_text())
+    if sha256(record["config"]) != record["config_sha256"]: raise ValueError("Model config changed")
+    if sha256(record["manifest"]) != record["manifest_sha256"]: raise ValueError("Data manifest changed")
+    config = json.loads(Path(record["config"]).read_text())
+    if torch.cuda.device_count() != 1: raise ValueError("Expected exactly one visible GPU")
+    torch.set_num_threads(4); set_seed(record["seed"])
+    if record["kind"] == "witness":
+        x = torch.randn(8, 8, device="cuda")
+        y = x @ x
+        assert y.shape == (8, 8) and torch.isfinite(y).all()
+        print("WITNESS", y.shape, torch.cuda.get_device_name(), flush=True)
+        write_json(Path(record["run_dir"])/"metrics.json", {"kernel_witness": True, "shape": list(y.shape)})
+        return
+    model, tokenizer = load_model(config, record["adapter"])
+    if record["kind"] == "eval": eval_model(record, config, model, tokenizer)
+    else: train_model(record, config, model, tokenizer, probe=record["kind"] == "probe")
+
+
+if __name__ == "__main__":
+    main()
