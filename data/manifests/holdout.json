@@ -1,0 +1,111 @@
+{
+  "version": "fresh-holdout-v1",
+  "seed": 73,
+  "review_status": "automatic_only_pending_human_review",
+  "split_counts": {
+    "dev": 24,
+    "test": 72
+  },
+  "group_counts": {
+    "dev": 6,
+    "test": 12
+  },
+  "reference_validation": {
+    "tasks": 96,
+    "successes": 96,
+    "task_success_rate": 1.0,
+    "format_valid_rate": 1.0,
+    "required_call_recall": {
+      "numerator": 104,
+      "denominator": 104
+    },
+    "clarification": {
+      "numerator": 10,
+      "denominator": 10
+    },
+    "unnecessary_calls": {
+      "numerator": 0,
+      "denominator": 104
+    },
+    "mean_call_count": 1.0833333333333333,
+    "failures": {},
+    "by_family": {
+      "clarify": {
+        "tasks": 10,
+        "successes": 10
+      },
+      "get_order": {
+        "tasks": 10,
+        "successes": 10
+      },
+      "get_policy": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "get_product": {
+        "tasks": 10,
+        "successes": 10
+      },
+      "get_shipping": {
+        "tasks": 10,
+        "successes": 10
+      },
+      "get_stock": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "get_store_hours": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "no_tool": {
+        "tasks": 10,
+        "successes": 10
+      },
+      "order_product": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "order_shipping": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "product_stock": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "returns": {
+        "tasks": 10,
+        "successes": 10
+      }
+    }
+  },
+  "prior_dataset": "synthetic-v1",
+  "prior_test_status": "exposed_for_development",
+  "separation_checks": [
+    "unique task ids",
+    "no exact requests shared with synthetic-v1",
+    "no task groups shared with synthetic-v1 or across new splits"
+  ],
+  "usage": {
+    "dev": "protocol development and smoke checks",
+    "test": "freeze before predeclared protocol comparison"
+  },
+  "limitations": [
+    "Same deterministic commerce domain and existing tool schemas; not unseen-tool evaluation.",
+    "Group separation and exact non-overlap do not establish broad semantic independence.",
+    "Synthetic reference validation is automated and does not replace pending human review.",
+    "If these tests inform later changes, create new independent tasks for those changes."
+  ],
+  "generator_sha256": "a8af03717a955ea857d40e78672c4650329ac687aaed82e5fd7099eb785c8e81",
+  "files": {
+    "dev": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/fresh-holdout-v1/dev.jsonl",
+      "sha256": "756686cd4da2ba5bdb75f6e45653c265d0ffae8f35bd8ed58cb2593dc042ddd0"
+    },
+    "test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/fresh-holdout-v1/test.jsonl",
+      "sha256": "03523bf24f88832494004b1a6b74beb90ca177b12d364dfdc502dc36bbb46f58"
+    }
+  }
+}

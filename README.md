@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-- 阶段：单卡原型及三种子 E0/E1/E2/E3 探索已完成；26 项测试通过，全部 9 组训练保存重载成功。数据人工审核尚未完成。
+- 阶段：单卡原型及三种子 E0/E1/E2/E3 探索已完成；接续代码 83 项测试通过，全部 9 组历史训练保存重载成功。数据人工审核尚未完成。
 - 实验时核验 3 × RTX 3090 24GB，本轮绑定一张空闲卡的 UUID。2026-11-17 收尾时仅两卡可见、原训练卡不可见，当前状态见环境记录与服务器接续。总额度 12 GPU 小时，单次最多 2 小时，外部费用 0。
 - 使用固定 revision 的 Qwen2.5-1.5B-Instruct；BF16 LoRA 已经前反向、保存重载试跑及本轮训练验证，最长实测 teacher prefix 为 598 token。
 - GitHub 私有仓库：[scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)。规划文档纳入 Git 版本管理，服务器接续按下方说明进行。
@@ -61,3 +61,5 @@ uv run --locked tool-lab build-data
 本轮未支持“错误分层优于随机”：随机与错误分层加多样性在已知工具测试上相同，单纯错误分层较低。此结论仅描述当前固定选样、模型和合成任务；未见工具只有两个同类查表 schema，不代表复杂真实工具泛化。E0 与 SFT 的大幅差异也包含本项目 JSON 协议适配，不能写成基础模型通用工具能力提升。
 
 后续优先人工审核任务和业务状态、补充更强提示词/原生工具协议基线、扩大未见工具类型，并测试不同选样种子。当前测试已参与本轮报告，后续若据此改进，需要新的独立测试任务。中途训练恢复、独立工具选择/参数/错误恢复指标和 BFCL 尚未完成。
+
+接续开发已添加新的独立任务组（24 dev／72 test）、有序调用约束、失败细分和三种原始模型协议。活动规格见 [protocol_campaign.json](configs/protocol_campaign.json)，运行入口见 [服务器接续](docs/SERVER_HANDOFF.md#新任务上的协议基线)。`native` 按 [Qwen2.5 官方工具协议](https://qwen.readthedocs.io/en/v2.5/framework/function_call.html) 使用原生工具模板，终止答案仍为项目 JSON；不将它称为无约束原生端到端能力。GPU 1 按 UUID 绑定，沿用累计账本。预定活动的实际完成数、token 用量和结果统一见 reports/experiments.json 的 protocol_comparison 与 runs；人工审核仍未完成。

@@ -89,3 +89,40 @@ def aggregate(rows):
                 "loss_token_range":[min(r["summary"]["actual_loss_tokens"] for r in rs),max(r["summary"]["actual_loss_tokens"] for r in rs)]}
              for m,rs in training.items()}
     return {"methods":dict(summaries),"paired_comparisons":contrasts,"training_budgets":budgets}
+
+
+def protocol_comparison(rows):
+    """Keep the newly frozen campaign separate from the original SFT results."""
+    selected = [r for r in rows if r["status"] == "completed" and r["run_id"].startswith("P1-")]
+    by_id = {r["run_id"]: r for r in selected}
+    raw = {name: read_jsonl(Path(row["record"]).parent / "trajectories.jsonl") for name, row in by_id.items()}
+    contrasts = []
+    for split in ("dev", "test"):
+        for left, right in (("legacy", "explicit_json"), ("explicit_json", "native")):
+            a, b = f"P1-base-{left}-{split}", f"P1-base-{right}-{split}"
+            if a in raw and b in raw:
+                contrasts.append({"contrast": f"base:{right}-{left}", "split": split,
+                                  **paired_clusters([raw[a]], [raw[b]])})
+    for left, right in (("E1", "E2"), ("E2", "E3")):
+        seeds = [s for s in (42, 43, 44)
+                 if f"P1-{left}-seed{s}-test" in raw and f"P1-{right}-seed{s}-test" in raw]
+        if seeds:
+            contrasts.append({"contrast": f"{right}-{left}", "split": "test", "paired_seeds": seeds,
+                              **paired_clusters([raw[f"P1-{left}-seed{s}-test"] for s in seeds],
+                                                [raw[f"P1-{right}-seed{s}-test"] for s in seeds])})
+    adapted = {}
+    for method in ("E1", "E2", "E3"):
+        rs = [by_id[f"P1-{method}-seed{s}-test"] for s in (42, 43, 44)
+              if f"P1-{method}-seed{s}-test" in by_id]
+        if rs:
+            values = [r["summary"]["task_success_rate"] for r in rs]
+            adapted[method] = {"seeds": [r["seed"] for r in rs],
+                               "successes": [r["summary"]["successes"] for r in rs],
+                               "tasks_per_seed": rs[0]["summary"]["tasks"],
+                               "mean_success_rate": statistics.mean(values),
+                               "training_seed_sd": statistics.stdev(values) if len(values) > 1 else None}
+    return {"specification": "configs/protocol_campaign.json", "manifest": "data/manifests/holdout.json",
+            "completed_runs": len(selected), "planned_runs": 15,
+            "base_run_ids": [r["run_id"] for r in selected if r["run_id"].startswith("P1-base-")],
+            "adapted_test": adapted, "paired_comparisons": contrasts,
+            "scope": "New task groups in the same synthetic domain; no new tool schemas or selection seeds. Base protocol comparison is inference-only, not an isolated training-effect estimate."}

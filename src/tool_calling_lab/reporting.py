@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 
 from .io import sha256, write_json
-from .analysis import aggregate
+from .analysis import aggregate, protocol_comparison
+from .diagnostics import failure_analysis
 
 
 def collect(root, report_path="reports/experiments.json", manifest_path="artifacts/manifests/runs.json"):
@@ -18,6 +19,7 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
         row = {"run_id": record["run_id"], "status": record["status"], "kind": record["kind"],
                "git_commit": record["git_commit"], "seed": record["seed"],
                "strategy": record["strategy"], "split": record["split"], "gpu_hours": record.get("gpu_hours"),
+               "protocol": record.get("protocol", "legacy"),
                "record": str(record_path)}
         metrics_path = run_dir/"metrics.json"
         if metrics_path.is_file() and record["status"] == "completed":
@@ -25,7 +27,8 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
             # Only comparison-relevant numbers; complete diagnostics remain at source.
             row["summary"] = {k: metrics[k] for k in ["tasks", "successes", "task_success_rate", "mean_latency_seconds",
                 "actual_input_tokens", "actual_loss_tokens", "optimizer_steps", "training_tokens_per_second",
-                "peak_allocated_mib", "save_reload_verified", "max_observed_length"] if k in metrics}
+                "peak_allocated_mib", "save_reload_verified", "max_observed_length",
+                "total_input_tokens", "total_generated_tokens", "format_valid_rate"] if k in metrics}
         rows.append(row)
         manifests.append({"run_id": record["run_id"], "record": str(record_path),
                           "files": [{"relative_path": str(p.relative_to(run_dir)), "sha256": sha256(p), "bytes": p.stat().st_size}
@@ -36,8 +39,11 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
               "resource_ledger": str(ledger),
               "remaining_gpu_hours": max(0,json.loads(Path("configs/budget.json").read_text())["total_gpu_hours"]-used),
               "aggregate": aggregate(rows),
+              "protocol_comparison": protocol_comparison(rows),
+              "failure_analysis": failure_analysis(rows),
               "limitations": ["自动数据，人工审核未完成", "有限模板簇和两个同类未见查表工具", "各方法仅一个固定选样种子，三个训练种子",
-                              "开发集用于权重与分析；本轮测试结果不用于调参", "不支持中途训练恢复；辅助指标尚未全部独立实现",
+                              "首轮测试已用于后续开发；协议活动使用另行冻结的新任务，不重新调参", "不支持中途训练恢复；辅助指标尚未全部独立实现",
+                              "原生基线仅工具调用协议原生，终止答案仍用项目JSON；不同协议输入长度不同，推理token单列",
                               "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"]}
     write_json(report_path, result)
     write_json(manifest_path, {"root": str(root), "runs": manifests})

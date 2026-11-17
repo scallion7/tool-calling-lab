@@ -10,6 +10,7 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.000741556551721361,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/kernel-witness/run.json",
       "summary": {}
     },
@@ -22,6 +23,7 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.003468143145243327,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/model-probe/run.json",
       "summary": {
         "actual_input_tokens": 2391,
@@ -42,12 +44,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.01352488378683726,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 8,
         "task_success_rate": 0.1111111111111111,
-        "mean_latency_seconds": 0.5802279853184397
+        "mean_latency_seconds": 0.5802279853184397,
+        "format_valid_rate": 0.8888888888888888
       }
     },
     {
@@ -59,12 +63,14 @@
       "strategy": "random",
       "split": "train",
       "gpu_hours": 0.0863571666346656,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/run.json",
       "summary": {
         "tasks": 432,
         "successes": 48,
         "task_success_rate": 0.1111111111111111,
-        "mean_latency_seconds": 0.7039345431495113
+        "mean_latency_seconds": 0.7039345431495113,
+        "format_valid_rate": 0.8888888888888888
       }
     },
     {
@@ -76,12 +82,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.010576265321837532,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 16,
         "task_success_rate": 0.2222222222222222,
-        "mean_latency_seconds": 0.43129399426268517
+        "mean_latency_seconds": 0.43129399426268517,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -93,12 +101,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.012216772437095642,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 0,
         "task_success_rate": 0.0,
-        "mean_latency_seconds": 0.3876646444744741
+        "mean_latency_seconds": 0.3876646444744741,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -110,6 +120,7 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.02328901105456882,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42/run.json",
       "summary": {
         "actual_input_tokens": 199710,
@@ -130,12 +141,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.02814362068970998,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 68,
         "task_success_rate": 0.9444444444444444,
-        "mean_latency_seconds": 1.3162995267290778
+        "mean_latency_seconds": 1.3162995267290778,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -147,12 +160,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.027531071768866645,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 59,
         "task_success_rate": 0.8194444444444444,
-        "mean_latency_seconds": 1.2824071445017278
+        "mean_latency_seconds": 1.2824071445017278,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -164,12 +179,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.03148209101623959,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.1101671921472491
+        "mean_latency_seconds": 1.1101671921472491,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -181,6 +198,7 @@
       "strategy": "error",
       "split": "dev",
       "gpu_hours": 0.023817927440007526,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42/run.json",
       "summary": {
         "actual_input_tokens": 199948,
@@ -201,12 +219,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.023400960167249043,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 65,
         "task_success_rate": 0.9027777777777778,
-        "mean_latency_seconds": 1.0756477187419984
+        "mean_latency_seconds": 1.0756477187419984,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -218,12 +238,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.02338695380422804,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 56,
         "task_success_rate": 0.7777777777777778,
-        "mean_latency_seconds": 1.0736935089161206
+        "mean_latency_seconds": 1.0736935089161206,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -235,12 +257,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.031969887812932335,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.1291882470880712
+        "mean_latency_seconds": 1.1291882470880712,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -252,6 +276,7 @@
       "strategy": "diverse",
       "split": "dev",
       "gpu_hours": 0.02319333248668247,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42/run.json",
       "summary": {
         "actual_input_tokens": 199882,
@@ -272,12 +297,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.024040835830900404,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 68,
         "task_success_rate": 0.9444444444444444,
-        "mean_latency_seconds": 1.102919745191078
+        "mean_latency_seconds": 1.102919745191078,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -289,12 +316,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.02977049277888404,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 59,
         "task_success_rate": 0.8194444444444444,
-        "mean_latency_seconds": 1.3907582982986544
+        "mean_latency_seconds": 1.3907582982986544,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -306,12 +335,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.03502918899059296,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.2404740979060687
+        "mean_latency_seconds": 1.2404740979060687,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -323,6 +354,7 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.023303547302881877,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43/run.json",
       "summary": {
         "actual_input_tokens": 199710,
@@ -343,12 +375,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.02359564787811703,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 67,
         "task_success_rate": 0.9305555555555556,
-        "mean_latency_seconds": 1.0871624909826398
+        "mean_latency_seconds": 1.0871624909826398,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -360,12 +394,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.023581369055642024,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 59,
         "task_success_rate": 0.8194444444444444,
-        "mean_latency_seconds": 1.0805440201462868
+        "mean_latency_seconds": 1.0805440201462868,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -377,12 +413,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.03209564573234982,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.132273797331436
+        "mean_latency_seconds": 1.132273797331436,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -394,6 +432,7 @@
       "strategy": "error",
       "split": "dev",
       "gpu_hours": 0.023264534208509657,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43/run.json",
       "summary": {
         "actual_input_tokens": 199948,
@@ -414,12 +453,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.02744797646999359,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 66,
         "task_success_rate": 0.9166666666666666,
-        "mean_latency_seconds": 1.2786038931646746
+        "mean_latency_seconds": 1.2786038931646746,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -431,12 +472,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.023386295702722337,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 56,
         "task_success_rate": 0.7777777777777778,
-        "mean_latency_seconds": 1.068809563617429
+        "mean_latency_seconds": 1.068809563617429,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -448,12 +491,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.031816241211361354,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.1201422203860905
+        "mean_latency_seconds": 1.1201422203860905,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -465,6 +510,7 @@
       "strategy": "diverse",
       "split": "dev",
       "gpu_hours": 0.023526598612467448,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43/run.json",
       "summary": {
         "actual_input_tokens": 199882,
@@ -485,12 +531,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.023567558725674946,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 68,
         "task_success_rate": 0.9444444444444444,
-        "mean_latency_seconds": 1.0772252555147537
+        "mean_latency_seconds": 1.0772252555147537,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -502,12 +550,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.025709418257077534,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 59,
         "task_success_rate": 0.8194444444444444,
-        "mean_latency_seconds": 1.1934686426538974
+        "mean_latency_seconds": 1.1934686426538974,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -519,12 +569,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.0342222265402476,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.2124800046464468
+        "mean_latency_seconds": 1.2124800046464468,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -536,6 +588,7 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.023832808534304303,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44/run.json",
       "summary": {
         "actual_input_tokens": 199710,
@@ -556,12 +609,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.023860096799002754,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 68,
         "task_success_rate": 0.9444444444444444,
-        "mean_latency_seconds": 1.0954024972193617
+        "mean_latency_seconds": 1.0954024972193617,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -573,12 +628,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.02333131406042311,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 59,
         "task_success_rate": 0.8194444444444444,
-        "mean_latency_seconds": 1.062220062659536
+        "mean_latency_seconds": 1.062220062659536,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -590,12 +647,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.0315801414516237,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.1118852388511489
+        "mean_latency_seconds": 1.1118852388511489,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -607,6 +666,7 @@
       "strategy": "error",
       "split": "dev",
       "gpu_hours": 0.02391540639930301,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44/run.json",
       "summary": {
         "actual_input_tokens": 199948,
@@ -627,12 +687,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.023525771763589647,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 66,
         "task_success_rate": 0.9166666666666666,
-        "mean_latency_seconds": 1.0740910202795122
+        "mean_latency_seconds": 1.0740910202795122,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -644,12 +706,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.0230528728167216,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 56,
         "task_success_rate": 0.7777777777777778,
-        "mean_latency_seconds": 1.0561258751097031
+        "mean_latency_seconds": 1.0561258751097031,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -661,12 +725,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.03248353865411546,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.1450709996691633
+        "mean_latency_seconds": 1.1450709996691633,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -678,6 +744,7 @@
       "strategy": "diverse",
       "split": "dev",
       "gpu_hours": 0.02395748688115014,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44/run.json",
       "summary": {
         "actual_input_tokens": 199882,
@@ -698,12 +765,14 @@
       "strategy": "random",
       "split": "dev",
       "gpu_hours": 0.02515270319249895,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-dev/run.json",
       "summary": {
         "tasks": 72,
         "successes": 67,
         "task_success_rate": 0.9305555555555556,
-        "mean_latency_seconds": 1.166299586248998
+        "mean_latency_seconds": 1.166299586248998,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -715,12 +784,14 @@
       "strategy": "random",
       "split": "test",
       "gpu_hours": 0.023122557004292808,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-test/run.json",
       "summary": {
         "tasks": 72,
         "successes": 59,
         "task_success_rate": 0.8194444444444444,
-        "mean_latency_seconds": 1.0540754077341665
+        "mean_latency_seconds": 1.0540754077341665,
+        "format_valid_rate": 1.0
       }
     },
     {
@@ -732,12 +803,14 @@
       "strategy": "random",
       "split": "unseen_test",
       "gpu_hours": 0.03317939506636725,
+      "protocol": "legacy",
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-unseen_test/run.json",
       "summary": {
         "tasks": 96,
         "successes": 96,
         "task_success_rate": 1.0,
-        "mean_latency_seconds": 1.1714580150534555
+        "mean_latency_seconds": 1.1714580150534555,
+        "format_valid_rate": 1.0
       }
     }
   ],
@@ -1123,12 +1196,997 @@
       }
     }
   },
+  "protocol_comparison": {
+    "specification": "configs/protocol_campaign.json",
+    "manifest": "data/manifests/holdout.json",
+    "completed_runs": 0,
+    "planned_runs": 15,
+    "base_run_ids": [],
+    "adapted_test": {},
+    "paired_comparisons": [],
+    "scope": "New task groups in the same synthetic domain; no new tool schemas or selection seeds. Base protocol comparison is inference-only, not an isolated training-effect estimate."
+  },
+  "failure_analysis": {
+    "classification_version": "failure-diagnostics-v1",
+    "interpretation": "Post-hoc diagnostics; historical success/failure labels are unchanged. Subtype counts may overlap and use wrong_answer tasks as denominator. Field omissions/additions refer to top-level requested answer fields.",
+    "runs": [
+      {
+        "run_id": "E0-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 64,
+        "original_failure_counts": {
+          "invalid_format": 8,
+          "wrong_tool_or_arguments": 56
+        },
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [
+          {
+            "task_id": "dev-get_order:status,total-003",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          },
+          {
+            "task_id": "dev-direct:add_integers-002",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E0-pool",
+        "split": "train",
+        "tasks": 432,
+        "failures": 384,
+        "original_failure_counts": {
+          "invalid_format": 48,
+          "wrong_answer": 24,
+          "wrong_tool_or_arguments": 312
+        },
+        "wrong_answer": {
+          "denominator": 24,
+          "subtype_counts": {
+            "incorrect_values": 24
+          }
+        },
+        "examples": [
+          {
+            "task_id": "train-returns:window_days-009",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/train.jsonl"
+          },
+          {
+            "task_id": "train-get_store_hours:close-014",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/train.jsonl"
+          },
+          {
+            "task_id": "train-direct:copy_literal-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/train.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/train.jsonl"
+        }
+      },
+      {
+        "run_id": "E0-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 56,
+        "original_failure_counts": {
+          "wrong_tool_or_arguments": 56
+        },
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E0-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E0-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E0-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 96,
+        "original_failure_counts": {
+          "wrong_tool_or_arguments": 96
+        },
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [
+          {
+            "task_id": "unseen_test-get_coupon:discount_percent-000",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E0-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E0-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed42-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 4
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "incorrect_values": 4
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-003",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed42-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 13,
+        "original_failure_counts": {
+          "wrong_answer": 13
+        },
+        "wrong_answer": {
+          "denominator": 13,
+          "subtype_counts": {
+            "incorrect_values": 5,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed42-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 7,
+        "original_failure_counts": {
+          "wrong_answer": 7
+        },
+        "wrong_answer": {
+          "denominator": 7,
+          "subtype_counts": {
+            "incorrect_values": 7
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed42-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 16,
+        "original_failure_counts": {
+          "wrong_answer": 16
+        },
+        "wrong_answer": {
+          "denominator": 16,
+          "subtype_counts": {
+            "incorrect_values": 8,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed42-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 4
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "incorrect_values": 4
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-003",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed42-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 13,
+        "original_failure_counts": {
+          "wrong_answer": 13
+        },
+        "wrong_answer": {
+          "denominator": 13,
+          "subtype_counts": {
+            "incorrect_values": 5,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed43-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 5,
+        "original_failure_counts": {
+          "wrong_answer": 5
+        },
+        "wrong_answer": {
+          "denominator": 5,
+          "subtype_counts": {
+            "incorrect_values": 5
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed43-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 13,
+        "original_failure_counts": {
+          "wrong_answer": 13
+        },
+        "wrong_answer": {
+          "denominator": 13,
+          "subtype_counts": {
+            "incorrect_values": 5,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed43-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed43-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 6,
+        "original_failure_counts": {
+          "wrong_answer": 6
+        },
+        "wrong_answer": {
+          "denominator": 6,
+          "subtype_counts": {
+            "incorrect_values": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed43-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 16,
+        "original_failure_counts": {
+          "wrong_answer": 16
+        },
+        "wrong_answer": {
+          "denominator": 16,
+          "subtype_counts": {
+            "incorrect_values": 8,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed43-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed43-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 4
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "incorrect_values": 4
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-003",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed43-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 13,
+        "original_failure_counts": {
+          "wrong_answer": 13
+        },
+        "wrong_answer": {
+          "denominator": 13,
+          "subtype_counts": {
+            "incorrect_values": 5,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed43-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed44-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 4
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "incorrect_values": 4
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-003",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed44-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 13,
+        "original_failure_counts": {
+          "wrong_answer": 13
+        },
+        "wrong_answer": {
+          "denominator": 13,
+          "subtype_counts": {
+            "incorrect_values": 5,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E1-seed44-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed44-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 6,
+        "original_failure_counts": {
+          "wrong_answer": 6
+        },
+        "wrong_answer": {
+          "denominator": 6,
+          "subtype_counts": {
+            "incorrect_values": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed44-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 16,
+        "original_failure_counts": {
+          "wrong_answer": 16
+        },
+        "wrong_answer": {
+          "denominator": 16,
+          "subtype_counts": {
+            "incorrect_values": 8,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E2-seed44-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed44-dev",
+        "split": "dev",
+        "tasks": 72,
+        "failures": 5,
+        "original_failure_counts": {
+          "wrong_answer": 5
+        },
+        "wrong_answer": {
+          "denominator": 5,
+          "subtype_counts": {
+            "incorrect_values": 5
+          }
+        },
+        "examples": [
+          {
+            "task_id": "dev-returns:remaining_days-003",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed44-test",
+        "split": "test",
+        "tasks": 72,
+        "failures": 13,
+        "original_failure_counts": {
+          "wrong_answer": 13
+        },
+        "wrong_answer": {
+          "denominator": 13,
+          "subtype_counts": {
+            "incorrect_values": 5,
+            "missing_fields": 8
+          }
+        },
+        "examples": [
+          {
+            "task_id": "test-returns:eligible,remaining_days-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          },
+          {
+            "task_id": "test-get_policy:days,opened_allowed-006",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "E3-seed44-unseen_test",
+        "split": "unseen_test",
+        "tasks": 96,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl"
+        }
+      }
+    ]
+  },
   "limitations": [
     "自动数据，人工审核未完成",
     "有限模板簇和两个同类未见查表工具",
     "各方法仅一个固定选样种子，三个训练种子",
-    "开发集用于权重与分析；本轮测试结果不用于调参",
+    "首轮测试已用于后续开发；协议活动使用另行冻结的新任务，不重新调参",
     "不支持中途训练恢复；辅助指标尚未全部独立实现",
+    "原生基线仅工具调用协议原生，终止答案仍用项目JSON；不同协议输入长度不同，推理token单列",
     "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"
   ]
 }

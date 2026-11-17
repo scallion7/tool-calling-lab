@@ -102,7 +102,7 @@ uv run --locked --extra train pytest
 uv run --locked --extra train tool-lab run --run-id kernel-witness --kind witness --hours 0.05
 ```
 
-最后一条是 seeded CUDA kernel witness，stdout 日志应包含 `WITNESS torch.Size([8, 8]) NVIDIA GeForce RTX 3090`。此命令只执行一次；已有同名运行应检查结果，不能覆盖。模型运行前 Git 工作区必须干净。GPU 由 [budget.json](../configs/budget.json) 的 UUID 绑定，显存占用低于 500MiB 且空闲显存至少 18000MiB 才启动；不操作 GPU 1、2 上已有进程。运行环境限定 4 个 CPU 线程。CUDA wheel 为 cu126，不代表系统安装 CUDA Toolkit。
+最后一条是历史 seeded CUDA kernel witness，stdout 日志应包含 `WITNESS torch.Size([8, 8]) NVIDIA GeForce RTX 3090`。已有同名运行应检查结果，不能覆盖。模型运行前 Git 工作区必须干净。GPU 由 [budget.json](../configs/budget.json) 的 UUID 绑定，显存占用低于 500MiB 且空闲显存至少 18000MiB 才启动；不操作其他用户的进程。运行环境限定 4 个 CPU 线程。CUDA wheel 为 cu126，不代表系统安装 CUDA Toolkit。
 
 ```bash
 uv run --locked --extra train tool-lab run --run-id model-probe --kind probe --hours 0.25
@@ -140,4 +140,24 @@ uv run --locked --extra train python scripts/run_baselines.py
 
 ### 收尾时的 GPU 可见性变化
 
-2026-11-17 收尾复查时，`nvidia-smi` 仅列出两张 3090：UUID `GPU-55e0bb86-64ec-f95a-1f74-0353410eb826` 与 `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`。原训练 UUID `GPU-1d485f43-8e29-a240-21e7-535eabbe7d3e` 当前不可见；原因尚未诊断。规范 environment.json 反映当前观察，42 个历史 run.json 保留实际运行时记录。预算配置保留已用 GPU UUID，不按变化后的索引自动迁移；未来要启动新模型运行，先重新检查硬件并明确选择空闲 UUID。仅重建已完成报告无需 GPU。
+2026-11-17 收尾复查时，`nvidia-smi` 仅列出两张 3090：UUID `GPU-55e0bb86-64ec-f95a-1f74-0353410eb826` 与 `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`。原训练 UUID `GPU-1d485f43-8e29-a240-21e7-535eabbe7d3e` 当前不可见；原因尚未诊断。42 个历史 run.json 保留实际运行时记录。接续时用户指定 GPU 1，重新核验该卡仅占用 15MiB 后，将预算配置显式绑定其 UUID `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`；GPU 0 已有其他进程占用。每次新运行仍检查 UUID 与占用，不依赖索引稳定性。
+
+### 新任务上的协议基线
+
+复用现有 `.venv` 与模型缓存，依赖未改。环境规范仍为 `pyproject.toml` + `uv.lock`；其 SHA-256 记录于 environment.json，当前分别为 `ec509f8bba10b59a6cd496c5a2d42102a11be4788299cff1c79f712e6d0bc516` 和 `819d3258baa5fbc686c0239f89f4bd0a783008298dcbfb68b1be737a87815913`。新 GPU 的 witness 使用独立运行 ID，沿用同一资源账本：
+
+```bash
+uv run --locked --extra train tool-lab run --run-id kernel-witness-gpu1 --kind witness --hours 0.05
+```
+
+此命令只执行一次；如果记录已存在，核对其 completed 状态、UUID 和 stdout 中的 WITNESS。完成 CPU 验证并提交后运行冻结活动：
+
+```bash
+uv run --locked --extra train tool-lab build-holdout
+uv run --locked --extra train pytest -q
+uv run --locked --extra train python scripts/run_protocol_baselines.py
+```
+
+新数据规范清单为 `data/manifests/holdout.json`；新数据拒绝覆盖变化的已冻结文件。活动规格 `configs/protocol_campaign.json` 预定 3 种原始模型协议 × dev/test，以及已有 E1/E2/E3 三训练种子在新 test 上的 legacy 评测，共 15 次推理，不重新训练。单次上限 0.25 小时，计入既有 12 小时累计额度。脚本严格复用完成且模型、数据、协议源码、评测源码、适配器哈希一致的运行；不能通过覆盖失败运行来隐藏消耗。
+
+`native` 使用固定 Qwen chat template 的工具协议，终止 answer/clarify 仍为本项目 JSON，并非完全自由语言原生评测。各协议解码上限相同，输入/生成 token 另计。旧测试已用于开发，新集合仍是同域自动模拟，不代表新工具泛化或人工审核完成。不要在活动期间修改源码或生成报告；脚本完成后统一更新唯一 reports/experiments.json。

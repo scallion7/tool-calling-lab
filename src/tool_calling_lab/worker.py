@@ -5,9 +5,10 @@ import sys
 import time
 
 from .data import reference_actions
-from .evaluation import EVALUATOR_VERSION, evaluate, parse_action, summarize
+from .evaluation import EVALUATOR_VERSION, evaluate, evaluator_version, summarize
 from .io import read_jsonl, sha256, write_json, write_jsonl
-from .protocol import initial_messages, append_observation, training_examples
+from .protocol import (PROTOCOL_VERSION, initial_messages, append_observation, training_examples,
+                       chat_template_kwargs, parse_model_action, encode_json)
 from .sandbox import Sandbox
 from .selection import choose, error_weights
 
@@ -38,16 +39,18 @@ def eval_model(record, config, model, tokenizer):
     if record["limit_tasks"]:
         tasks = tasks[:record["limit_tasks"]]
     model.eval()
+    protocol = record.get("protocol", "legacy")
     results, latencies = [], []
     path = Path(record["run_dir"]) / "trajectories.jsonl"
     with path.open("w") as out:
         for task in tasks:
-            messages = initial_messages(task)
+            messages = initial_messages(task, protocol)
             env = Sandbox(task["state"], task["tools"])
-            actions = []
+            actions, raw_outputs, token_counts = [], [], []
             started = time.perf_counter()
             for _ in range(config["max_actions"]):
-                ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_tensors="pt").to("cuda")
+                ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
+                                                    return_tensors="pt", **chat_template_kwargs(task, protocol)).to("cuda")
                 if ids.shape[1] + config["max_new_tokens"] > config["max_length"]:
                     actions.append("CONTEXT_LIMIT")
                     break
@@ -55,27 +58,38 @@ def eval_model(record, config, model, tokenizer):
                     output = model.generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=config["max_new_tokens"],
                                             do_sample=False, temperature=None, top_p=None, top_k=None,
                                             pad_token_id=tokenizer.eos_token_id, use_cache=True)
-                raw = tokenizer.decode(output[0, ids.shape[1]:], skip_special_tokens=True).strip()
-                actions.append(raw)
+                decoded = tokenizer.decode(output[0, ids.shape[1]:], skip_special_tokens=True)
+                raw_outputs.append(decoded)
+                raw = decoded.strip()
+                token_counts.append({"input_tokens": int(ids.shape[1]),
+                                     "generated_tokens": int(output.shape[1] - ids.shape[1])})
                 try:
-                    action = parse_action(raw)
+                    action = parse_model_action(raw, protocol)
                 except (ValueError, TypeError):
+                    # A native/strict-protocol violation must not accidentally
+                    # pass the legacy evaluator (e.g. an untagged native call).
+                    actions.append(raw if protocol == "legacy" else "PROTOCOL_ERROR")
                     break
+                actions.append(raw if protocol == "legacy" else encode_json(action))
                 if action["type"] != "call":
                     break
-                append_observation(messages, action, env.call(action["tool"], action["arguments"]))
+                append_observation(messages, action, env.call(action["tool"], action["arguments"]), protocol)
             torch.cuda.synchronize()
             duration = time.perf_counter() - started
             result = evaluate(task, actions, config["max_actions"])
             if actions and actions[-1] == "CONTEXT_LIMIT":
                 result["failure"] = "context_limit"
-            result.update(actions=actions, latency_seconds=duration)
+            result.update(actions=actions, raw_outputs=raw_outputs, token_counts=token_counts,
+                          protocol=protocol, latency_seconds=duration)
             out.write(json.dumps(result, ensure_ascii=False)+"\n"); out.flush()
             results.append(result); latencies.append(duration)
             if len(results) % 12 == 0:
                 print(f"evaluated {len(results)}/{len(tasks)} success={sum(r['success'] for r in results)}", flush=True)
     stats = summarize(results)
-    stats.update(split=record["split"], limit_tasks=record["limit_tasks"], evaluator_version=EVALUATOR_VERSION,
+    stats.update(split=record["split"], limit_tasks=record["limit_tasks"], evaluator_version=evaluator_version(tasks),
+                 protocol=protocol, protocol_version=PROTOCOL_VERSION,
+                 total_input_tokens=sum(t["input_tokens"] for r in results for t in r["token_counts"]),
+                 total_generated_tokens=sum(t["generated_tokens"] for r in results for t in r["token_counts"]),
                  mean_latency_seconds=sum(latencies)/len(latencies) if latencies else None,
                  trajectories_sha256=sha256(path), evidence_level="exploratory_automatic_data_single_seed")
     write_json(Path(record["run_dir"])/"metrics.json", stats)

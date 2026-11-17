@@ -5,6 +5,7 @@ import subprocess
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from .io import sha256
 
 
 def inspect_environment():
@@ -30,4 +31,6 @@ def inspect_environment():
         "gpus": [dict(zip(keys, map(str.strip, line.split(",")))) for line in gpu.stdout.splitlines()],
         "packages": packages,
         "budget_config": "configs/budget.json",
+        "dependency_spec_sha256": {name: sha256(name) for name in ("pyproject.toml", "uv.lock")},
+        "environment_reuse": "Compare these hashes with the previous committed environment record before rebuilding",
     }

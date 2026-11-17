@@ -12,6 +12,9 @@ def main():
     data = commands.add_parser("build-data")
     data.add_argument("--root", default="~/artifacts/tool-calling-lab")
     data.add_argument("--manifest", default="data/manifests/synthetic.json")
+    holdout = commands.add_parser("build-holdout")
+    holdout.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    holdout.add_argument("--manifest", default="data/manifests/holdout.json")
     run = commands.add_parser("run")
     run.add_argument("--run-id", required=True)
     run.add_argument("--kind", choices=["witness", "probe", "eval", "train"], required=True)
@@ -26,6 +29,7 @@ def main():
     run.add_argument("--dev-errors")
     run.add_argument("--pool-errors")
     run.add_argument("--limit-tasks", type=int)
+    run.add_argument("--protocol", choices=["legacy", "explicit_json", "native"], default="legacy")
     report = commands.add_parser("report")
     report.add_argument("--root", default="~/artifacts/tool-calling-lab")
     replay = commands.add_parser("replay-eval")
@@ -42,6 +46,9 @@ def main():
     elif args.command == "run":
         from .runtime import supervise
         supervise(args)
+    elif args.command == "build-holdout":
+        from .holdout import build_holdout
+        print(json.dumps(build_holdout(args.root, args.manifest), ensure_ascii=False, indent=2))
     elif args.command == "report":
         from .reporting import collect
         print(json.dumps(collect(args.root), ensure_ascii=False, indent=2))

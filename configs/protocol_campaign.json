@@ -1,0 +1,15 @@
+{
+  "campaign": "protocol-holdout-v1",
+  "manifest": "data/manifests/holdout.json",
+  "model_config": "configs/model.json",
+  "base_protocols": ["legacy", "explicit_json", "native"],
+  "base_splits": ["dev", "test"],
+  "adapted_methods": ["E1", "E2", "E3"],
+  "adapted_seeds": [42, 43, 44],
+  "adapted_protocol": "legacy",
+  "adapted_split": "test",
+  "max_hours_per_run": 0.25,
+  "purpose": "Compare unadapted protocol baselines, then validate the existing fixed selections on new held-out tasks; no retraining or selection tuning.",
+  "test_policy": "Frozen before inference; inspect all predeclared test comparisons only after completing the campaign. Any test-informed changes require another independent task set.",
+  "limitations": ["Automatic synthetic tasks pending human review", "Native tool calls retain the project terminal JSON contract", "Different protocols have different prompt-token costs; report them rather than claim identical inference compute", "Nine adapters represent three training seeds but only one selection seed per method"]
+}

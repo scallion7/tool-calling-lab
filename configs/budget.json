@@ -3,7 +3,7 @@
   "total_gpu_hours": 12,
   "max_run_hours": 2,
   "external_cost_limit": 0,
-  "gpu_uuid": "GPU-1d485f43-8e29-a240-21e7-535eabbe7d3e",
+  "gpu_uuid": "GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e",
   "minimum_free_mib": 18000,
   "artifact_root": "~/artifacts/tool-calling-lab"
 }

@@ -6,13 +6,18 @@ from collections import Counter
 from .sandbox import Sandbox
 
 EVALUATOR_VERSION = "execution-v1.1-numeric"
+ORDERED_EVALUATOR_VERSION = "execution-v1.2-ordered"
+
+
+def evaluator_version(tasks):
+    return ORDERED_EVALUATOR_VERSION if any(t["goal"].get("enforce_call_order") for t in tasks) else EVALUATOR_VERSION
 
 
 def equal(a, b):
     if type(a) is bool or type(b) is bool:
         return type(a) is bool and type(b) is bool and a == b
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
-        return math.isfinite(a) and math.isfinite(b) and a == b
+        return (not isinstance(a, float) or math.isfinite(a)) and (not isinstance(b, float) or math.isfinite(b)) and a == b
     if isinstance(a, dict) and isinstance(b, dict):
         return a.keys() == b.keys() and all(equal(a[k], b[k]) for k in a)
     if isinstance(a, list) and isinstance(b, list):
@@ -65,9 +70,25 @@ def evaluate(task, actions, max_actions=4):
     goal = task["goal"]
     matched = [any(c["tool"] == r["tool"] and equal(c["arguments"], r["arguments"])
                    and "error" not in c["result"] for c in calls) for r in goal["required_calls"]]
+    if goal.get("enforce_call_order"):
+        # Match a successful subsequence with distinct call evidence. Failed
+        # attempts may be recovered, but a policy read before its order is not
+        # evidence of following the requested order-dependent workflow.
+        cursor = 0
+        for required in goal["required_calls"]:
+            for index in range(cursor, len(calls)):
+                call = calls[index]
+                if (call["tool"] == required["tool"] and equal(call["arguments"], required["arguments"])
+                        and "error" not in call["result"]):
+                    cursor = index + 1
+                    break
+            else:
+                if all(matched):
+                    errors.append("wrong_call_order")
+                break
     answer_ok = terminal is not None and equal(terminal, goal["terminal"])
     success = answer_ok and all(matched) and format_valid and not any(
-        e in errors for e in ["action_limit", "action_after_terminal", "tool_not_allowed"])
+        e in errors for e in ["action_limit", "action_after_terminal", "tool_not_allowed", "wrong_call_order"])
     if not goal["required_calls"] and calls:
         success = False
         errors.append("unnecessary_call")
