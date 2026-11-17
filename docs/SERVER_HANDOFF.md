@@ -196,7 +196,7 @@ R2完成时为45/45项：6次新训练、39次评测。运行源码固定提交�
 
 R2测试当时已进入分析，不再用于后续改进的独立验证。R2完整独立审计当时因服务usage limit未完成，历史状态为REVIEW_UNAVAILABLE；确定性工程校验不作为替代。当时40条人工审核引用为pending，inventory_count的冗余product_ids排序提示列入审核；冻结数据和评分未改，详细案例引用见EXPERIMENT_LOG。当前审核队列和审计状态按下方R3完成交接及根目录规范审计文件读取。
 
-### R3 当前入口
+### R3 历史入口
 
 R3沿用同一Python环境、模型缓存、GPU1 UUID和累计账本；总预算起点103项/2.1750077509880077小时。每次启动重新检查占用，本轮准备期间曾有外部进程占用GPU1，进程自行退出后恢复空闲，没有操作其他项目进程。
 
@@ -238,3 +238,27 @@ R3预定50项已全部completed：6次新训练、44次评测，原始模型两�
 当前主比较targeted_added−random_added在test上均值差为0，未满足预定收益判据。随机新增相对original是辅助比较，不能据其改善宣称定向选样有效。新增六次训练只匹配输入token，loss token和优化步不同，不能称为完全等计算量。九个适配器的108个fault任务均触发错误，但没有观察到重试或成功恢复；clean/fault混合成功率不能用作恢复率。
 
 审核队列118条仍pending，真实审核人员继续使用上述review-task与record-review命令。R3新测试已用于结果分析，后续开发先补受控跨轮重试、正确工具值后的运算及严格输出能力，并保留同输入预算随机对照；所有后续改进均需新的独立冻结测试，不修改本轮数据或评分。新运行前仍检查GPU1 UUID、占用与干净Git状态，验证后直接提交并推送main。
+
+### R4 当前入口
+
+R4沿用原Python环境、缓存和GPU1 UUID；`pyproject.toml`及`uv.lock`哈希与前述环境记录一致，直接复用，不新建环境。累计账本起点153项、2.9614277684688584 GPU小时；本轮新增最多2小时、每项最多0.25小时，总预算仍为12小时，外部费用0。GPU占用随共享任务变化，每次新运行重新核验。
+
+```bash
+uv run --locked --extra train tool-lab build-retry-data
+uv run --locked --extra train tool-lab audit-data
+uv run --locked --extra train tool-lab review-queue
+uv run --locked --extra train pytest -q
+uv run --locked --extra train python scripts/run_retry.py --dry-run
+```
+
+数据应为384训练、32开发、32正常测试、48恢复测试，共496题；dry-run为39项、6训练、33评测、9适配器。审核队列在旧118条上追加52条，共170条，自动命令只验证或追加pending引用。完整数据仍在既有artifact根目录的`data/retry-suite-v1`，唯一清单为`data/manifests/retry.json`。脚本拒绝覆盖已有的不同数据。
+
+工作区已提交、输入冻结且GPU1空闲后执行：
+
+```bash
+uv run --locked --extra train python scripts/run_retry.py
+```
+
+当前源码变化后，旧R3入口也会拒绝复用；历史查看使用`tool-lab report`，要复现原运行命令须使用各自冻结提交。R4已完成项复用时检查执行源码、依赖锁、预算配置、模型/数据、适配器及输出哈希，失败不自动重试。结果写入唯一`reports/experiments.json`的`retry_comparison`，未完成项保持明确的缺失状态；正式主比较是fault分配成功率，不能改用clean/fault混合成功率。新诊断只解释保存的输出，不修改评分。
+
+人审继续使用`review-task --manifest data/manifests/retry.json`及`record-review`命令，由真实审核人员提供任务ID、身份和判断。不要把机器通过改写为人工通过。当前完成状态与结果审计见README、EXPERIMENT_LOG和根目录规范审计文件；历史结论在Git中保留，不创建副本。

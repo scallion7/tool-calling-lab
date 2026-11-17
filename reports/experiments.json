@@ -6675,6 +6675,847 @@
       "Automatic simulation, pending human review and JSON terminal contracts limit external validity."
     ]
   },
+  "retry_comparison": {
+    "specification": "configs/retry_campaign.json",
+    "manifest": "data/manifests/retry.json",
+    "planned_runs": 39,
+    "completed_runs": 0,
+    "complete": false,
+    "planned_new_training_runs": 6,
+    "completed_new_training_runs": 0,
+    "planned_evaluation_runs": 33,
+    "completed_evaluation_runs": 0,
+    "missing_or_incomplete_runs": [
+      {
+        "run_id": "R4-base-legacy-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-base-native-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train42",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train43",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train44",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train42",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train43",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train44",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train42-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train43-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train44-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train42-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train43-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train44-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train42-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train43-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train44-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-base-legacy-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-base-native-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train42-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train43-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train44-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train42-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train43-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train44-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train42-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train43-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train44-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-base-legacy-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-base-native-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train42-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train43-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-r3_random-train44-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train42-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train43-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-clean_random-train44-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train42-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train43-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R4-retry_random-train44-recovery_test",
+        "status": "not_started"
+      }
+    ],
+    "selection_seed": 42,
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "base_protocols": [],
+    "methods": {
+      "r3_random": {
+        "dev": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        },
+        "test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        },
+        "recovery_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        }
+      },
+      "clean_random": {
+        "dev": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        },
+        "test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        },
+        "recovery_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        }
+      },
+      "retry_random": {
+        "dev": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        },
+        "test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        },
+        "recovery_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {},
+          "by_condition": {
+            "clean": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            },
+            "fault": {
+              "complete": false,
+              "seeds": [],
+              "missing_seeds": [
+                42,
+                43,
+                44
+              ],
+              "tasks_per_seed": null,
+              "successes": [],
+              "mean_success_rate": null,
+              "training_seed_sd": null,
+              "by_category": {}
+            }
+          }
+        }
+      }
+    },
+    "paired_comparisons": [
+      {
+        "contrast": "retry_random-clean_random",
+        "split": "dev",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "retry_random-clean_random",
+        "split": "dev",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "retry_random-clean_random",
+        "split": "dev",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "retry_random-clean_random",
+        "split": "test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "retry_random-clean_random",
+        "split": "recovery_test",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "retry_random-clean_random",
+        "split": "recovery_test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "retry_random-clean_random",
+        "split": "recovery_test",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "primary": true,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "clean_random-r3_random",
+        "split": "dev",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "clean_random-r3_random",
+        "split": "dev",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "clean_random-r3_random",
+        "split": "dev",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "clean_random-r3_random",
+        "split": "test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "clean_random-r3_random",
+        "split": "recovery_test",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "clean_random-r3_random",
+        "split": "recovery_test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "clean_random-r3_random",
+        "split": "recovery_test",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      }
+    ],
+    "success_assessment": {
+      "status": "incomplete",
+      "supported": null,
+      "complete_matrix_required": true,
+      "rule": {
+        "conditional_group_interval_lower_gt": 0,
+        "positive_training_seed_directions_required": 3,
+        "max_clean_test_drop_percentage_points": 5
+      },
+      "primary_interval_pass": null,
+      "all_training_seeds_positive": null,
+      "clean_test_guardrail_pass": null
+    },
+    "training_budgets": [],
+    "training_pair_coverage": [],
+    "post_tool_diagnostics": [],
+    "controlled_recovery": {
+      "runs": [],
+      "paired_fault_minus_clean": [],
+      "denominators": {
+        "primary": "Task success / all fault-assigned recovery_test tasks, including unexposed tasks; only retry_random minus clean_random is primary.",
+        "recovery_given_exposure": "Successful observed later-turn recovery / actually exposed tasks; zero exposure is null.",
+        "clean_assignment_success": "Successes / all clean-assigned tasks; combined clean/fault success is not a recovery rate.",
+        "paired_fault_minus_clean": "Within-model paired fault minus clean success; descriptive, not the between-training-arm primary comparison."
+      }
+    },
+    "limitations": [
+      "Synthetic automatic data remain pending actual human review.",
+      "Fixed selection seed and three training seeds do not establish cross-selection robustness.",
+      "Whole-task random selection uses a deterministic token-only single-task completion when needed to meet the original tolerance; final subsets are not purely uniform random.",
+      "Equal input tokens do not match selected pair exposure, supervised tokens, steps or compute.",
+      "Task-group intervals are conditional on fitted models and selected data; descriptive, no multiple-testing claim.",
+      "A single explicitly hinted transient error on known tool schemas; held-out fault locations are not unseen tools.",
+      "Post-tool diagnostics use observed model trajectories, not a causal arithmetic intervention or repaired output score."
+    ]
+  },
   "failure_analysis": {
     "classification_version": "failure-diagnostics-v1",
     "tool_diagnostics_version": "call-diagnostics-v1",

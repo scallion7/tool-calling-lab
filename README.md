@@ -7,9 +7,10 @@
 ## 当前状态
 
 - 已完成首轮、P1 协议比较、R2 多种子任务扩展及 R3 新数据选样对照与受控恢复评测。累计 153 次运行均完成；R3 为 6 次新训练、44 次评测，复用 3 个历史适配器。
-- 228 项 CPU 测试通过；21 个正式训练适配器均在训练时通过保存重载校验。R3 的 1,320 条评测轨迹及 62,443 个生成 token IDs 已核验，与原记录一致。
+- 324 项 CPU 测试通过；21 个正式训练适配器均在训练时通过保存重载校验。R3 的 1,320 条评测轨迹及 62,443 个生成 token IDs 已核验，与原记录一致。
 - R3 使用 GPU 1，现已结束。累计 2.96143 / 12 GPU 小时，余 9.03857 小时；本轮新增 0.78642 小时，外部费用 0。
-- R3 完成后的独立审计为 `WARN`，未发现未解决的完整性缺陷；118 条数据引用仍待人工审核。结论与证据只维护在 [EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)；同模型家族审查为 provisional，机器核验不代替人审。
+- R3 完成后的独立审计为 `WARN`，未发现未解决的完整性缺陷；审核队列追加 R4 引用后共170条待人工审核。当前结论与证据只维护在 [EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)；同模型家族审查为 provisional，机器核验不代替人审。
+- R4 正在验证随机正常轨迹与随机重试轨迹的训练对照；新数据496题，预定6次训练、33次评测。当前完成数以规范报告的 `retry_comparison` 为准。
 - 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，按用户要求直接更新 `main`。
 
 ## 研究结果
@@ -49,13 +50,13 @@ R3 的未见工具 schema 曾在 R2 测试中曝光，只是未进入当前训�
 ```bash
 uv sync --locked --extra train
 uv run --locked --extra train pytest -q
-uv run --locked --extra train python scripts/run_remediation.py --dry-run
+uv run --locked --extra train python scripts/run_retry.py --dry-run
 ```
 
-当前入口执行预定R3活动，已完成项必须通过输入、源码、权重及输出校验才会复用。首次执行前按[服务器接续](docs/SERVER_HANDOFF.md#r3-当前入口)检查环境、数据、GPU UUID、预算和干净Git状态。历史R2的45项复用验证发生于其原冻结提交；当前执行源码已变化，不能直接用旧R2脚本复用。查看历史结果可用`tool-lab report`，不要修改旧运行记录绕过检查。
+当前入口执行预定R4活动，已完成项必须通过输入、源码、依赖锁、预算配置、权重及输出校验才会复用。首次执行前按[服务器接续](docs/SERVER_HANDOFF.md#r4-当前入口)检查环境、数据、GPU UUID、预算和干净Git状态。历史R2/R3复用验证发生于各自冻结提交；当前执行源码已变化，不能直接用旧入口复用。查看历史结果可用`tool-lab report`，不要修改旧运行记录绕过检查。
 
 ```bash
-uv run --locked --extra train python scripts/run_remediation.py
+uv run --locked --extra train python scripts/run_retry.py
 uv run --locked --extra train tool-lab review-queue
 uv run --locked --extra train tool-lab show-case --run-id R3-targeted_added-train42-test --task-id remediation-test-crossnight_net_minutes-000
 ```
@@ -70,4 +71,10 @@ uv run --locked --extra train tool-lab show-case --run-id R3-targeted_added-trai
 
 新增[数据质量报告](reports/data_quality.json)只记录机器发现；人工队列保持待审。可用`tool-lab audit-data`重建报告、`tool-lab review-queue`核验引用，人工审核人员使用`record-review`具名记录实际结论。旧R2数据和成绩保留，本轮数据修正只发生在任何R3推理之前。受控恢复同时报告故障分配、实际暴露及成对成功差，不能用只统计成功重试的分母掩盖未调用工具的失败。
 
-实际完成数与指标由 reports/experiments.json 的 remediation_comparison 记录。运行入口及预算见[服务器接续](docs/SERVER_HANDOFF.md#r3-当前入口)，实验前冻结的判断条件见[项目计划](docs/PROJECT_PLAN.md#r3新数据内容对照与受控恢复)。
+实际完成数与指标由 reports/experiments.json 的 remediation_comparison 记录。历史入口及预算见[服务器接续](docs/SERVER_HANDOFF.md#r3-历史入口)，实验前冻结的判断条件见[项目计划](docs/PROJECT_PLAN.md#r3新数据内容对照与受控恢复)。
+
+## R4 开发与验证
+
+新实现配对的正常/故障训练数据、同输入预算随机对照、39项冻结运行入口，以及工具返回后的输出错误诊断。两组共用一半R3训练输入；另一半分别取正常轨迹或包含实际错误与跨轮重试的轨迹。整任务随机选样若欠预算超1%，采用统一的token长度单任务补齐，仍保持原±1%容差；最终子集不是纯均匀随机。错误轨迹较长，因此单列独立pair覆盖、loss token和优化步差异，不能称为完全配对的因果对照。
+
+正常测试和恢复测试均另行构造；恢复测试在训练未注入故障的物流/政策工具上检查迁移，仍使用已知工具及一次显式可重试错误。唯一主比较是全部fault分配任务上的retry_random−clean_random；恢复混合分数不代替它。计划与判据见[项目方案](docs/PROJECT_PLAN.md#r4随机正常轨迹与随机重试轨迹对照)，数据版本见[清单](data/manifests/retry.json)。

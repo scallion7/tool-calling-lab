@@ -1,0 +1,278 @@
+{
+  "version": "retry-suite-v1",
+  "seed": 441709,
+  "review_status": "automatic_only_pending_human_review",
+  "split_counts": {
+    "train": 384,
+    "dev": 32,
+    "test": 32,
+    "recovery_test": 48
+  },
+  "group_counts": {
+    "train": 8,
+    "dev": 4,
+    "test": 8,
+    "recovery_test": 6
+  },
+  "category_counts": {
+    "train": {
+      "arithmetic": 192,
+      "decision": 96,
+      "dependency": 48,
+      "fields": 48
+    },
+    "dev": {
+      "arithmetic": 16,
+      "decision": 8,
+      "fields": 8
+    },
+    "test": {
+      "arithmetic": 16,
+      "decision": 8,
+      "dependency": 4,
+      "fields": 4
+    },
+    "recovery_test": {
+      "arithmetic": 32,
+      "decision": 8,
+      "fields": 8
+    }
+  },
+  "pair_counts": {
+    "train": 192,
+    "dev": 16,
+    "test": 0,
+    "recovery_test": 24
+  },
+  "fault_tools": {
+    "dev": [
+      "get_order",
+      "get_product",
+      "get_stock",
+      "get_store_hours"
+    ],
+    "recovery_test": [
+      "get_policy",
+      "get_shipping"
+    ],
+    "train": [
+      "get_order",
+      "get_product",
+      "get_stock",
+      "get_store_hours"
+    ]
+  },
+  "answer_diversity": {
+    "retry:hours_duration_slots": 15,
+    "retry:hours_ordered_interval": 4,
+    "retry:hours_paid_blocks": 4,
+    "retry:hours_remaining_from_start": 4,
+    "retry:hours_window_record": 24,
+    "retry:order_product_payload": 4,
+    "retry:order_product_price_record": 24,
+    "retry:order_ratio_remainder": 4,
+    "retry:order_total_and_status": 4,
+    "retry:order_total_rebate": 24,
+    "retry:policy_full_weeks": 3,
+    "retry:policy_opened_minimum": 2,
+    "retry:policy_remaining_days": 4,
+    "retry:product_afford_two_conditions": 2,
+    "retry:product_budget_multiple": 2,
+    "retry:product_bundle_net": 4,
+    "retry:product_fee_total": 24,
+    "retry:product_net_pair": 4,
+    "retry:shipping_eta_buffer": 3,
+    "retry:shipping_holding_charge": 3,
+    "retry:shipping_route_record": 4,
+    "retry:stock_after_batch_reservations": 4,
+    "retry:stock_at_least_half_free": 2,
+    "retry:stock_fill_boxes": 11,
+    "retry:stock_fill_threshold": 2,
+    "retry:stock_reserved_ratio": 2
+  },
+  "reference_validation": {
+    "tasks": 496,
+    "successes": 496,
+    "task_success_rate": 1.0,
+    "format_valid_rate": 1.0,
+    "required_call_recall": {
+      "numerator": 548,
+      "denominator": 548
+    },
+    "clarification": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "unnecessary_calls": {
+      "numerator": 232,
+      "denominator": 780
+    },
+    "mean_call_count": 1.5725806451612903,
+    "failures": {},
+    "by_family": {
+      "hours_duration_slots": {
+        "tasks": 48,
+        "successes": 48
+      },
+      "hours_ordered_interval": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "hours_paid_blocks": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "hours_remaining_from_start": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "hours_window_record": {
+        "tasks": 48,
+        "successes": 48
+      },
+      "order_product_payload": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "order_product_price_record": {
+        "tasks": 48,
+        "successes": 48
+      },
+      "order_ratio_remainder": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "order_total_and_status": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "order_total_rebate": {
+        "tasks": 48,
+        "successes": 48
+      },
+      "policy_full_weeks": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "policy_opened_minimum": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "policy_remaining_days": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "product_afford_two_conditions": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "product_budget_multiple": {
+        "tasks": 48,
+        "successes": 48
+      },
+      "product_bundle_net": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "product_fee_total": {
+        "tasks": 48,
+        "successes": 48
+      },
+      "product_net_pair": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "shipping_eta_buffer": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "shipping_holding_charge": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "shipping_route_record": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "stock_after_batch_reservations": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "stock_at_least_half_free": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "stock_fill_boxes": {
+        "tasks": 48,
+        "successes": 48
+      },
+      "stock_fill_threshold": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "stock_reserved_ratio": {
+        "tasks": 48,
+        "successes": 48
+      }
+    },
+    "controlled_recovery": {
+      "tasks": 464,
+      "planned_faults": 232,
+      "injected_faults": 232,
+      "recovery_given_exposure": {
+        "numerator": 232,
+        "denominator": 232
+      },
+      "fault_assignment_success": {
+        "numerator": 232,
+        "denominator": 232
+      },
+      "clean_assignment_success": {
+        "numerator": 232,
+        "denominator": 232
+      },
+      "complete_pairs": 232,
+      "mean_paired_success_difference": 0.0
+    }
+  },
+  "prior_datasets": [
+    "synthetic-v1",
+    "fresh-holdout-v1",
+    "research-suite-v1",
+    "remediation-suite-v1"
+  ],
+  "separation_checks": [
+    "globally unique task identifiers",
+    "historical exact and entity/number-normalized request exclusion",
+    "declared operation skeleton and group exclusion across splits/history",
+    "exact duplication only inside a clean/fault pair",
+    "training and test fault tools disjoint"
+  ],
+  "limitations": [
+    "All tasks are constructed simulations awaiting actual human review.",
+    "Finite lexical and declared-skeleton checks do not prove broad semantic independence.",
+    "New compositions reuse previously exposed arithmetic and output-contract atoms.",
+    "All commerce tools are known; only shipping/policy fault locations are withheld from retry training.",
+    "Every fault is a single transient read error with an explicit same-arguments retry hint.",
+    "Matched-input selection may retain different semantic pairs or unique coverage because retry trajectories are longer."
+  ],
+  "generator_sha256": "f12576998ca4420a23caf115d7b2d68381e2ecefa27d9b831fa75110a5b76570",
+  "files": {
+    "train": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/train.jsonl",
+      "sha256": "9e5958308c7d766e36c6a9664d26f7db54d2dc23b2178128f79379449147132e"
+    },
+    "dev": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/dev.jsonl",
+      "sha256": "3edff8efdbb9b222190cefd62bb4c564e61cac3bc29884aa2c6dc0eae4921be9"
+    },
+    "test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/test.jsonl",
+      "sha256": "e0844af4b2d566b09da102e222711b87f048b347003d9922e7935491e958b21f"
+    },
+    "recovery_test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/recovery_test.jsonl",
+      "sha256": "cd518bbc907b61f9a7522733b16a55184d54202b5fe2ad7ce81e0d67f44e82dd"
+    }
+  }
+}

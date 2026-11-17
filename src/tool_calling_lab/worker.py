@@ -92,6 +92,11 @@ def eval_model(record, config, model, tokenizer):
 
 
 def prepare_bundles(record, config, tokenizer):
+    if record["strategy"] in {"clean_random", "retry_random"}:
+        from .retry_selection import prepare_retry_mixture
+        examples, report = prepare_retry_mixture(record, config, tokenizer)
+        write_json(Path(record["run_dir"]) / "selection.json", report)
+        return examples, report
     if record["strategy"] in {"random_added", "targeted_added"}:
         from .remediation_selection import prepare_mixture
         examples, report = prepare_mixture(record, config, tokenizer)
@@ -206,7 +211,7 @@ def train_model(record, config, model, tokenizer, probe=False):
              "peak_allocated_mib": peak, "mean_loss": sum(losses)/len(losses),
              "first_loss": losses[0], "last_loss": losses[-1], "save_reload_verified": True,
              "max_observed_length": max(len(e['input_ids']) for e in examples),
-             "selection": {k: v for k, v in selection.items() if k not in {"task_ids", "groups"}},
+             "selection": {k: v for k, v in selection.items() if k not in {"task_ids", "groups", "selected_pair_ids"}},
              "resume_supported": False}
     write_json(Path(record["run_dir"])/"metrics.json", stats)
 

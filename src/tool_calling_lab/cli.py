@@ -21,12 +21,16 @@ def main():
     remediation = commands.add_parser("build-remediation-data")
     remediation.add_argument("--root", default="~/artifacts/tool-calling-lab")
     remediation.add_argument("--manifest", default="data/manifests/remediation.json")
+    retry = commands.add_parser("build-retry-data")
+    retry.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    retry.add_argument("--manifest", default="data/manifests/retry.json")
     review = commands.add_parser("review-task")
     review.add_argument("--manifest", default="data/manifests/research.json")
     review.add_argument("--task-id", required=True)
     quality = commands.add_parser("audit-data")
     quality.add_argument("--manifests", nargs="+", default=["data/manifests/synthetic.json", "data/manifests/holdout.json",
-                                                           "data/manifests/research.json", "data/manifests/remediation.json"])
+                                                           "data/manifests/research.json", "data/manifests/remediation.json",
+                                                           "data/manifests/retry.json"])
     quality.add_argument("--queue", default="data/review_queue.json")
     quality.add_argument("--output", default="reports/data_quality.json")
     queue = commands.add_parser("review-queue")
@@ -51,7 +55,8 @@ def main():
     run.add_argument("--config", default="configs/model.json")
     run.add_argument("--manifest", default="data/manifests/synthetic.json")
     run.add_argument("--hours", type=float, default=2)
-    run.add_argument("--strategy", choices=["random", "error", "diverse", "random_added", "targeted_added"], default="random")
+    run.add_argument("--strategy", choices=["random", "error", "diverse", "random_added", "targeted_added",
+                                          "clean_random", "retry_random"], default="random")
     run.add_argument("--split", choices=["train", "dev", "test", "unseen_test", "recovery_test"], default="dev")
     run.add_argument("--seed", type=int, default=42)
     run.add_argument("--selection-seed", type=int)
@@ -91,6 +96,13 @@ def main():
         from .review import merge_review_queue, sample_review_references
         result = build_remediation_dataset(args.root, args.manifest)
         from pathlib import Path
+        merge_review_queue(Path(args.manifest).parent.parent / "review_queue.json", sample_review_references(args.manifest))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.command == "build-retry-data":
+        from .retry_data import build_retry_dataset
+        from .review import merge_review_queue, sample_review_references
+        from pathlib import Path
+        result = build_retry_dataset(args.root, args.manifest)
         merge_review_queue(Path(args.manifest).parent.parent / "review_queue.json", sample_review_references(args.manifest))
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "audit-data":

@@ -1,0 +1,63 @@
+{
+  "campaign": "retry-training-v1",
+  "model_config": "configs/model.json",
+  "original_training_manifest": "data/manifests/remediation.json",
+  "evaluation_manifest": "data/manifests/retry.json",
+  "historical_checkpoint_commit": "da17124f1abf320efc076865a275fcf66af4d9dc",
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection_seed": 42,
+  "methods": [
+    "r3_random",
+    "clean_random",
+    "retry_random"
+  ],
+  "base_protocols": [
+    "legacy",
+    "native"
+  ],
+  "splits": [
+    "dev",
+    "test",
+    "recovery_test"
+  ],
+  "adapter_protocol": "legacy",
+  "mixture": {
+    "original_input_tokens": 100000,
+    "added_input_tokens": 100000,
+    "token_budget_tolerance": 0.01
+  },
+  "max_additional_gpu_hours": 2,
+  "max_hours_per_run": 0.25,
+  "budget_baseline": {
+    "run_count": 153,
+    "gpu_hours": 2.9614277684688584,
+    "ledger_prefix_sha256": "31b1ebc6c53d7fc0c2da5c08f48e8fef14265722cdf54828c0970ca26d134fb5"
+  },
+  "planned_new_runs": 39,
+  "planned_new_training_runs": 6,
+  "planned_evaluation_runs": 33,
+  "frozen_inputs": {
+    "configs/model.json": "767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "data/manifests/remediation.json": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
+    "data/manifests/retry.json": "2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23"
+  },
+  "primary_comparison": {
+    "left": "clean_random",
+    "right": "retry_random",
+    "split": "recovery_test",
+    "condition": "fault",
+    "metric": "task_success_rate"
+  },
+  "success_rule": {
+    "conditional_group_interval_lower_gt": 0,
+    "positive_training_seed_directions_required": 3,
+    "max_clean_test_drop_percentage_points": 5
+  },
+  "test_policy": "Freeze all data and campaign before inference. Complete base dev, six training runs and adapted dev before tests. Analyze all tests only after the predeclared matrix finishes. No test-informed tuning or automatic rerun.",
+  "interpretation": "Random clean versus random fault-supervision replacement from a paired semantic pool at equal input tokens. Different example costs change pair coverage, supervised tokens and optimization steps. The historical R3 model is an auxiliary reference. Fault-transfer tools are known tools without training faults, not unseen schemas. One explicit transient error only; synthetic and pending human review.",
+  "selection_rule": "Whole-task random prefix at seed42 for both sources and arms. If undershoot exceeds1%, append at most one remaining task minimizing absolute token gap within the original plus/minus1% tolerance, ties by task ID; otherwise fail. No score feedback; final subsets are not purely uniform random."
+}

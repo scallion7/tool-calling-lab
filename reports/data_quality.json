@@ -68,6 +68,30 @@
       }
     },
     {
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/retry.json",
+      "manifest_sha256": "2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
+      "version": "retry-suite-v1",
+      "tasks": 496,
+      "files": {
+        "train": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/train.jsonl",
+          "sha256": "9e5958308c7d766e36c6a9664d26f7db54d2dc23b2178128f79379449147132e"
+        },
+        "dev": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/dev.jsonl",
+          "sha256": "3edff8efdbb9b222190cefd62bb4c564e61cac3bc29884aa2c6dc0eae4921be9"
+        },
+        "test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/test.jsonl",
+          "sha256": "e0844af4b2d566b09da102e222711b87f048b347003d9922e7935491e958b21f"
+        },
+        "recovery_test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/retry-suite-v1/recovery_test.jsonl",
+          "sha256": "cd518bbc907b61f9a7522733b16a55184d54202b5fe2ad7ce81e0d67f44e82dd"
+        }
+      }
+    },
+    {
       "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
       "manifest_sha256": "5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
       "version": "synthetic-v1",
@@ -92,9 +116,9 @@
       }
     }
   ],
-  "tasks_checked": 1368,
-  "explicit_output_contract_tasks": 504,
-  "valid_recovery_request_pairs": 12,
+  "tasks_checked": 1864,
+  "explicit_output_contract_tasks": 1000,
+  "valid_recovery_request_pairs": 244,
   "finding_counts": {
     "warning": 320
   },
@@ -3431,10 +3455,10 @@
     "No automated finding sets human approval or authenticates reviewer identity."
   ],
   "review_queue": {
-    "tasks": 118,
-    "manifests": 2,
+    "tasks": 170,
+    "manifests": 3,
     "status_counts": {
-      "pending": 118
+      "pending": 170
     },
     "human_review_complete": false,
     "scope": "Reference and annotation validation only; reviewer identity and judgment are not authenticated."
