@@ -1,5 +1,9 @@
 # 服务器接续与 GitHub 同步
 
+当前模型验证已完成：累计 **250项completed**，本次新增 **58项（R5 48、外部8、现场演示2）、0次训练**；累计 **4.5238348725107 / 12 GPU小时**，剩余 **7.4761651274893小时**，外部费用0。本次运行已结束，目前没有本项目GPU任务。真实人审206条仍pending。
+
+R5执行来源为`48f4623`，外部和现场演示为`6c34764`；均为服务器本地提交，未推送GitHub。当前查看、严格复用及下一次运行约束见文末[模型验证完成交接](#模型验证完成交接)。下文首轮至R4的预算、审核数量、GPU占用及自动推送约定均是各自历史时点，不代表当前状态或推送授权。
+
 本项目采用本地与服务器各持有一份 Git 克隆、通过 GitHub 交换提交的方式。Git 同步已提交的文件；运行中的训练进程、环境和服务器硬件状态需要另外记录。
 
 私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。服务器已接续，开发位于主分支 `main`；历史实验分支 `codex/baseline` 的已验证内容已同步到 `main`。用户要求先不提交GitHub，随后要求利用服务器GPU和本地模型验证；当前为满足代码来源门槛仅建立本地提交，不推送。下文历史阶段的自动推送约定继续暂停。实际阶段以实验记录和下方运行入口为准。首次克隆命令仅供新机器使用。
@@ -68,7 +72,7 @@ df -h .
 
 每次开始工作时，在要使用的那台机器上检查当前分支和未提交修改。工作区干净且分支已关联上游时，可运行 `git pull --ff-only` 获取更新。出现分歧时先检查双方提交并处理冲突。
 
-完成一项工作后，使用明确的文件列表进行 `git add`，检查 `git diff --cached`，提交并 push 当前分支。当前默认推送主分支：
+以下是此前双端同步的历史操作说明；当前只允许本地提交，未推送GitHub。待用户恢复推送授权后，才使用明确的文件列表暂存、检查差异并推送主分支：
 
 ```bash
 git push origin main
@@ -82,7 +86,7 @@ git switch main
 git pull --ff-only
 ```
 
-后续双端都以 `main` 为默认工作分支，依次工作、提交、推送和拉取；先保留各自未提交修改，出现分歧时检查双方提交，不强制覆盖远端。
+双端以 `main` 为默认工作分支；恢复GitHub同步时先保留各自未提交修改，出现分歧时检查双方提交，不强制覆盖远端。当前本地验证提交不会自动出现在GitHub或另一台机器。
 
 启动长训练前固定代码提交、配置和数据版本，运行过程中使用独立 checkout（不自动创建重复源码快照）。每个结果记录启动时的代码版本；避免运行中拉取更新导致版本记录与实际执行不一致。
 
@@ -94,7 +98,7 @@ git pull --ff-only
 
 ## 当前服务器运行入口
 
-规范项目目录：`/home/mxc/projects/tool-calling-lab`；唯一虚拟环境：`.venv`，Python 3.11。声明式依赖规范为 `pyproject.toml` + `uv.lock`，不再导出重复 requirements。环境实测及版本见 [environment.json](../reports/environment.json)。
+规范项目目录：`/home/mxc/projects/tool-calling-lab`；训练环境为`.venv`，Python 3.11。声明式依赖规范为`pyproject.toml` + `uv.lock`，不再导出重复requirements。环境实测及版本见[environment.json](../reports/environment.json)，其中GPU占用属于记录当时的采样。以下首轮命令保留用于理解历史执行来源，已有run-id不得重跑或覆盖；当前已保存结果的查看与复用入口在文末。
 
 ```bash
 cd /home/mxc/projects/tool-calling-lab
@@ -141,7 +145,7 @@ uv run --locked --extra train python scripts/run_baselines.py
 
 ### 收尾时的 GPU 可见性变化
 
-2026-11-17 收尾复查时，`nvidia-smi` 仅列出两张 3090：UUID `GPU-55e0bb86-64ec-f95a-1f74-0353410eb826` 与 `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`。原训练 UUID `GPU-1d485f43-8e29-a240-21e7-535eabbe7d3e` 当前不可见；原因尚未诊断。42 个历史 run.json 保留实际运行时记录。接续时用户指定 GPU 1，重新核验该卡仅占用 15MiB 后，将预算配置显式绑定其 UUID `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`；GPU 0 已有其他进程占用。每次新运行仍检查 UUID 与占用，不依赖索引稳定性。
+2026-11-17 收尾复查时，`nvidia-smi` 仅列出两张 3090：UUID `GPU-55e0bb86-64ec-f95a-1f74-0353410eb826` 与 `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`。原训练 UUID `GPU-1d485f43-8e29-a240-21e7-535eabbe7d3e` 当前不可见；原因尚未诊断。42 个历史 run.json 保留实际运行时记录。接续时用户指定 GPU 1，重新核验该卡仅占用 15MiB 后，将预算配置显式绑定其 UUID `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`；GPU 0 已有其他进程占用。这记录了当时从原不可见训练卡切换到GPU1的过程。当前用户偏好是先查看所有卡并优先使用空闲卡；每次新运行仍检查UUID与占用，不依赖索引稳定性，换卡的配置冻结要求见文末。
 
 ### 新任务上的协议基线
 
@@ -163,7 +167,7 @@ uv run --locked --extra train python scripts/run_protocol_baselines.py
 
 `native` 使用固定 Qwen chat template 的工具协议，终止 answer/clarify 仍为本项目 JSON，并非完全自由语言原生评测。各协议解码上限相同，输入/生成 token 另计。旧测试已用于开发，新集合仍是同域自动模拟，不代表新工具泛化或人工审核完成。不要在活动期间修改源码或生成报告；脚本完成后统一更新唯一 reports/experiments.json。
 
-该P1活动完成当时，复用入口验证未新增运行或消耗；当时累计账本为58次completed、约1.42072 GPU小时，剩余约10.57928小时。这是历史资源状态，当前余额见R3完成交接。两代测试均已进入结果分析；接续改进须另冻独立测试。原生工具协议仍采用每轮单调用合同，原生并行调用被该合同拒绝，不应解读为一般原生语法不合法。完整真实记录与下一步限制见 EXPERIMENT_LOG 和 EXPERIMENT_AUDIT.json。
+该P1活动完成当时，复用入口验证未新增运行或消耗；当时累计账本为58次completed、约1.42072 GPU小时，剩余约10.57928小时。这是历史资源状态，当前余额见文首或文末模型验证完成交接。两代测试均已进入结果分析；接续改进须另冻独立测试。原生工具协议仍采用每轮单调用合同，原生并行调用被该合同拒绝，不应解读为一般原生语法不合法。完整真实记录与下一步限制见 EXPERIMENT_LOG 和 EXPERIMENT_AUDIT.json。
 
 ### R2 历史入口
 
@@ -194,7 +198,7 @@ uv run --locked --extra train tool-lab show-case --run-id P1-E1-seed42-test --ta
 
 R2完成时为45/45项：6次新训练、39次评测。运行源码固定提交为 `93259befa3d4be821f3990b7a326b31c35fe29cf`；当时累计103次completed，无失败/超时。R2新增0.7542880568239427 GPU小时，当时累计2.1750077509880077、剩余9.824992249011991；收尾时GPU1空闲。原样重跑R2入口45项全复用，账本与两个规范报告字节不变，零额外GPU。后续源码变化仍需遵守复用哈希检查，不能改旧运行记录绕过。
 
-R2测试当时已进入分析，不再用于后续改进的独立验证。R2完整独立审计当时因服务usage limit未完成，历史状态为REVIEW_UNAVAILABLE；确定性工程校验不作为替代。当时40条人工审核引用为pending，inventory_count的冗余product_ids排序提示列入审核；冻结数据和评分未改，详细案例引用见EXPERIMENT_LOG。当前审核队列和审计状态按下方R3完成交接及根目录规范审计文件读取。
+R2测试当时已进入分析，不再用于后续改进的独立验证。R2完整独立审计当时因服务usage limit未完成，历史状态为REVIEW_UNAVAILABLE；确定性工程校验不作为替代。当时40条人工审核引用为pending，inventory_count的冗余product_ids排序提示列入审核；冻结数据和评分未改，详细案例引用见EXPERIMENT_LOG。当前审核队列见文末；审计状态按根目录规范审计文件的明确范围读取。
 
 ### R3 历史入口
 
@@ -229,19 +233,19 @@ uv run --locked --extra train tool-lab record-review --manifest data/manifests/r
 
 ### R3完成交接
 
-R3预定50项已全部completed：6次新训练、44次评测，原始模型两个协议与九个适配器均完成预定划分。累计账本现为153项completed，R3新增0.7864200174808507 GPU小时，总用量2.9614277684688584 / 12小时，剩余9.038572231531141小时，外部费用0。后续继续使用唯一resource_usage.json，不重置活动或全项目额度。
+R3预定50项已全部completed：6次新训练、44次评测，原始模型两个协议与九个适配器均完成预定划分。R3结束当时累计账本为153项completed，R3新增0.7864200174808507 GPU小时，总用量2.9614277684688584 / 12小时，剩余9.038572231531141小时，外部费用0。后续继续使用唯一resource_usage.json，不重置活动或全项目额度。
 
 以上R3运行入口、dry-run和数据审核命令继续保留。复用只读取完成且输入、源码、适配器和输出哈希相符的记录；不得通过改写原始记录绕过校验。逐运行、token、失败案例与比较结果分别见规范reports/experiments.json、artifacts/manifests/runs.json和docs/EXPERIMENT_LOG.md。完成后的独立审计见根目录规范审计文件EXPERIMENT_AUDIT.json，不把工程复核当作独立审计结论。
 
-本轮执行提交为`efef2d5c0cb26f647c338e11dcee719afc46c67c`。完成后原样运行当前R3命令，经独立文档见证50项全部复用、0新运行，账本及两个规范结果文件字节不变。项目没有仍运行的实验；收尾GPU1已有其他用户的VLLM进程，占用约23295MiB、100%，未操作该进程。再次启动前必须重新检查共享资源，不能依据此前空闲状态判断。
+R3执行提交为`efef2d5c0cb26f647c338e11dcee719afc46c67c`。当时完成后原样运行R3命令，经独立文档见证50项全部复用、0新运行，账本及两个规范结果文件字节不变。项目没有仍运行的实验；收尾GPU1已有其他用户的VLLM进程，占用约23295MiB、100%，未操作该进程。再次启动前必须重新检查共享资源，不能依据此前空闲状态判断。
 
 当前主比较targeted_added−random_added在test上均值差为0，未满足预定收益判据。随机新增相对original是辅助比较，不能据其改善宣称定向选样有效。新增六次训练只匹配输入token，loss token和优化步不同，不能称为完全等计算量。九个适配器的108个fault任务均触发错误，但没有观察到重试或成功恢复；clean/fault混合成功率不能用作恢复率。
 
-审核队列118条仍pending，真实审核人员继续使用上述review-task与record-review命令。R3新测试已用于结果分析，后续开发先补受控跨轮重试、正确工具值后的运算及严格输出能力，并保留同输入预算随机对照；所有后续改进均需新的独立冻结测试，不修改本轮数据或评分。新运行前仍检查GPU1 UUID、占用与干净Git状态，验证后直接提交并推送main。
+R3结束当时审核队列118条均pending，真实审核人员继续使用上述review-task与record-review命令。R3新测试已用于结果分析，后续开发先补受控跨轮重试、正确工具值后的运算及严格输出能力，并保留同输入预算随机对照；所有后续改进均需新的独立冻结测试，不修改本轮数据或评分。新运行前仍检查GPU1 UUID、占用与干净Git状态，验证后直接提交并推送main。
 
 ### R4 当前入口
 
-R4沿用原Python环境、缓存和GPU1 UUID；`pyproject.toml`及`uv.lock`哈希与前述环境记录一致，直接复用，不新建环境。累计账本起点153项、2.9614277684688584 GPU小时；本轮新增最多2小时、每项最多0.25小时，总预算仍为12小时，外部费用0。GPU占用随共享任务变化，每次新运行重新核验。
+本节保留R4当时的入口与额度；当前已结束的全部活动状态见文末。R4沿用原Python环境、缓存和GPU1 UUID；`pyproject.toml`及`uv.lock`哈希与前述环境记录一致，直接复用，不新建环境。累计账本起点153项、2.9614277684688584 GPU小时；本轮新增最多2小时、每项最多0.25小时，总预算仍为12小时，外部费用0。GPU占用随共享任务变化，每次新运行重新核验。
 
 ```bash
 uv run --locked --extra train tool-lab build-retry-data
@@ -265,19 +269,19 @@ uv run --locked --extra train python scripts/run_retry.py
 
 ### R4完成交接
 
-本轮39项预定运行全部completed：6次新训练、33次评测；执行提交固定为`74f835546d072682e2fc80941afb160d1e5616aa`。累计账本现为192项completed，R4新增条目合计0.636992004248831 GPU小时，总用量3.59841977271769 / 12小时，剩余8.40158022728231小时，外部费用0。继续使用唯一resource_usage.json和原总额；R3节的153项及余额是该阶段结束时的历史状态。
+本轮39项预定运行全部completed：6次新训练、33次评测；执行提交固定为`74f835546d072682e2fc80941afb160d1e5616aa`。R4结束当时累计账本为192项completed，R4新增条目合计0.636992004248831 GPU小时，总用量3.59841977271769 / 12小时，剩余8.40158022728231小时，外部费用0。继续使用唯一resource_usage.json和原总额；R3节的153项及余额是该阶段结束时的历史状态。
 
 唯一主比较已达到冻结判据：retry_random−clean_random在全部fault分配任务上为+47.22个百分点，条件任务组区间[15.28,79.17]，三种子差值均正。retry三种子故障成功为10/24、12/24、12/24；每种子实际注入20次、观察重试20次，最终恢复分别10/20、12/20、12/20。clean与历史R3参照均为0/24故障成功。不得将34/60暴露条件恢复率替代34/72分配成功率，也不得把clean/fault混合成功率写成恢复率。
 
 正常test均值retry17.71%、clean14.58%，按均值计算的5个百分点guardrail通过；seed43仍有下降，且两组均低于历史R3参照29.17%。正常test的算术与严格输出仍未解决，不能把局部恢复收益扩大成全面能力提高。输入预算匹配不等于监督token、优化步或选中pair完全相同；详细控制差异和案例引用见规范报告及EXPERIMENT_LOG。
 
-170条人工审核仍pending。R4测试已经进入结果分析，后续研究必须新增独立冻结测试，并继续保留随机数据控制和对既有正常能力的保持检查。完成后的独立审计与复用命令见证，以根目录EXPERIMENT_AUDIT.json和EXPERIMENT_LOG实际记录为准，不将此交接文字代替审计完成证明。重新启动任何GPU工作前仍须检查GPU1 UUID与当前占用；验证后直接提交、推送main，不修改旧运行记录绕过复用校验。
+R4结束当时170条人工审核均pending。R4测试已经进入结果分析，后续研究必须新增独立冻结测试，并继续保留随机数据控制和对既有正常能力的保持检查。完成后的独立审计与复用命令见证，以根目录EXPERIMENT_AUDIT.json和EXPERIMENT_LOG实际记录为准，不将此交接文字代替审计完成证明。重新启动任何GPU工作前仍须检查GPU1 UUID与当前占用；验证后直接提交、推送main，不修改旧运行记录绕过复用校验。
 
 完成后的独立文档见证已原样执行R4入口：39项全部reuse、0新运行，账本与两个规范结果文件字节不变。项目没有仍运行的实验；收尾GPU1为15MiB、0%、无计算进程。共享资源状态仍需下次启动时重新检查。
 
 ### R5本地开发入口
 
-当前用户要求先不提交GitHub。本轮以`7dd2ca100f4816565c42af3c67a5fcb8e055dbb4`为本地开发起点，改动保留在main工作区，不创建Git提交或推送。下列命令只生成或校验本地数据及执行CPU预检，不启动模型；完整数据位于既有artifact根目录的`data/prompt-suite-v1`，唯一清单为`data/manifests/prompt.json`。
+本节记录R5正式推理前的历史开发阶段。该阶段以`7dd2ca100f4816565c42af3c67a5fcb8e055dbb4`为起点，按当时要求将改动保留在main工作区，没有创建提交或推送；随后用户要求真实模型验证，已建立本地冻结提交并完成R5，见文末。下列命令只生成或校验本地数据及执行CPU预检，不启动模型；完整数据位于既有artifact根目录的`data/prompt-suite-v1`，唯一清单为`data/manifests/prompt.json`。
 
 ```bash
 uv run --locked --extra train tool-lab build-prompt-data
@@ -287,17 +291,17 @@ uv run --locked --extra train tool-lab check-prompt-inputs
 uv run --locked --extra train python scripts/run_prompt.py --dry-run
 ```
 
-应见128道任务（32dev、48正常test、48恢复test）、206条pending人审引用；矩阵48eval、0train、6个历史适配器。check-prompt-inputs仅从原缓存离线加载固定revision的tokenizer，不加载模型或使用GPU。当前全部400项CPU测试通过；全部参考轨迹成功，legacy/native各两个profile的322个参考前缀均保留160-token生成余量。
+应见128道任务（32dev、48正常test、48恢复test）、206条pending人审引用；矩阵48eval、0train、6个历史适配器。check-prompt-inputs仅从原缓存离线加载固定revision的tokenizer，不加载模型或使用GPU。该准备阶段400项CPU测试通过；全部参考轨迹成功，legacy/native各两个profile的322个参考前缀均保留160-token生成余量。
 
-正式入口为`scripts/run_prompt.py`，本轮未执行。它继续要求干净且已提交的代码来源；未提交工作区会在GPU查询、创建运行目录和账本预留之前被拒绝。不得为本轮开发跳过该检查。未来具备来源冻结条件再运行时，先核验GPU1 UUID及占用，并完成推理前审查；不要把当前工程交叉复核当作正式实验审计。
+正式入口为`scripts/run_prompt.py`，在该历史准备阶段尚未执行。新模型运行继续要求干净且已提交的代码来源；未提交工作区会在GPU查询、创建运行目录和账本预留之前被拒绝。后续实际运行已遵守来源与GPU门禁，没有将当时工程交叉复核冒充正式实验审计。
 
-累计账本仍为192项completed、3.59841977271769 / 12 GPU小时，剩余8.40158022728231小时。R5配置只预设增量上限1.5小时、每项0.25小时，未产生实际预留或消耗，外部费用0。源码变化后，R4旧入口在当前工作区会拒绝历史复用；使用冻结提交查看其原运行条件，或用report命令查看已保存结果，不能改旧记录使其通过。
+该准备阶段账本为192项completed、3.59841977271769 / 12 GPU小时，剩余8.40158022728231小时。R5当时只预设增量上限1.5小时、每项0.25小时，尚无实际预留或消耗，外部费用0。源码变化后，R4旧入口在当前工作区会拒绝历史复用；使用冻结提交查看其原运行条件，或用report命令查看已保存结果，不能改旧记录使其通过。
 
-当前唯一reports/experiments.json追加prompt_comparison，完成0/48、判断incomplete；历史各节保持原值。EXPERIMENT_AUDIT.json仍针对R4完成状态及相应提交，不覆盖这批尚未运行的模型比较。数据清单、审核引用和工程检查过程见EXPERIMENT_LOG，不另建报告副本。
+该准备阶段曾向唯一reports/experiments.json追加prompt_comparison，状态为0/48、incomplete；当时EXPERIMENT_AUDIT.json仅覆盖R4完成状态。这些是推理前的历史状态，当前规范报告已经更新为R5 48/48完成，审计以规范文件当前范围为准。数据清单、审核引用和工程检查过程见EXPERIMENT_LOG，不另建报告副本。
 
 ### 演示与外部评测交付入口
 
-本阶段按简历展示目标完成工程交付，仍只保留本地修改。人工审核继续pending，不阻止CPU开发；没有把参考成功或历史回放写成新的模型成绩。
+本节的演示与外部入口已完成工程交付，并在随后模型验证阶段实际运行。人工审核继续pending；CPU参考执行、历史回放和新模型生成分别标明，不将参考成功写成模型成绩。
 
 现有训练环境无需安装新依赖即可运行：
 
@@ -311,13 +315,9 @@ uv run --frozen --offline tool-lab serve-demo
 
 页面默认仅监听127.0.0.1:8765，只提供GET读取/参考执行；没有通过网页启动GPU的接口。服务器上启动后，可在个人电脑执行`ssh -N -L 8765:127.0.0.1:8765 用户@服务器`，再访问个人电脑的127.0.0.1:8765。将用户/服务器替换为已有SSH连接信息，不把凭据写入仓库。界面含参考反例、历史同题对照、原始模型输出、工具返回及规范报告摘要；所有历史成绩保持原分母。
 
-现场模型入口已接入原监督器，以下是代码来源已冻结、GPU1空闲时的使用示例，本阶段未执行：
+现场模型入口已通过两次真实生成验证；已保存结果的查看命令见文末。已有DEMO run-id不再用于启动，新的现场运行必须另用唯一run-id并重新核验空闲GPU、累计预算和冻结来源。
 
-```bash
-uv run --locked --extra train tool-lab demo --mode live --scenario retry --run-id DEMO-retry-native-explicit --protocol native --prompt-profile retry_explicit --hours 0.1
-```
-
-现场请求固定为内置场景，避免自由输入沿用错误参考答案。每次run-id必须唯一且以DEMO-开头，可用`--adapter`选择已有适配器。输入位于artifact根目录demo_inputs，输出位于runs，同一累计账本计费；来源检查在准备输入前执行，当前未提交工作区不会启动模型。历史模式`--root`控制产物目录；现场模式目录由`--budget`配置控制。
+现场请求固定为内置场景，避免自由输入沿用错误参考答案。每次run-id必须唯一且以DEMO-开头，可用`--adapter`选择已有适配器。输入位于artifact根目录demo_inputs，输出位于runs，同一累计账本计费；来源检查在准备输入前执行，任何未提交工作区均不能启动新的模型运行。历史模式`--root`控制产物目录；现场模式目录由`--budget`配置控制。
 
 外部数据已固定官方来源与许可，当前服务器可离线复核：
 
@@ -327,13 +327,9 @@ uv run --frozen --offline tool-lab external-fetch
 
 下载不是默认行为。新机器需显式`--download`并指定本机的唯一数据清单，例如`tool-lab external-fetch --download --root ~/artifacts/tool-calling-lab --manifest ~/artifacts/tool-calling-lab/data/external/manifest.json --config configs/external.json`；仓库内服务器清单保留历史来源，本机运行只引用新机器清单。禁止覆盖不同的已有冻结清单，不自动创建备份或时间戳版本。原始questions/answers/LICENSE只在artifact目录保留一份。
 
-以下完整40题模型入口也尚未运行；它与沙箱评测同样受GPU1占用、全项目12小时和干净Git来源检查约束：
+外部完整40题模型入口已完成8项预定评测。已有EXT run-id及其记录不得覆盖；后续新任务仍受空闲GPU、全项目12小时及干净Git来源检查约束。
 
-```bash
-uv run --locked --extra train tool-lab run --kind external_eval --run-id EXT-base-native-test --manifest data/manifests/external.json --split test --protocol native --prompt-profile standard --hours 0.25
-```
-
-external_eval要求test完整子集，不允许limit-tasks或多调用协议。输出predictions.jsonl保存原始文本、生成IDs、逐题token/耗时及生成上限情况；metrics.json只保存静态匹配分数，不冒充业务执行成功。`tool-lab report`将实际external_eval条目写入唯一报告external_comparison；当前完成数为0。CLI的external-score可单独核验自备JSONL预测，但该输出标为provided_predictions，不能未经来源核验称为模型成绩。
+external_eval要求test完整子集，不允许limit-tasks或多调用协议。输出predictions.jsonl保存原始文本、生成IDs、逐题token/耗时及生成上限情况；metrics.json只保存静态匹配分数，不冒充业务执行成功。`tool-lab report`将实际external_eval条目写入唯一报告external_comparison；当前完成数为8。CLI的external-score可单独核验自备JSONL预测，但该输出标为provided_predictions，不能未经来源核验称为模型成绩。
 
 完整回归与安装验证：
 
@@ -342,22 +338,34 @@ uv run --frozen --offline pytest -q
 uv run --frozen --offline python scripts/check_install.py --offline
 ```
 
-新机器空缓存时去掉offline，按README建立独立CPU环境。check_install使用临时目录构建wheel与全新环境，在仓库外验证CLI、27项参考检查及静态页面资源，结束即删除临时产物。GitHub workflow仅配置手动自托管CPU运行，本轮未配置runner或执行远端任务；不将本地测试结果冒充CI运行记录。工程阶段证据维护在implement-stage/BUILD_NOTE.md，研究实验审计仍在原EXPERIMENT_AUDIT.json。
+新机器空缓存时去掉offline，按README建立独立CPU环境。check_install使用临时目录构建wheel与全新环境，在仓库外验证CLI、27项参考检查及静态页面资源，结束即删除临时产物。GitHub workflow仅配置手动自托管CPU运行，本轮未配置runner或执行远端任务；不将本地测试结果冒充CI运行记录。工程阶段证据维护在implement-stage/BUILD_NOTE.md，研究实验审计只维护根目录EXPERIMENT_AUDIT.json，读取时同时检查其覆盖范围和状态。
 
-交付时纯CPU新环境452项测试、27项smoke及独立安装均通过；真实浏览器验证三个参考场景与三组历史对照，桌面/移动布局可用。最终GPU1采样仍为指定UUID，但已有其他项目python进程占用约929MiB/24%；没有本项目GPU任务在跑，下次执行需重新查询。账本仍192项、3.59841977271769小时。
+此前工程交付时，纯CPU新环境452项测试、27项smoke及独立安装通过；浏览器验证三个参考场景与三组历史对照，桌面/移动布局可用。当时GPU1曾有其他项目进程，账本仍为192项；这段历史采样不代表本轮验证结束后的资源状态。
 
-### 模型验证执行阶段
+### 模型验证完成交接
 
-用户要求利用现有GPU与本地模型进行真实验证。复用原.venv、固定Qwen revision及六个历史adapter；权重与环境锁均已核验，无需下载或重建。仅建立本地Git提交来冻结来源，不推送GitHub、不放宽显存/预算门禁。开始准备时GPU1已被VLLM占用约23295MiB，必须等其释放，不停止其他项目进程。
+用户要求利用现有GPU与本地模型后，已按[validation_campaign.json](../configs/validation_campaign.json)依次完成R5 48项、外部8项和现场演示2项，共58项、0次新训练，全部运行状态completed。复用原.venv、固定Qwen revision及六个历史adapter，没有重新下载模型或重建训练环境。所有模型输出和失败均保留，没有根据业务失败追加重跑。
 
-预定范围唯一配置为configs/validation_campaign.json：先运行原R5全部48项，再进行8项外部完整40题评测，最后2个固定retry场景现场验证，共58项、0训练。外部原始模型分别用legacy/native；R3 random与R4 retry各三个历史训练种子都用legacy、standard提示。外部只作描述性静态匹配，不用该子集调参，也不把它当官方BFCL成绩。两次demo为base/native/retry_explicit和R4 retry42/legacy/standard，均为公开夹具上的工程验证，不加入R5成绩。
+R5实际执行提交为`48f46232f45858ea1d1813a9110330e313d47542`；外部与现场演示为`6c34764c3233eaad994ebc03af3369a2eb048df3`。两提交间仅更新R5结果及索引，执行源码和冻结输入相同。提交只在服务器本地，未推送GitHub。完整逐项来源见[运行索引](../artifacts/manifests/runs.json)及其引用的run.json；规范汇总见[experiments.json](../reports/experiments.json)，不另建报告副本。
 
-沿用192项起点及12小时总账本。本验证阶段新增最多2GPU小时；R5继续使用已冻结1.5小时上限，external使用validation配置的同一起点2小时阶段上限。每项最多0.25小时；demo最多0.1小时，并在调用前按`campaign_remaining_hours(validation_spec, ledger)`再次裁剪可用额度。所有运行含加载、失败都计费，执行错误时停止检查，不以业务失败为由重跑。运行时设置HF_HUB_OFFLINE=1和TRANSFORMERS_OFFLINE=1，仅使用现有缓存。
+R5的48项按dev→test→recovery_test顺序完成，主比较判断为not_supported，不能把流程完成写成提示词改善成立。外部8项各保留全部40题，指标仍为strict_static_call_match：固定官方BFCL标量子集上的严格工具名/参数匹配，不执行外部函数、不等同官方BFCL成绩。原始模型legacy/native分别34/40、33/40；R3三个训练种子均34/40，R4三个种子为34/40、32/40、34/40。完整失败和成本以规范报告为准，不合并为沙箱业务成功率。
 
-R5正式入口仍为`uv run --frozen --offline python scripts/run_prompt.py`，按dev→test→recovery_test顺序运行。入口末尾会更新规范报告；接续external前只提交本地结果，使工作区恢复干净，执行代码和冻结输入不变。external各项使用配置中的run_id/seed/strategy/protocol/adapter，公共参数如下：
+两次现场demo都完成真实推理。base/native/retry_explicit收到临时错误后未观察到重试，最终失败；R4 retry42/legacy/standard跨轮同参重试后成功。它们使用公开固定夹具，而且模型、协议及profile不同，只验证入口与展示行为，不是独立研究测试或纯训练收益比较。只读查看保存结果：
 
 ```bash
-uv run --frozen --offline tool-lab run --kind external_eval --run-id EXT-base-native-test --manifest data/manifests/external.json --split test --protocol native --prompt-profile standard --hours 0.25 --campaign configs/validation_campaign.json
+cd /home/mxc/projects/tool-calling-lab
+uv run --frozen --offline tool-lab demo --mode saved --run-id DEMO-base-native-retry --task-id demo-retry
+uv run --frozen --offline tool-lab demo --mode saved --run-id DEMO-r4-retry42-legacy --task-id demo-retry
 ```
 
-适配器参数使用配置内展开后的绝对路径，不向worker传入未展开的波浪号。两次demo使用配置中固定run-id，按剩余阶段预算裁剪`--hours`后调用`tool-lab demo --mode live`；原监督器另检查全局余额。完整矩阵与逐项来源只以实际run.json和账本为准，未启动的任务保持未完成；不要在GPU仍占用时直接调用模型入口。
+下列R5入口在当前完整48项产物及相同冻结来源下严格核验并逐项reuse，末尾重建规范报告，不新增GPU运行。复用核对配置、清单、执行源码、依赖锁、预算、适配器、输出哈希及任务覆盖；任何已存在但失败或不一致的记录都会拒绝。该入口同时具有启动缺失计划项的能力，因此若原始目录缺失，先核查产物，不把它当作任意环境下保证只读的命令。
+
+```bash
+uv run --frozen --offline python scripts/run_prompt.py
+```
+
+新增58项实际消耗0.9254150997930104 GPU小时，其中R5为0.8386891233258778，外部和演示合计0.08672597646713255。沿用原192项账本前缀，没有重置额度；当前唯一resource_usage.json为250项completed，累计4.5238348725107 / 12小时，剩余7.4761651274893小时，外部费用0。阶段上限2小时、R5上限1.5小时、外部单项0.25小时及demo单项0.1小时均保留。运行时采用HF_HUB_OFFLINE=1、TRANSFORMERS_OFFLINE=1；加载和全部执行时长均已计费。
+
+本轮先查看了所有GPU。准备时两张卡均被其他项目占用；等待后GPU1恢复空闲，才在UUID `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`上运行，未停止或更改其他项目进程。用户最新偏好是**先查看全部卡、优先使用空闲卡**，并非今后只能使用GPU1。下次启动前先查询全部UUID、显存和进程占用；当前监督器要求选中卡占用低于500MiB、空闲至少18000MiB。若改用另一张空闲卡，应先更新预算中的UUID并冻结新来源/配置，不仅靠设备索引或CUDA_VISIBLE_DEVICES绕过绑定；已有运行及其UUID、预算哈希保持不动。换卡后的新来源不能拿来强行复用要求旧配置哈希的历史活动。
+
+目前没有本项目GPU任务在运行，共享卡状态仍须在下一次执行前重新查询。新模型运行要求唯一run-id、干净且已提交的来源、有效输入校验与剩余预算；不得覆盖已有EXT、DEMO或R5记录。R5及本次外部子集现已用于结果分析，后续据此改提示词、选样或训练时，需要另冻独立测试，不能继续把它们当作未见验证集。206条真实人审引用仍pending，机器核验不代替人工完成；审计结论以唯一EXPERIMENT_AUDIT.json的实际范围为准。

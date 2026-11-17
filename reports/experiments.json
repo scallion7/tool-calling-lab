@@ -6485,11 +6485,295 @@
           "mean_paired_success_difference": 0.041666666666666664
         }
       }
+    },
+    {
+      "run_id": "EXT-base-legacy-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.008463996251424154,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-base-legacy-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 0.6240637107010116,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1100,
+        "format_valid_rate": 1.0,
+        "matches": 34,
+        "match_rate": 0.85,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "EXT-base-native-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.009283539983961317,
+      "protocol": "native",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-base-native-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 0.6977976311243765,
+        "total_input_tokens": 10991,
+        "total_generated_tokens": 1259,
+        "format_valid_rate": 1.0,
+        "matches": 33,
+        "match_rate": 0.825,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "EXT-r3_random-train42-legacy-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 42,
+      "strategy": "random_added",
+      "split": "test",
+      "gpu_hours": 0.010563041965166728,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r3_random-train42-legacy-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 0.8093390158002876,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1100,
+        "format_valid_rate": 1.0,
+        "matches": 34,
+        "match_rate": 0.85,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "EXT-r3_random-train43-legacy-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 43,
+      "strategy": "random_added",
+      "split": "test",
+      "gpu_hours": 0.010619035959243774,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r3_random-train43-legacy-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 0.8096561079248203,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1100,
+        "format_valid_rate": 1.0,
+        "matches": 34,
+        "match_rate": 0.85,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "EXT-r3_random-train44-legacy-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 44,
+      "strategy": "random_added",
+      "split": "test",
+      "gpu_hours": 0.013011093338330587,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r3_random-train44-legacy-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 1.0309381601746281,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1092,
+        "format_valid_rate": 1.0,
+        "matches": 34,
+        "match_rate": 0.85,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "EXT-r4_retry-train42-legacy-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 42,
+      "strategy": "retry_random",
+      "split": "test",
+      "gpu_hours": 0.010395562648773194,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r4_retry-train42-legacy-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 0.799319955899955,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1088,
+        "format_valid_rate": 1.0,
+        "matches": 34,
+        "match_rate": 0.85,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "EXT-r4_retry-train43-legacy-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 43,
+      "strategy": "retry_random",
+      "split": "test",
+      "gpu_hours": 0.010048147042592366,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r4_retry-train43-legacy-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 0.7686277103492103,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1074,
+        "format_valid_rate": 0.975,
+        "matches": 32,
+        "match_rate": 0.8,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "EXT-r4_retry-train44-legacy-test",
+      "status": "completed",
+      "kind": "external_eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 44,
+      "strategy": "retry_random",
+      "split": "test",
+      "gpu_hours": 0.010228713618384467,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r4_retry-train44-legacy-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 40,
+        "mean_latency_seconds": 0.7834009866000997,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1089,
+        "format_valid_rate": 1.0,
+        "matches": 34,
+        "match_rate": 0.85,
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1"
+      }
+    },
+    {
+      "run_id": "DEMO-base-native-retry",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.001924293902185228,
+      "protocol": "native",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-base-native-retry/run.json",
+      "prompt_profile": "retry_explicit",
+      "summary": {
+        "tasks": 1,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "mean_latency_seconds": 1.550084169000911,
+        "total_input_tokens": 1855,
+        "total_generated_tokens": 43,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 1,
+          "planned_faults": 1,
+          "injected_faults": 1,
+          "recovery_given_exposure": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "fault_assignment_success": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "clean_assignment_success": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "complete_pairs": 0,
+          "mean_paired_success_difference": null
+        }
+      }
+    },
+    {
+      "run_id": "DEMO-r4-retry42-legacy",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "6c34764c3233eaad994ebc03af3369a2eb048df3",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.0021885517570707533,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-r4-retry42-legacy/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 1,
+        "successes": 1,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 2.3594589380008983,
+        "total_input_tokens": 1398,
+        "total_generated_tokens": 63,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 1,
+          "planned_faults": 1,
+          "injected_faults": 1,
+          "recovery_given_exposure": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "fault_assignment_success": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "clean_assignment_success": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "complete_pairs": 0,
+          "mean_paired_success_difference": null
+        }
+      }
     }
   ],
-  "total_gpu_hours": 4.437108896043568,
+  "total_gpu_hours": 4.5238348725107,
   "resource_ledger": "/home/mxc/artifacts/tool-calling-lab/resource_usage.json",
-  "remaining_gpu_hours": 7.562891103956432,
+  "remaining_gpu_hours": 7.4761651274893,
   "aggregate": {
     "methods": {
       "E0": {
@@ -21046,8 +21330,129 @@
   "external_comparison": {
     "metric": "strict_static_call_match",
     "metric_version": "strict-static-call-v1",
-    "completed_runs": 0,
-    "runs": [],
+    "completed_runs": 8,
+    "runs": [
+      {
+        "run_id": "EXT-base-legacy-test",
+        "status": "completed",
+        "protocol": "legacy",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-base-legacy-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 34,
+        "match_rate": 0.85,
+        "format_valid_rate": 1.0,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1100,
+        "mean_latency_seconds": 0.6240637107010116
+      },
+      {
+        "run_id": "EXT-base-native-test",
+        "status": "completed",
+        "protocol": "native",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-base-native-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 33,
+        "match_rate": 0.825,
+        "format_valid_rate": 1.0,
+        "total_input_tokens": 10991,
+        "total_generated_tokens": 1259,
+        "mean_latency_seconds": 0.6977976311243765
+      },
+      {
+        "run_id": "EXT-r3_random-train42-legacy-test",
+        "status": "completed",
+        "protocol": "legacy",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r3_random-train42-legacy-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 34,
+        "match_rate": 0.85,
+        "format_valid_rate": 1.0,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1100,
+        "mean_latency_seconds": 0.8093390158002876
+      },
+      {
+        "run_id": "EXT-r3_random-train43-legacy-test",
+        "status": "completed",
+        "protocol": "legacy",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r3_random-train43-legacy-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 34,
+        "match_rate": 0.85,
+        "format_valid_rate": 1.0,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1100,
+        "mean_latency_seconds": 0.8096561079248203
+      },
+      {
+        "run_id": "EXT-r3_random-train44-legacy-test",
+        "status": "completed",
+        "protocol": "legacy",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r3_random-train44-legacy-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 34,
+        "match_rate": 0.85,
+        "format_valid_rate": 1.0,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1092,
+        "mean_latency_seconds": 1.0309381601746281
+      },
+      {
+        "run_id": "EXT-r4_retry-train42-legacy-test",
+        "status": "completed",
+        "protocol": "legacy",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r4_retry-train42-legacy-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 34,
+        "match_rate": 0.85,
+        "format_valid_rate": 1.0,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1088,
+        "mean_latency_seconds": 0.799319955899955
+      },
+      {
+        "run_id": "EXT-r4_retry-train43-legacy-test",
+        "status": "completed",
+        "protocol": "legacy",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r4_retry-train43-legacy-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 32,
+        "match_rate": 0.8,
+        "format_valid_rate": 0.975,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1074,
+        "mean_latency_seconds": 0.7686277103492103
+      },
+      {
+        "run_id": "EXT-r4_retry-train44-legacy-test",
+        "status": "completed",
+        "protocol": "legacy",
+        "record": "/home/mxc/artifacts/tool-calling-lab/runs/EXT-r4_retry-train44-legacy-test/run.json",
+        "metric": "strict_static_call_match",
+        "metric_version": "strict-static-call-v1",
+        "tasks": 40,
+        "matches": 34,
+        "match_rate": 0.85,
+        "format_valid_rate": 1.0,
+        "total_input_tokens": 7072,
+        "total_generated_tokens": 1089,
+        "mean_latency_seconds": 0.7834009866000997
+      }
+    ],
     "scope": "External scalar-parameter static calls, kept separate from sandbox task execution and official BFCL scores."
   },
   "failure_analysis": {
@@ -33510,6 +33915,88 @@
           "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/prompt.json",
           "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R5-r4_retry-train44-legacy-retry_explicit-recovery_test/trajectories.jsonl",
           "dataset": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "DEMO-base-native-retry",
+        "split": "dev",
+        "tasks": 1,
+        "failures": 1,
+        "original_failure_counts": {
+          "transient_error": 1
+        },
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "demo-retry",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-base-native-retry/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/demo_inputs/DEMO-base-native-retry/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-base-native-retry/run.json",
+          "manifest": "/home/mxc/artifacts/tool-calling-lab/demo_inputs/DEMO-base-native-retry/manifest.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-base-native-retry/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/demo_inputs/DEMO-base-native-retry/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "DEMO-r4-retry42-legacy",
+        "split": "dev",
+        "tasks": 1,
+        "failures": 0,
+        "original_failure_counts": {},
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "recovery_after_tool_error": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-r4-retry42-legacy/run.json",
+          "manifest": "/home/mxc/artifacts/tool-calling-lab/demo_inputs/DEMO-r4-retry42-legacy/manifest.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-r4-retry42-legacy/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/demo_inputs/DEMO-r4-retry42-legacy/dev.jsonl"
         }
       }
     ]

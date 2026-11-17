@@ -32,13 +32,13 @@ UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab serve-demo
 
 ## 当前状态
 
-- 已完成首轮、P1/R2 协议与多种子比较、R3 数据选样对照，以及 R4 正常/重试轨迹训练对照。累计192次运行均完成；R4为6次新训练、33次评测，复用3个历史适配器。
-- 当前本地452项CPU测试通过；27个正式训练适配器均在训练时通过保存重载校验。R4的1,232条评测轨迹及53,760个生成token IDs已核验，与原记录一致。
-- R4使用GPU 1，现已结束。累计 **3.59842 / 12 GPU小时**，余 **8.40158小时**；本轮新增0.63699小时，外部费用0。
-- R4完成后的独立审计为 `WARN`，原文保留于Git提交`7dd2ca1`。当前[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)是58项本地模型验证的推理前审查：`WARN`、无未解决阻断项，尚不代表模型运行完成或效果通过。当前206条数据引用待人工审核；审查为same-family/provisional，机器核验不代替人审。
-- R5本地已实现显式重试提示词、128道评测任务和48次纯评测入口；参考轨迹与离线分词预检通过，实际模型运行 **0/48**，尚无效果结论。
-- 新增交互演示、独立wheel安装验证和40题外部静态调用评分入口；外部模型评测尚未执行。人工审核暂不可开展，206条引用继续pending，不阻止工程交付。
-- 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，开发位于 `main`。用户随后要求使用服务器GPU和本地模型验证；为满足运行来源校验，验证阶段建立本地Git提交，继续不推送GitHub。执行安排见[服务器交接](docs/SERVER_HANDOFF.md#模型验证执行阶段)。
+- 首轮至R5、外部静态调用及现场入口验证均已完成，累计250次运行均正常结束。本轮新增48项R5、8项外部评测、2项现场验证，0次训练；运行完成不等于任务全部答对。
+- 当前本地452项CPU测试通过；27个正式训练适配器均在训练时通过保存重载校验。本轮原始输出、token、工具轨迹和评分已逐项核对，1,081个索引文件校验通过，原849个历史产物不变。
+- 本轮在空闲后的GPU 1完成，现已结束。新增 **0.92542 GPU小时**，累计 **4.52383 / 12小时**，余 **7.47617小时**；外部费用0。
+- 最新审查维护在唯一[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)；R4完成审计及本轮推理前审查分别保留于Git提交`7dd2ca1`和`48f4623`。审查为same-family/provisional；206条数据引用仍待人工审核，机器核验不代替人审。
+- R5实际运行 **48/48**：显式重试提示未满足预定收益判据。原始模型native两提示词的故障成功均0/24，正常成功从8/48降至5/48；完整结果与限制见下文。
+- 交互演示、独立安装、40题外部评分和现场模型入口均已验证。8项外部静态匹配为32–34/40；两个现场夹具分别展示真实失败与成功，不作为新的独立测试。
+- 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，开发位于 `main`。用户随后要求使用服务器GPU和本地模型验证；为满足运行来源校验，验证阶段建立本地Git提交，继续不推送GitHub。执行安排见[服务器交接](docs/SERVER_HANDOFF.md#模型验证完成交接)。
 
 ## 研究结果
 
@@ -74,7 +74,7 @@ R2 在另行冻结的 24 dev／48 test／24 unseen_test 上完成预定比较。
 
 原始模型在 R2 test 上 legacy／native／native_multi 成功数为 **2／10／9（各48题）**，unseen_test 为 **0／15／16（各24题）**。native_multi 相对 native 的 test 差值区间覆盖零，未见工具仅多成功一题，且该集合没有实际多调用；不能宣称放宽协议带来稳定的多工具能力提升。已知任务包含计算、决策和依赖查询，未见工具任务均只需一次调用，两类分数不能直接比较难度。
 
-首轮与P1同样未支持错误分层优于随机；P1三方法平均成绩相同不代表逐任务/种子等价。包括R4在内的现有测试均已用于结果分析，后续据此改进必须另冻独立测试。
+首轮与P1同样未支持错误分层优于随机；P1三方法平均成绩相同不代表逐任务/种子等价。包括R5与本轮外部子集在内的现有测试均已用于结果分析，后续据此改进必须另冻独立测试。
 
 ## 设计与解释边界
 
@@ -94,7 +94,7 @@ uv run --locked --extra train pytest -q
 uv run --locked --extra train python scripts/run_prompt.py --dry-run
 ```
 
-当前入口预检R5的48次评测；用户已要求进入模型验证，先冻结本地提交并等待GPU1空闲。准备工作见[服务器接续](docs/SERVER_HANDOFF.md#r5本地开发入口)。正式运行仍要求输入冻结、GPU UUID与预算核对、干净Git工作区；完成项须通过来源和输出校验才可复用。历史R2/R3/R4复用验证发生于各自冻结提交；当前执行源码已变化，不能直接用旧入口复用。查看历史结果可用`tool-lab report`，不要修改旧运行记录绕过检查。
+R5的48次评测已完成，当前入口先核验来源后复用原记录；准备与完成状态见[服务器接续](docs/SERVER_HANDOFF.md#模型验证完成交接)。新运行仍要求输入冻结、空闲GPU的UUID与预算核对、干净Git工作区；完成项须通过来源和输出校验才可复用。历史R2/R3/R4复用验证发生于各自冻结提交；当前执行源码已变化，不能直接用旧入口复用。查看历史结果可用`tool-lab report`，不要修改旧运行记录绕过检查。
 
 ```bash
 uv run --locked --extra train tool-lab check-prompt-inputs
@@ -126,7 +126,18 @@ uv run --locked --extra train tool-lab show-case --run-id R3-targeted_added-trai
 
 [评测清单](data/manifests/prompt.json)包含32道dev、48道正常test、48道恢复test。128条参考轨迹全部通过；四种协议/提示词组合各检查322个参考前缀，最长1140 token，保留完整160-token生成余量。参考前缀通过不保证模型实际生成历史不会超长，运行时仍逐轮检查。dev有一组复用历史剩余期限公式，不能把有限请求/骨架筛查称为全面语义独立；人工审核仍待完成。
 
-[活动配置](configs/prompt_campaign.json)预定48次评测、0次训练。唯一主比较为原始模型native的全部故障分配成功率差；矩阵未完成时报告明确为incomplete，缺失结果不填零。执行前计划与限制见[项目方案](docs/PROJECT_PLAN.md#r5本地开发显式重试提示词基线)。
+[活动配置](configs/prompt_campaign.json)的48次评测全部完成，0次训练，执行提交`48f4623`。唯一主比较是原始模型native在全部24个故障分配上的retry_explicit−standard：两组均0/24，差0、条件任务组区间[0,0]；正常任务从8/48降至5/48，差−6.25个百分点，低于预定−5个百分点限制。因此两个条件均未通过，结果为not_supported。零差区间描述这批固定模型/任务，不能证明所有重试提示都无效。
+
+| R5系统 | 正常任务：standard → explicit | 全部故障分配：standard → explicit |
+|---|---:|---:|
+| 原始模型legacy | 0/48 → 0/48 | 0/24 → 0/24 |
+| 原始模型native | 8/48 → 5/48 | 0/24 → 0/24 |
+| R3 random，三训练种子合计 | 30/144 → 20/144 | 0/72 → 0/72 |
+| R4 retry，三训练种子合计 | 43/144 → 37/144 | 15/72 → 14/72 |
+
+三种子合计用于展示分母，区间仍按配对任务组、条件于这三个模型计算。native实际故障暴露16→11次，均未观察到重试；R3暴露70→71次，也无重试。R4两个profile各72次暴露、72次跨轮同参重试，但最终只成功15/14次，说明观察重试与任务完成须分开。不能把本轮R4的15/72直接与旧R4测试的34/72比较：任务集合不同。
+
+2,048条轨迹、4,294生成轮次全部核验；保存的94,901个生成token IDs逐项解码一致，输入前缀重建长度合计2,544,655 token。3次160-token触顶均保留格式失败，0次上下文失败；输入核验是长度重建，不是实际输入IDs逐项比对。执行前判据及限制见[项目方案](docs/PROJECT_PLAN.md#r5本地开发显式重试提示词基线)。
 
 ## 外部静态调用评测
 
@@ -144,7 +155,23 @@ uv run --frozen --offline tool-lab external-fetch
 uv run --frozen --offline tool-lab external-score --manifest data/manifests/external.json --predictions /path/to/predictions.jsonl --protocol native
 ```
 
-当前只完成数据与检查器验证，没有外部模型分数；构造参考调用通过不属于模型成绩。受监督模型入口、预算和独立报告子树见服务器交接。
+8项真实模型评测已完成，执行提交`6c34764`，全部40题保留分母：
+
+| 模型/协议 | 匹配数 |
+|---|---:|
+| 原始模型legacy | 34/40 |
+| 原始模型native | 33/40 |
+| R3 random / legacy，训练种子42/43/44 | 34/40、34/40、34/40 |
+| R4 retry / legacy，训练种子42/43/44 | 34/40、32/40、34/40 |
+
+320条原始预测全部重算一致，8,902个生成token IDs及60,495输入token长度核验通过，无触顶或上下文失败。R4种子43的一条格式失败保留计分。小型公开子集与不同协议输入不支持广泛泛化或微调优越性结论；完整分数维护在规范报告external_comparison。
+
+两次真实现场入口验证也已完成：原始native模型即使收到显式重试提示仍未重试而失败；R4种子42的legacy模型观察错误后重试成功。固定公开场景、协议与profile不同，不能据此作纯训练因果比较。可不占GPU地查看原始证据：
+
+```bash
+uv run --frozen --offline tool-lab demo --mode saved --run-id DEMO-base-native-retry --task-id demo-retry
+uv run --frozen --offline tool-lab demo --mode saved --run-id DEMO-r4-retry42-legacy --task-id demo-retry
+```
 
 ## 安装与自动检查
 
