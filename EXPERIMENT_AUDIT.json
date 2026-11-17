@@ -1,8 +1,8 @@
 {
   "audit_skill": "experiment-audit",
-  "overall_verdict": "REVIEW_PENDING",
-  "integrity_status": "unreviewed",
-  "reason_code": "fresh_review_in_progress",
+  "overall_verdict": "WARN",
+  "integrity_status": "warn",
+  "reason_code": "simulation_and_unreviewed_human_scope",
   "evaluation_type": "simulation_only",
   "scope": "R3 pre-inference implementation and frozen campaign, plus historical R2 evidence; no R3 GPU runs exist yet",
   "previous_audit": {
@@ -16,8 +16,11 @@
     "reviewer_model": "gpt-6-astra",
     "reviewer_reasoning": "ultra",
     "review_independence": "same-family",
-    "acceptance_status": "pending",
-    "completed": false
+    "acceptance_status": "provisional",
+    "completed": true,
+    "phase": "R3 pre-inference implementation and completed R2 results",
+    "launch_blocking_defects_found": false,
+    "readme_correction_reviewed": true
   },
   "automated_verification": {
     "performed_by": "executor and engineering agents; not independent integrity review or human approval",
@@ -108,5 +111,76 @@
       "priority": "interpretation",
       "action": "Retain simulation scope, exposed analytic schemas, fixed selection seed, conditional group intervals, and explicitly cued one-time retry limits."
     }
-  ]
+  ],
+  "implementation_git_commit": "9cf829447463ec95f4c9b0d3bda0c92c3300311d",
+  "checks": {
+    "A_ground_truth": {
+      "status": "WARN",
+      "details": "R2/R3 references derive from state/arithmetic, not model outputs. Original lookup labels use the same Sandbox; 480 such labels were independently checked against raw-state projections and agree. Historical defects and human review remain.",
+      "evidence": [
+        "src/tool_calling_lab/data.py:57",
+        "src/tool_calling_lab/remediation_data.py:114",
+        "src/tool_calling_lab/recovery.py:105"
+      ]
+    },
+    "B_denominators": {
+      "status": "PASS",
+      "details": "Assigned-task, required-call and clarification denominators are explicit. Controlled recovery separates all assignments and actual exposure; zero exposure remains non-estimable and same-turn duplicate calls are not observed recovery.",
+      "evidence": [
+        "src/tool_calling_lab/evaluation.py:142",
+        "src/tool_calling_lab/evaluation.py:172",
+        "src/tool_calling_lab/remediation_analysis.py:108"
+      ]
+    },
+    "C_existence": {
+      "status": "PASS",
+      "details": "103 completed runs, 457 indexed files; 45 R2 runs exist and zero R3 runs exist. R3 report correctly says 0/50. Frozen inputs and cumulative accounting verified.",
+      "evidence": [
+        "scripts/run_remediation.py:49",
+        "src/tool_calling_lab/runtime.py:28",
+        "reports/experiments.json"
+      ]
+    },
+    "D_executed_metrics": {
+      "status": "PASS",
+      "details": "85 evaluations and 5136 trajectories independently rescored with all metric fields matching; analytics and diagnostics reproduce.",
+      "evidence": [
+        "src/tool_calling_lab/worker.py:70",
+        "src/tool_calling_lab/reporting.py:27"
+      ]
+    },
+    "E_scope": {
+      "status": "WARN",
+      "details": "Small simulated task/seed coverage, fixed R3 selection seed, input-token rather than loss/step/compute matching, already-exposed analytic schemas, and all 118 human reviews pending.",
+      "evidence": [
+        "src/tool_calling_lab/remediation_selection.py:24",
+        "src/tool_calling_lab/remediation_data.py:435",
+        "src/tool_calling_lab/review.py:68"
+      ]
+    },
+    "F_evaluation_type": {
+      "status": "PASS",
+      "classification": "simulation_only",
+      "details": "Constructed-state simulation; neither real-world ground truth nor human evaluation. Reference success is infrastructure validation."
+    }
+  },
+  "independent_evidence": {
+    "completed_runs": 103,
+    "indexed_files": 457,
+    "eval_runs_rescored": 85,
+    "trajectories_rescored": 5136,
+    "original_lookup_labels_checked_directly": 480,
+    "source_config_lock_checks": 566,
+    "training_selections_reconstructed": 15,
+    "training_log_rows_checked": 6338,
+    "r2_generation_prefixes_reconstructed": 2778,
+    "r3_data_tasks_reproduced": 504,
+    "paired_recovery_cases": 12,
+    "pending_human_reviews": 118,
+    "cpu_unit_test_count_is_executor_evidence": true,
+    "no_gpu_rerun_or_weight_reload": true,
+    "aggregate_sources_digest": "d1b49dfa2a1ad0fa902c67bd92d1f6ed4bd891ccc98d18222c64d4a2400676ad",
+    "aggregate_sources_scope": "33 files: all src/tool_calling_lab/*.py, research/remediation scripts, model/budget/research/remediation configs, pyproject.toml, uv.lock; sorted compact JSON path-to-SHA256 map"
+  },
+  "result_review_status": "R2 completed evidence reviewed; future R3 results require post-campaign review"
 }

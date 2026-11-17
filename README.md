@@ -9,7 +9,7 @@
 - 已完成首轮三训练种子对照、P1 提示词/原生协议比较和 R2 新任务、额外选样种子及同轮多调用实验。累计 103 次运行均完成；R2 为 6 次新训练、39 次评测，复用 9 个历史适配器。
 - 228 项 CPU 测试通过；15 个训练适配器均在训练时通过保存重载校验。R2 的 1,368 条评测轨迹已在 CPU 重算，与原记录一致。
 - R2 使用 GPU 1，现已结束。累计 2.17501 / 12 GPU 小时，余 9.82499 小时；本轮新增 0.75429 小时，外部费用 0。
-- 数据人工审核未完成，118 条审核引用仍为 pending（保留R2的40条，新增R3的78条）。R2 完整独立审计因审查服务额度限制未完成，状态为 `REVIEW_UNAVAILABLE`；工程重算检查不替代独立审计。
+- 数据人工审核未完成，118 条审核引用仍为 pending（保留R2的40条，新增R3的78条）。现已补齐R2证据及R3预运行独立审计，结论为 `WARN`（同模型家族、provisional）；警告涉及模拟范围、历史数据问题和待人工审核。R3模型结果需完成后另核验。
 - 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，按用户要求直接更新 `main`。
 
 ## 研究结果
@@ -37,13 +37,13 @@ R2 在另行冻结的 24 dev／48 test／24 unseen_test 上完成预定比较。
 ```bash
 uv sync --locked --extra train
 uv run --locked --extra train pytest -q
-uv run --locked --extra train python scripts/run_research.py --dry-run
+uv run --locked --extra train python scripts/run_remediation.py --dry-run
 ```
 
-已有服务器上执行下列命令会校验并复用全部45项 R2 运行，重建同一规范报告；已验证不新增 GPU 消耗，账本及报告字节不变。首次执行前需按[服务器接续](docs/SERVER_HANDOFF.md#r2-当前入口)检查环境、数据、GPU UUID、预算和干净 Git 状态。
+当前入口执行预定R3活动，已完成项必须通过输入、源码、权重及输出校验才会复用。首次执行前按[服务器接续](docs/SERVER_HANDOFF.md#r3-当前入口)检查环境、数据、GPU UUID、预算和干净Git状态。历史R2的45项复用验证发生于其原冻结提交；当前执行源码已变化，不能直接用旧R2脚本复用。查看历史结果可用`tool-lab report`，不要修改旧运行记录绕过检查。
 
 ```bash
-uv run --locked --extra train python scripts/run_research.py
+uv run --locked --extra train python scripts/run_remediation.py
 uv run --locked --extra train tool-lab review-task --task-id research-dev-compose:order_product_price_difference-000
 uv run --locked --extra train tool-lab show-case --run-id R2-E2-select73-train42-unseen_test --task-id research-unseen_test-filter:inventory_count-002
 ```
