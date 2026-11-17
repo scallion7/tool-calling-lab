@@ -2,269 +2,226 @@
   "audit_skill": "experiment-audit",
   "overall_verdict": "WARN",
   "integrity_status": "warn",
-  "reason_code": "simulation_and_unreviewed_human_scope",
+  "reason_code": "simulation_pending_human_and_fixed_selection_scope",
   "evaluation_type": "simulation_only",
-  "scope": "Completed R3 campaign and corrected postprocessing, anchored to frozen execution; historical evidence retained by Git reference",
+  "scope": "R4 pre-inference implementation and frozen campaign, plus preserved historical evidence; zero R4 GPU runs",
+  "implementation_git_commit": "f3da8f40e865755d44a486d0ccec4471fc7838dc",
+  "implementation_scope_note": "Reviewed implementation commit plus verified README wording correction, committed with this audit.",
   "previous_audit": {
-    "git_commit": "efef2d5c0cb26f647c338e11dcee719afc46c67c",
+    "git_commit": "da17124f1abf320efc076865a275fcf66af4d9dc",
     "path": "EXPERIMENT_AUDIT.json",
+    "sha256": "03d2131940af5ee3570daf73ced9a09ade66d948f4f93265b90926f2ef4fcfe7",
+    "phase": "R3 post-campaign",
     "overall_verdict": "WARN",
-    "phase": "R3 pre-inference and completed R2 evidence",
-    "covered_completed_runs": 103
+    "covered_completed_runs": 153
   },
   "independent_review": {
-    "reviewer_task": "/root/r3_integrity",
+    "reviewer_task": "/root/r4_integrity",
     "reviewer_model": "gpt-6-astra",
     "reviewer_reasoning": "ultra",
     "review_independence": "same-family",
     "acceptance_status": "provisional",
     "completed": true,
-    "phase": "R3 post-campaign evidence and primary-label correction",
-    "launch_blocking_defects_found": false,
-    "unresolved_integrity_defects_found": false,
-    "postprocessing_correction_reviewed": true,
-    "documentation_scope": "Final README/log/audit prose outside the raw-evidence verdict"
+    "phase": "R4 pre-inference",
+    "unresolved_pre_inference_integrity_blockers": false,
+    "readme_historical_scope_correction_verified": true
   },
-  "automated_verification": {
-    "performed_by": "executor and engineering agents; not independent integrity review or human approval",
-    "cpu_tests_passed": 228,
-    "new_reference_tasks_passed": 504,
-    "pending_human_reviews": 118,
-    "planned_runs": 50,
-    "planned_training_runs": 6,
-    "planned_evaluation_runs": 44,
-    "adapters": 9,
-    "historical_eval_runs_recomputed": 85,
-    "historical_rows_recomputed": 5136,
-    "historical_files_unchanged": 457,
-    "reference_prefixes_per_protocol": 1080,
-    "max_prefix_tokens": {
-      "legacy": 672,
-      "native": 1062,
-      "native_multi": 1105
-    },
-    "mixture_input_tokens": {
-      "random_added": 199833,
-      "targeted_added": 199826
-    },
-    "mixture_loss_tokens": {
-      "random_added": 8411,
-      "targeted_added": 8536
-    },
-    "common_original_subset_tasks": 114,
-    "documentation_witness": {
-      "agent": "/root/r3_doc_witness",
-      "commands_exit_code": [
-        0,
-        0
-      ],
-      "read_only": true
-    },
-    "r3_generation_turns": 2730,
-    "r3_trajectories_recomputed": 1320,
-    "r3_generated_token_ids_checked": 62443,
-    "reuse_documentation_witness": {
-      "agent": "/root/controlled_recovery",
-      "command": "uv run --locked --extra train python scripts/run_remediation.py",
-      "exit_code": 0,
-      "reused_runs": 50,
-      "new_runs": 0,
-      "ledger_report_index_byte_identical": true
-    }
-  },
-  "resource_baseline": {
-    "completed_runs": 103,
-    "gpu_hours": 2.1750077509880077,
-    "remaining_project_gpu_hours": 9.824992249011991,
-    "additional_campaign_limit_gpu_hours": 2,
-    "external_cost": 0,
-    "scope": "Frozen campaign starting point, not current consumption"
-  },
-  "input_hashes": {
-    "configs/remediation_campaign.json": "sha256:bc79ae90956432cb0d8f6e7e863521aadcfc9c6536477826ae35a1cacc382fe7",
-    "data/manifests/remediation.json": "sha256:84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
-    "data/review_queue.json": "sha256:d76905d6300a65876b904c4fe53cfaa905ece7fb996f4506508af5f604c5667b",
-    "reports/data_quality.json": "sha256:918b70cf14a094ac7c3254152c664fc01119c846faaa2645e51435f3dd1accec",
-    "src/tool_calling_lab/__init__.py": "sha256:d47fa45f7c889058a626fb6790ae75385303b80bc79a107e456fb86d13831946",
-    "src/tool_calling_lab/analysis.py": "sha256:b31c4a1fb2f99a2762dbc15ff28a17cf8a82d3c6243623f507021bd5e82fd56f",
-    "src/tool_calling_lab/cli.py": "sha256:a9707ee15df03238f9624301724a6520d1b003d5cb060db064f9c46ad774dfa9",
-    "src/tool_calling_lab/data.py": "sha256:aa09d1298228980d0fa3e6ca503ad127dc0a3211412608aba09de5326e875838",
-    "src/tool_calling_lab/diagnostics.py": "sha256:1723c1b342cf7fd9400e13380f0d037ead96a9cf42e4cbd7e57ce9566b070648",
-    "src/tool_calling_lab/environment.py": "sha256:d639190f6bdf7a9a9adfe80a23c2424190d5a52c4ac1607c19bcf629f84c315d",
-    "src/tool_calling_lab/evaluation.py": "sha256:36ee21558a07c28b9201dc10a115805789e8a97362ac51914d9329f81be363d1",
-    "src/tool_calling_lab/expanded_tools.py": "sha256:f2432ad0391b4248fb55c33117fa30467b8c68ed4581e1024247cb95636b9895",
-    "src/tool_calling_lab/holdout.py": "sha256:a8af03717a955ea857d40e78672c4650329ac687aaed82e5fd7099eb785c8e81",
-    "src/tool_calling_lab/io.py": "sha256:c6dbb3f53d54ea8d1afc9525e3c378d014b748f125ea6ee42c91b2cde521ee8a",
-    "src/tool_calling_lab/protocol.py": "sha256:5820d442bc2f11347cfe6fd3b4e6024b4d7b44e94d7b7e016f03d3301507de02",
-    "src/tool_calling_lab/recovery.py": "sha256:2f3705d281860032cb829d70602da2a8f06423ae3df9759b3794f4b6f1b6a99f",
-    "src/tool_calling_lab/remediation_analysis.py": "sha256:cdb72cf9a6207d068b559746a710bff384d06726dd37e70d8298c5bc8f6a5eca",
-    "src/tool_calling_lab/remediation_data.py": "sha256:9c265fc7b47190da03fcba4632f90e38eab8aff7711e493325ae6751bdb67ddb",
-    "src/tool_calling_lab/remediation_selection.py": "sha256:fdadaeb70873271c47c4447fd9e4e811fa923d9feb9bc3f8c4e8555d1664187f",
-    "src/tool_calling_lab/replay.py": "sha256:06ab78905818899a6d81b84228484f7d623c2173362d292ac34b512669c8ed4d",
-    "src/tool_calling_lab/reporting.py": "sha256:1bac16626d5178aeab1e401390cb64cf4969ec700b15230e42c2703cc1f8bb3d",
-    "src/tool_calling_lab/research_analysis.py": "sha256:c622d07d74c269d67cfb47c78453661c13144bad195e784d4f87ffae5d58ec37",
-    "src/tool_calling_lab/research_data.py": "sha256:cfa088b7108f3451f3fd6fdcb56eaaf0b5716b31508878e425c5688e56472057",
-    "src/tool_calling_lab/review.py": "sha256:cecbf11efb68649f8014ecaf7c2beccf87e345ab30a68bd589f58b7f15ba4f9e",
-    "src/tool_calling_lab/runtime.py": "sha256:7987dd42350d75503d04d1902b34f6ae7e61c1229a6190dce517dc64a53f0c90",
-    "src/tool_calling_lab/sandbox.py": "sha256:136d5443b5a3ea2ff5cdf985927f8a2e4dcfa779bada9f5c6c1e1a5b87a2df3b",
-    "src/tool_calling_lab/selection.py": "sha256:dff6d85e34cf18de009a3584dabd7b1553a639c2632712d350eaaaa43396ef01",
-    "src/tool_calling_lab/unseen_tools.py": "sha256:a320777d0c9edc2d5b682b8a76aaf85ad49c00efc3fc568d57e4522180431eb9",
-    "src/tool_calling_lab/worker.py": "sha256:653ec1bb6c9b67f08725130c9e5ca430a68fbbe5f59f4c9aed35654649f2ae89"
-  },
-  "evidence_references": {
-    "report": "reports/experiments.json",
-    "data_quality": "reports/data_quality.json",
-    "case_and_process_log": "docs/EXPERIMENT_LOG.md",
-    "campaign": "configs/remediation_campaign.json"
-  },
-  "action_items": [
-    {
-      "priority": "human_review",
-      "action": "Actual human review remains pending for all 118 references. Machine checks do not approve tasks."
-    },
-    {
-      "priority": "interpretation",
-      "action": "Retain negative primary result, auxiliary comparison status, simulation scope, exposed schemas, fixed selection, conditional intervals, unmatched loss/steps and explicit one-time retry limits."
-    },
-    {
-      "priority": "next_research",
-      "action": "Develop observed cross-turn retry, post-tool arithmetic and strict output handling using newly frozen independent tests and same-input-budget random controls; current tests are now analyzed."
-    }
-  ],
-  "implementation_git_commit": "9cf829447463ec95f4c9b0d3bda0c92c3300311d",
   "checks": {
     "A_ground_truth": {
       "status": "WARN",
-      "details": "Frozen synthetic state and construction arithmetic define R3 references; model answers do not define correctness. Prompts expose requests and schemas, not hidden goals. R3 manifest/source match pre-inference audited bytes. Original shared-Sandbox reference provenance, historical data issues, absent human semantic review and absent real-world validation remain.",
+      "details": "496 R4 answers independently recomputed from constructed state, dates, arithmetic and field projections; no model-derived targets. All26 groups vary. Hidden state/goal/reference/fault assignment/oracle parameters do not affect initial messages. Synthetic references and170 pending human reviews limit evidence.",
       "evidence": [
-        "src/tool_calling_lab/protocol.py:56",
-        "src/tool_calling_lab/evaluation.py:57",
-        "data/manifests/remediation.json"
+        "src/tool_calling_lab/retry_data.py:104",
+        "src/tool_calling_lab/retry_data.py:293",
+        "src/tool_calling_lab/protocol.py:56"
       ]
     },
     "B_denominators": {
       "status": "PASS",
-      "details": "1320 R3 trajectories, 18744 evaluator fields and 451 summary fields independently recompute. Task success uses all assigned tasks; recovery separates assignment, exposure and observed later-turn retry. Zero exposure is null.",
+      "details": "Sole primary is retry minus clean on all24 assigned fault tasks per seed, including unexposed failures. Exposure-conditional recovery, clean success and paired fault-clean differences are separate; zero exposure is null. No model-statistic normalization.",
       "evidence": [
         "src/tool_calling_lab/evaluation.py:172",
         "src/tool_calling_lab/evaluation.py:201",
-        "src/tool_calling_lab/remediation_analysis.py:313"
+        "src/tool_calling_lab/retry_analysis.py:145",
+        "src/tool_calling_lab/retry_analysis.py:305"
       ]
     },
     "C_existence": {
       "status": "PASS",
-      "details": "Exactly 50 planned R3 runs in prescribed order, 6 training and 44 evaluation, all completed. Entire ledger has 153 completed entries. All 675 indexed artifacts match hashes/sizes, including 457 unchanged historical files; 650 source/config/lock checks match frozen execution.",
+      "details": "153 historical runs and675 indexed files match hashes/sizes. All18 datasets verify. Existing11 report values unchanged, only explicit0/39 R4 subtree added. Same153-entry budget baseline preserved.",
       "evidence": [
-        "scripts/run_remediation.py",
-        "src/tool_calling_lab/runtime.py:101",
-        "artifacts/manifests/runs.json"
+        "src/tool_calling_lab/retry_campaign.py:65",
+        "src/tool_calling_lab/retry_campaign.py:94",
+        "src/tool_calling_lab/runtime.py:28",
+        "reports/experiments.json"
       ]
     },
     "D_executed_metrics": {
       "status": "PASS",
-      "details": "Saved generations pass through execution/evaluation/summarization and report analysis objects reproduce. All 62443 generated token IDs decode to raw text; all 2730 input prefixes reconstruct to recorded counts. The auxiliary-test primary-label defect was corrected and independently shown to change exactly one non-numeric field.",
+      "scope": "Preflight wiring and historical execution; not R4 results",
+      "details": "Worker invokes scoring/summarization, reporting invokes retry analysis and observational diagnostics.129 historical evaluations/6456 trajectories/90648 evaluator fields replay unchanged.62443 saved R3 token IDs decode consistently over2730 turns. No R4 model results exist yet.",
       "evidence": [
-        "src/tool_calling_lab/worker.py:64",
         "src/tool_calling_lab/worker.py:75",
         "src/tool_calling_lab/worker.py:84",
-        "src/tool_calling_lab/remediation_analysis.py:276"
+        "src/tool_calling_lab/reporting.py:49",
+        "src/tool_calling_lab/retry_analysis.py:207"
       ]
     },
     "E_scope": {
       "status": "WARN",
-      "details": "Six selections and 2415 training-log rows reproduce. Both new methods share 114 original tasks/99985 input tokens. Fixed selection seed, three training seeds, limited synthetic families, previously exposed analytic schemas, conditional group intervals and unmatched loss tokens/steps restrict interpretation. All 118 human reviews remain pending.",
+      "details": "Fixed selection seed and3 training seeds. Token-only completion is disclosed, with no score feedback. Input budgets meet tolerance but content exposure, loss tokens and steps differ. Known schemas/error contract with held-out fault locations; lexical/group separation does not prove broad semantic independence.",
       "evidence": [
-        "src/tool_calling_lab/remediation_selection.py:24",
-        "src/tool_calling_lab/remediation_analysis.py:320",
-        "data/review_queue.json"
+        "src/tool_calling_lab/retry_selection.py:26",
+        "src/tool_calling_lab/retry_selection.py:91",
+        "docs/PROJECT_PLAN.md:183",
+        "src/tool_calling_lab/retry_analysis.py:310"
       ]
     },
     "F_evaluation_type": {
       "status": "PASS",
       "classification": "simulation_only",
-      "details": "Constructed-state simulation, not human evaluation or real-business ground truth. Recovery concerns one explicitly hinted transient error; it is not general recovery ability.",
+      "details": "Deterministic read-only commerce simulation, one explicitly hinted transient error; no real-world ground truth or official benchmark result.",
       "evidence": [
-        "src/tool_calling_lab/recovery.py:1",
-        "src/tool_calling_lab/remediation_analysis.py:327"
+        "src/tool_calling_lab/sandbox.py:45",
+        "src/tool_calling_lab/retry_data.py:499",
+        "README.md:80"
       ]
     }
   },
   "independent_evidence": {
-    "completed_runs": 153,
-    "r3_completed_runs": 50,
-    "r3_training_runs": 6,
-    "r3_eval_runs": 44,
-    "indexed_files": 675,
-    "historical_files_unchanged": 457,
-    "r3_source_config_lock_checks": 650,
-    "r3_trajectories_rescored": 1320,
-    "r3_evaluator_fields_checked": 18744,
-    "r3_summary_fields_checked": 451,
+    "historical_completed_runs": 153,
+    "historical_indexed_files_unchanged": 675,
+    "dataset_files_verified": 18,
+    "historical_evaluations_replayed": 129,
+    "historical_trajectories_replayed": 6456,
+    "historical_evaluator_fields_replayed": 90648,
+    "r3_generated_token_ids_checked": 62443,
     "r3_generation_turns": 2730,
-    "r3_generated_token_ids": 62443,
-    "r3_reconstructed_input_tokens": 1462442,
-    "r3_max_input_tokens": {
-      "legacy": 672,
-      "native": 1060
+    "r4_completed_runs": 0,
+    "r4_planned_runs": 39,
+    "r4_reference_tasks_checked": 496,
+    "r4_groups": 26,
+    "r4_within_split_pairs": 232,
+    "r4_and_r3_training_candidates": 768,
+    "teacher_examples_mask_verified": 1808,
+    "max_complete_teacher_tokens": 722,
+    "reference_prefixes_per_protocol": 1276,
+    "max_reference_prefix_tokens": {
+      "legacy": 680,
+      "native": 1070
     },
-    "r3_generated_length_range": [
-      9,
-      69
-    ],
-    "r3_actions_reconstructed": 2730,
-    "r3_tool_calls_reconstructed": 1418,
-    "r3_training_selections_reconstructed": 6,
-    "r3_training_log_rows_checked": 2415,
-    "fault_assignments": 132,
-    "actual_fault_injections": 112,
-    "observed_retries": 0,
-    "successful_recoveries": 0,
-    "pending_human_reviews": 118,
-    "cpu_unit_test_count_is_executor_evidence": true,
-    "no_gpu_rerun_or_weight_reload": true,
-    "historical_preflight_evidence_reference": "efef2d5:EXPERIMENT_AUDIT.json"
+    "common_original_tasks": 93,
+    "common_original_input_tokens": 99848,
+    "clean_selection": {
+      "tasks": 182,
+      "input_tokens": 199552,
+      "loss_tokens": 9170,
+      "examples": 384,
+      "optimizer_steps": 96,
+      "added_pairs": 89
+    },
+    "retry_selection": {
+      "tasks": 152,
+      "input_tokens": 200319,
+      "loss_tokens": 9058,
+      "examples": 377,
+      "optimizer_steps": 95,
+      "added_pairs": 59
+    },
+    "selected_pair_intersection": 31,
+    "selected_pair_union": 117,
+    "data_quality_tasks": 1864,
+    "data_quality_historical_warnings": 320,
+    "valid_duplicate_request_pairs": 244,
+    "old_review_rows_unchanged": 118,
+    "pending_human_reviews": 170,
+    "reviewer_read_only_tests_passed": 64,
+    "reviewer_did_not_run_full_suite": true,
+    "no_gpu_or_weight_reload": true
   },
-  "result_review_status": "R3 post-campaign independent review completed; WARN, same-family/provisional",
-  "execution_git_commit": "efef2d5c0cb26f647c338e11dcee719afc46c67c",
+  "automated_verification": {
+    "performed_by": "executor and engineering agents; not human approval",
+    "cpu_tests_passed": 324,
+    "documentation_witness": {
+      "agent": "/root/r4_doc_witness",
+      "commands_exit_code": [
+        0,
+        0
+      ],
+      "planned_runs": 39,
+      "training_runs": 6,
+      "evaluation_runs": 33,
+      "adapters": 9,
+      "pending_reviews": 170,
+      "ledger_report_index_queue_byte_unchanged": true
+    }
+  },
   "resources": {
     "completed_runs": 153,
-    "r3_completed_runs": 50,
-    "r3_gpu_hours_raw_entry_sum": 0.7864200174808499,
-    "r3_gpu_hours_cumulative_delta": 0.7864200174808507,
-    "total_gpu_hours": 2.9614277684688584,
+    "gpu_hours": 2.9614277684688584,
     "remaining_project_gpu_hours": 9.038572231531141,
-    "remaining_campaign_gpu_hours": 1.2135799825191493,
-    "external_cost": 0,
-    "accounting_note": "Raw sum and cumulative subtraction differ only by floating-point rounding; the original ledger is unchanged."
+    "r4_additional_limit_gpu_hours": 2,
+    "r4_gpu_hours": 0,
+    "external_cost": 0
   },
-  "postprocessing_correction": {
-    "reason": "Frozen PROJECT_PLAN specifies targeted_added-random_added/test as the sole primary contrast; random_added-original is auxiliary.",
-    "file": "src/tool_calling_lab/remediation_analysis.py",
-    "comparison_source_commit": "efef2d5c0cb26f647c338e11dcee719afc46c67c",
-    "independently_verified_changed_field": "remediation_comparison.paired_comparisons[5].primary",
-    "before": true,
-    "after": false,
-    "numerical_results_changed": false,
-    "model_reruns": 0,
-    "regression_test": "tests/test_remediation_analysis.py::test_complete_matrix_keeps_seed_and_category_denominators"
-  },
-  "result_interpretation": {
-    "primary_question_supported": false,
-    "primary_comparison": "targeted_added-random_added/test",
-    "primary_mean_difference": 0.0,
-    "primary_conditional_cluster_95": [
-      -0.08333333333333333,
-      0.08333333333333333
-    ],
-    "auxiliary_comparison": "random_added-original/test",
-    "auxiliary_scope": "Observed replacement-data configuration only, fixed selection and simulated tasks; not targeted-selection superiority.",
-    "recovery_scope": "Zero observed retries and recoveries. All aggregate recovery_test differences come from clean performance. Legacy base had zero exposure and null conditional recovery rate.",
-    "new_independent_test_required_for_further_improvements": true
-  },
-  "input_hashes_scope": "Current source and data hashes; remediation_analysis.py was corrected only in postprocessing. Frozen execution hashes remain in unmodified run.json files anchored to execution_git_commit.",
-  "artifact_hashes": {
-    "reports/experiments.json": "sha256:e7a184193e26f1f0d91557070aa7882478cfcd4f2fb0cd042e4e75f2784a3dd6",
+  "audited_input_hashes": {
+    "README.md": "sha256:cc4a09a37f88fe77be00e3a7a3311bca509b2316a0e1cbc12db19442a4c2ed78",
+    "docs/PROJECT_PLAN.md": "sha256:47e2fdd719e21dc7da5f7d73ee23014b641e120779ab9f069cd09df0a079dd8c",
+    "docs/SERVER_HANDOFF.md": "sha256:71e162bad36d3c9e23270baafa5ad2069a599847b06de8f206b53a86a3f7cecf",
+    "docs/EXPERIMENT_LOG.md": "sha256:15139f7ed56d25d46f58533fb88ceff4e97fec9109b7a37721c11fbbaf4e9c92",
+    "configs/retry_campaign.json": "sha256:ee15e3df2cd9d8b444f2148f219ff6167a54fac59c12319ae521f54f934612d7",
+    "configs/model.json": "sha256:767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "configs/budget.json": "sha256:d5ed65f6d09e89d0327a6eaacf545f827774d8d1ff739ac236165cb9e8fdc07a",
+    "data/review_queue.json": "sha256:24f261b663ed3b6a63f1daca764cc3f043d3e224d2203bbd2ced97fdaeb41f0f",
+    "reports/experiments.json": "sha256:c92a9fb8eae134092f0b1325511f8da957d7d0f0673aa0cec528fdcb42424ecf",
+    "reports/data_quality.json": "sha256:c8b9b3bd8963b5fea13356f6520ad1566afa2f9938a3bc1b5b6da1a35b37291e",
     "artifacts/manifests/runs.json": "sha256:2f0899f6ceec46961c681e4a7b90a6ec5a31ed9b88740f4244c7bac46af0affe",
+    "scripts/run_retry.py": "sha256:da0d4ab858a22c3282b08fef9ddd86181b7571484deb4ec338c5e23d5f05bfdf",
+    "pyproject.toml": "sha256:ec509f8bba10b59a6cd496c5a2d42102a11be4788299cff1c79f712e6d0bc516",
+    "uv.lock": "sha256:819d3258baa5fbc686c0239f89f4bd0a783008298dcbfb68b1be737a87815913",
+    "data/manifests/retry.json": "sha256:2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
+    "data/manifests/remediation.json": "sha256:84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
+    "data/manifests/research.json": "sha256:98a971e1d5533bc645c4856bf1c27f508a959faa0f30f4fe2f3334a4866a212a",
+    "data/manifests/holdout.json": "sha256:97a4159aa432b46188775d6f21127281d729d70f7fb1d76cff629a38371cf04a",
+    "data/manifests/synthetic.json": "sha256:5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
+    "src/tool_calling_lab/retry_data.py": "sha256:f12576998ca4420a23caf115d7b2d68381e2ecefa27d9b831fa75110a5b76570",
+    "src/tool_calling_lab/retry_selection.py": "sha256:efeb3957985e1d3095351bc8671fe2675be476f11f17840edf76220bcc5bdb9f",
+    "src/tool_calling_lab/retry_campaign.py": "sha256:901f44e5ae39cdec9efed44d13cdbcada8bf469343e0cbee8c514fb27291eb77",
+    "src/tool_calling_lab/retry_analysis.py": "sha256:8fe2da5fbdb1a5f1b0346ec9ca325cd04665370eb22a9d7c2659a788a5d6f3a6",
+    "src/tool_calling_lab/post_tool_diagnostics.py": "sha256:f4a09dbacb46f3e7baf67b719443d72fe7a6c1031d52ba24ea57c6009bd159df",
+    "src/tool_calling_lab/worker.py": "sha256:34229c13aa320167bfe52a6646d1d61162b9bbdbd2c324d34d5b349dfbc10443",
+    "src/tool_calling_lab/runtime.py": "sha256:0541138bcd6aa60a7a6ae849f9b6bbaf4cfea21b24981b7ffd098638ff748e0f",
+    "src/tool_calling_lab/protocol.py": "sha256:5820d442bc2f11347cfe6fd3b4e6024b4d7b44e94d7b7e016f03d3301507de02",
+    "src/tool_calling_lab/evaluation.py": "sha256:36ee21558a07c28b9201dc10a115805789e8a97362ac51914d9329f81be363d1",
+    "src/tool_calling_lab/recovery.py": "sha256:2f3705d281860032cb829d70602da2a8f06423ae3df9759b3794f4b6f1b6a99f",
+    "src/tool_calling_lab/sandbox.py": "sha256:136d5443b5a3ea2ff5cdf985927f8a2e4dcfa779bada9f5c6c1e1a5b87a2df3b",
+    "src/tool_calling_lab/replay.py": "sha256:06ab78905818899a6d81b84228484f7d623c2173362d292ac34b512669c8ed4d",
+    "src/tool_calling_lab/reporting.py": "sha256:582fc9e2f823db23bf901993adef93f80b9e6bc2aa843595f84520d5d5376d99",
+    "src/tool_calling_lab/remediation_analysis.py": "sha256:cdb72cf9a6207d068b559746a710bff384d06726dd37e70d8298c5bc8f6a5eca",
+    "src/tool_calling_lab/remediation_data.py": "sha256:9c265fc7b47190da03fcba4632f90e38eab8aff7711e493325ae6751bdb67ddb",
+    "src/tool_calling_lab/review.py": "sha256:cecbf11efb68649f8014ecaf7c2beccf87e345ab30a68bd589f58b7f15ba4f9e",
+    "src/tool_calling_lab/analysis.py": "sha256:b31c4a1fb2f99a2762dbc15ff28a17cf8a82d3c6243623f507021bd5e82fd56f",
+    "src/tool_calling_lab/selection.py": "sha256:dff6d85e34cf18de009a3584dabd7b1553a639c2632712d350eaaaa43396ef01",
+    "tests/test_retry_analysis.py": "sha256:d95c61881fe332eba008f8186424c5b6f296e770fb7a9ede82b23edcf0e3c4af",
+    "tests/test_retry_campaign.py": "sha256:cdb46b4e3d8a5b72601381e6b02d48cae0bb477fc59cff836cccdb20e1d0c2f5",
+    "tests/test_retry_data.py": "sha256:eb6b529278c1d3dd64ef2b05a7116931062e41c331be4b5848f35c71f1f25fd1",
+    "tests/test_retry_selection.py": "sha256:c6a1b72e24ed391d2654215a493f5650878f22b714d70f55138b18249475a6c6",
+    "tests/test_post_tool_diagnostics.py": "sha256:0ab875b90fec8f0e3f3aaee08543971a82f30a3ffd790900cd728aca81671cfb",
     "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "sha256:8996e5a096c51de8f093f92845fcd8d11c4ea27d222625722b71e6b206069614"
-  }
+  },
+  "action_items": [
+    {
+      "priority": "results",
+      "action": "Complete the frozen39-run matrix and independently audit raw R4 evidence before claiming benefit."
+    },
+    {
+      "priority": "human_review",
+      "action": "170 task references remain pending; do not convert machine checks into human approval."
+    },
+    {
+      "priority": "scope",
+      "action": "Retain synthetic scope, fixed selection, token-only completion, unequal content/loss/steps, explicitly cued single errors, known schemas and observational diagnostics."
+    }
+  ],
+  "result_review_status": "R4 preflight ready with WARN; R4 benefit is untested and post-campaign review is required."
 }
