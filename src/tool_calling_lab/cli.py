@@ -15,6 +15,16 @@ def main():
     holdout = commands.add_parser("build-holdout")
     holdout.add_argument("--root", default="~/artifacts/tool-calling-lab")
     holdout.add_argument("--manifest", default="data/manifests/holdout.json")
+    research = commands.add_parser("build-research-data")
+    research.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    research.add_argument("--manifest", default="data/manifests/research.json")
+    review = commands.add_parser("review-task")
+    review.add_argument("--manifest", default="data/manifests/research.json")
+    review.add_argument("--task-id", required=True)
+    case = commands.add_parser("show-case")
+    case.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    case.add_argument("--run-id", required=True)
+    case.add_argument("--task-id", required=True)
     run = commands.add_parser("run")
     run.add_argument("--run-id", required=True)
     run.add_argument("--kind", choices=["witness", "probe", "eval", "train"], required=True)
@@ -25,11 +35,13 @@ def main():
     run.add_argument("--strategy", choices=["random", "error", "diverse"], default="random")
     run.add_argument("--split", choices=["train", "dev", "test", "unseen_test"], default="dev")
     run.add_argument("--seed", type=int, default=42)
+    run.add_argument("--selection-seed", type=int)
+    run.add_argument("--campaign")
     run.add_argument("--adapter")
     run.add_argument("--dev-errors")
     run.add_argument("--pool-errors")
     run.add_argument("--limit-tasks", type=int)
-    run.add_argument("--protocol", choices=["legacy", "explicit_json", "native"], default="legacy")
+    run.add_argument("--protocol", choices=["legacy", "explicit_json", "native", "native_multi"], default="legacy")
     report = commands.add_parser("report")
     report.add_argument("--root", default="~/artifacts/tool-calling-lab")
     replay = commands.add_parser("replay-eval")
@@ -49,6 +61,15 @@ def main():
     elif args.command == "build-holdout":
         from .holdout import build_holdout
         print(json.dumps(build_holdout(args.root, args.manifest), ensure_ascii=False, indent=2))
+    elif args.command == "build-research-data":
+        from .research_data import build_research_dataset
+        print(json.dumps(build_research_dataset(args.root, args.manifest), ensure_ascii=False, indent=2))
+    elif args.command == "review-task":
+        from .research_data import review_task
+        print(json.dumps(review_task(args.manifest, args.task_id), ensure_ascii=False, indent=2))
+    elif args.command == "show-case":
+        from .diagnostics import show_case
+        print(json.dumps(show_case(args.root, args.run_id, args.task_id), ensure_ascii=False, indent=2))
     elif args.command == "report":
         from .reporting import collect
         print(json.dumps(collect(args.root), ensure_ascii=False, indent=2))

@@ -11,6 +11,7 @@
       "split": "dev",
       "gpu_hours": 0.000741556551721361,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/kernel-witness/run.json",
       "summary": {}
     },
@@ -24,6 +25,7 @@
       "split": "dev",
       "gpu_hours": 0.003468143145243327,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/model-probe/run.json",
       "summary": {
         "actual_input_tokens": 2391,
@@ -45,6 +47,7 @@
       "split": "dev",
       "gpu_hours": 0.01352488378683726,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -64,6 +67,7 @@
       "split": "train",
       "gpu_hours": 0.0863571666346656,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-pool/run.json",
       "summary": {
         "tasks": 432,
@@ -83,6 +87,7 @@
       "split": "test",
       "gpu_hours": 0.010576265321837532,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-test/run.json",
       "summary": {
         "tasks": 72,
@@ -102,6 +107,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.012216772437095642,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -121,6 +127,7 @@
       "split": "dev",
       "gpu_hours": 0.02328901105456882,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42/run.json",
       "summary": {
         "actual_input_tokens": 199710,
@@ -142,6 +149,7 @@
       "split": "dev",
       "gpu_hours": 0.02814362068970998,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -161,6 +169,7 @@
       "split": "test",
       "gpu_hours": 0.027531071768866645,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-test/run.json",
       "summary": {
         "tasks": 72,
@@ -180,6 +189,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.03148209101623959,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -199,6 +209,7 @@
       "split": "dev",
       "gpu_hours": 0.023817927440007526,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42/run.json",
       "summary": {
         "actual_input_tokens": 199948,
@@ -220,6 +231,7 @@
       "split": "dev",
       "gpu_hours": 0.023400960167249043,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -239,6 +251,7 @@
       "split": "test",
       "gpu_hours": 0.02338695380422804,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-test/run.json",
       "summary": {
         "tasks": 72,
@@ -258,6 +271,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.031969887812932335,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -277,6 +291,7 @@
       "split": "dev",
       "gpu_hours": 0.02319333248668247,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42/run.json",
       "summary": {
         "actual_input_tokens": 199882,
@@ -298,6 +313,7 @@
       "split": "dev",
       "gpu_hours": 0.024040835830900404,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -317,6 +333,7 @@
       "split": "test",
       "gpu_hours": 0.02977049277888404,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-test/run.json",
       "summary": {
         "tasks": 72,
@@ -336,6 +353,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.03502918899059296,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -355,6 +373,7 @@
       "split": "dev",
       "gpu_hours": 0.023303547302881877,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43/run.json",
       "summary": {
         "actual_input_tokens": 199710,
@@ -376,6 +395,7 @@
       "split": "dev",
       "gpu_hours": 0.02359564787811703,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -395,6 +415,7 @@
       "split": "test",
       "gpu_hours": 0.023581369055642024,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-test/run.json",
       "summary": {
         "tasks": 72,
@@ -414,6 +435,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.03209564573234982,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -433,6 +455,7 @@
       "split": "dev",
       "gpu_hours": 0.023264534208509657,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43/run.json",
       "summary": {
         "actual_input_tokens": 199948,
@@ -454,6 +477,7 @@
       "split": "dev",
       "gpu_hours": 0.02744797646999359,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -473,6 +497,7 @@
       "split": "test",
       "gpu_hours": 0.023386295702722337,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-test/run.json",
       "summary": {
         "tasks": 72,
@@ -492,6 +517,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.031816241211361354,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -511,6 +537,7 @@
       "split": "dev",
       "gpu_hours": 0.023526598612467448,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43/run.json",
       "summary": {
         "actual_input_tokens": 199882,
@@ -532,6 +559,7 @@
       "split": "dev",
       "gpu_hours": 0.023567558725674946,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -551,6 +579,7 @@
       "split": "test",
       "gpu_hours": 0.025709418257077534,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-test/run.json",
       "summary": {
         "tasks": 72,
@@ -570,6 +599,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.0342222265402476,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -589,6 +619,7 @@
       "split": "dev",
       "gpu_hours": 0.023832808534304303,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44/run.json",
       "summary": {
         "actual_input_tokens": 199710,
@@ -610,6 +641,7 @@
       "split": "dev",
       "gpu_hours": 0.023860096799002754,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -629,6 +661,7 @@
       "split": "test",
       "gpu_hours": 0.02333131406042311,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-test/run.json",
       "summary": {
         "tasks": 72,
@@ -648,6 +681,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.0315801414516237,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -667,6 +701,7 @@
       "split": "dev",
       "gpu_hours": 0.02391540639930301,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44/run.json",
       "summary": {
         "actual_input_tokens": 199948,
@@ -688,6 +723,7 @@
       "split": "dev",
       "gpu_hours": 0.023525771763589647,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -707,6 +743,7 @@
       "split": "test",
       "gpu_hours": 0.0230528728167216,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-test/run.json",
       "summary": {
         "tasks": 72,
@@ -726,6 +763,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.03248353865411546,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -745,6 +783,7 @@
       "split": "dev",
       "gpu_hours": 0.02395748688115014,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44/run.json",
       "summary": {
         "actual_input_tokens": 199882,
@@ -766,6 +805,7 @@
       "split": "dev",
       "gpu_hours": 0.02515270319249895,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-dev/run.json",
       "summary": {
         "tasks": 72,
@@ -785,6 +825,7 @@
       "split": "test",
       "gpu_hours": 0.023122557004292808,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-test/run.json",
       "summary": {
         "tasks": 72,
@@ -804,6 +845,7 @@
       "split": "unseen_test",
       "gpu_hours": 0.03317939506636725,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-unseen_test/run.json",
       "summary": {
         "tasks": 96,
@@ -823,6 +865,7 @@
       "split": "dev",
       "gpu_hours": 0.0007831326458189223,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/kernel-witness-gpu1/run.json",
       "summary": {}
     },
@@ -836,6 +879,7 @@
       "split": "dev",
       "gpu_hours": 0.006738326284620497,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-base-legacy-dev/run.json",
       "summary": {
         "tasks": 24,
@@ -857,6 +901,7 @@
       "split": "dev",
       "gpu_hours": 0.00445553633901808,
       "protocol": "explicit_json",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-base-explicit_json-dev/run.json",
       "summary": {
         "tasks": 24,
@@ -878,6 +923,7 @@
       "split": "dev",
       "gpu_hours": 0.007738796671231588,
       "protocol": "native",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-base-native-dev/run.json",
       "summary": {
         "tasks": 24,
@@ -899,6 +945,7 @@
       "split": "test",
       "gpu_hours": 0.010855379104614258,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-base-legacy-test/run.json",
       "summary": {
         "tasks": 72,
@@ -920,6 +967,7 @@
       "split": "test",
       "gpu_hours": 0.012746838198767768,
       "protocol": "explicit_json",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-base-explicit_json-test/run.json",
       "summary": {
         "tasks": 72,
@@ -941,6 +989,7 @@
       "split": "test",
       "gpu_hours": 0.023430036505063374,
       "protocol": "native",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-base-native-test/run.json",
       "summary": {
         "tasks": 72,
@@ -962,6 +1011,7 @@
       "split": "test",
       "gpu_hours": 0.030486338006125557,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E1-seed42-test/run.json",
       "summary": {
         "tasks": 72,
@@ -983,6 +1033,7 @@
       "split": "test",
       "gpu_hours": 0.03130702495574951,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E1-seed43-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1004,6 +1055,7 @@
       "split": "test",
       "gpu_hours": 0.030875212616390653,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E1-seed44-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1025,6 +1077,7 @@
       "split": "test",
       "gpu_hours": 0.030779558221499127,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E2-seed42-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1046,6 +1099,7 @@
       "split": "test",
       "gpu_hours": 0.03041745232211219,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E2-seed43-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1067,6 +1121,7 @@
       "split": "test",
       "gpu_hours": 0.030236165589756437,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E2-seed44-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1088,6 +1143,7 @@
       "split": "test",
       "gpu_hours": 0.030820994906955296,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E3-seed42-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1109,6 +1165,7 @@
       "split": "test",
       "gpu_hours": 0.03037599391407437,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E3-seed43-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1130,6 +1187,7 @@
       "split": "test",
       "gpu_hours": 0.03022159384356605,
       "protocol": "legacy",
+      "selection_seed": 42,
       "record": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E3-seed44-test/run.json",
       "summary": {
         "tasks": 72,
@@ -1710,8 +1768,66 @@
     ],
     "scope": "New task groups in the same synthetic domain; no new tool schemas or selection seeds. Base protocol comparison is inference-only, not an isolated training-effect estimate."
   },
+  "research_comparison": {
+    "specification": "configs/research_campaign.json",
+    "manifest": "data/manifests/research.json",
+    "completed_evaluation_runs": 0,
+    "planned_evaluation_runs": 39,
+    "completed_new_training_runs": 0,
+    "planned_new_training_runs": 6,
+    "base_protocols": [],
+    "base_protocol_comparisons": [],
+    "selection_axis": {
+      "replicate_axis": "selection_seed",
+      "fixed_training_seed": 42,
+      "planned_replicates": [
+        42,
+        73,
+        101
+      ],
+      "methods": {
+        "E1": {},
+        "E2": {},
+        "E3": {}
+      },
+      "paired_comparisons": []
+    },
+    "training_axis": {
+      "replicate_axis": "training_seed",
+      "fixed_selection_seed": 42,
+      "planned_replicates": [
+        42,
+        43,
+        44
+      ],
+      "methods": {
+        "E1": {},
+        "E2": {},
+        "E3": {}
+      },
+      "paired_comparisons": []
+    },
+    "selection_coverage": {
+      "sources": [],
+      "pairwise_jaccard": [],
+      "scope": "Frozen train-pool task-set overlap, not semantic diversity or causal explanation."
+    },
+    "limitations": [
+      "Two intersecting one-axis studies, not a complete selection-seed by training-seed factorial.",
+      "Selection-axis estimates hold training seed 42 fixed; training-axis estimates hold selection seed 42 fixed.",
+      "Three repeats per axis; no claim of population-level robustness from these finite seeds.",
+      "Bootstrap intervals resample task groups conditional on these observed models and subsets."
+    ]
+  },
   "failure_analysis": {
     "classification_version": "failure-diagnostics-v1",
+    "tool_diagnostics_version": "call-diagnostics-v1",
+    "tool_diagnostic_definitions": {
+      "required_tool_name_recall": "Per task, unique required tool names observed among actual calls / unique required tool names; ignores arguments.",
+      "argument_accuracy_given_relevant_tool": "Actual calls to a required tool with arguments equal to any reference call for that tool / all actual calls to required tools; repetitions count as calls.",
+      "recovery_after_tool_error": "Successful tasks with at least one returned tool error / tasks with a returned tool error; observational, not a controlled recovery benchmark.",
+      "unneeded_call_task_rate": "No-call tasks that made any tool call / all no-call tasks (including clarification)."
+    },
     "interpretation": "Post-hoc diagnostics; historical success/failure labels are unchanged. Subtype counts may overlap and use wrong_answer tasks as denominator. Field omissions/additions refer to top-level requested answer fields.",
     "runs": [
       {
@@ -1726,6 +1842,24 @@
         "wrong_answer": {
           "denominator": 0,
           "subtype_counts": {}
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
+          }
         },
         "examples": [
           {
@@ -1764,6 +1898,24 @@
           "denominator": 24,
           "subtype_counts": {
             "incorrect_values": 24
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 384
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 96
           }
         },
         "examples": [
@@ -1810,6 +1962,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
+          }
+        },
         "examples": [
           {
             "task_id": "test-returns:eligible,remaining_days-006",
@@ -1837,6 +2007,24 @@
         "wrong_answer": {
           "denominator": 0,
           "subtype_counts": {}
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
         },
         "examples": [
           {
@@ -1866,6 +2054,24 @@
           "denominator": 4,
           "subtype_counts": {
             "incorrect_values": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -1899,6 +2105,24 @@
           "subtype_counts": {
             "incorrect_values": 5,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -1938,6 +2162,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-unseen_test/run.json",
@@ -1958,6 +2200,24 @@
           "denominator": 7,
           "subtype_counts": {
             "incorrect_values": 7
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -1991,6 +2251,24 @@
           "subtype_counts": {
             "incorrect_values": 8,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2030,6 +2308,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-unseen_test/run.json",
@@ -2050,6 +2346,24 @@
           "denominator": 4,
           "subtype_counts": {
             "incorrect_values": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2083,6 +2397,24 @@
           "subtype_counts": {
             "incorrect_values": 5,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2122,6 +2454,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-unseen_test/run.json",
@@ -2142,6 +2492,24 @@
           "denominator": 5,
           "subtype_counts": {
             "incorrect_values": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2175,6 +2543,24 @@
           "subtype_counts": {
             "incorrect_values": 5,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2214,6 +2600,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-unseen_test/run.json",
@@ -2234,6 +2638,24 @@
           "denominator": 6,
           "subtype_counts": {
             "incorrect_values": 6
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2267,6 +2689,24 @@
           "subtype_counts": {
             "incorrect_values": 8,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2306,6 +2746,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-unseen_test/run.json",
@@ -2326,6 +2784,24 @@
           "denominator": 4,
           "subtype_counts": {
             "incorrect_values": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2359,6 +2835,24 @@
           "subtype_counts": {
             "incorrect_values": 5,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2398,6 +2892,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-unseen_test/run.json",
@@ -2418,6 +2930,24 @@
           "denominator": 4,
           "subtype_counts": {
             "incorrect_values": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2451,6 +2981,24 @@
           "subtype_counts": {
             "incorrect_values": 5,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2490,6 +3038,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-unseen_test/run.json",
@@ -2510,6 +3076,24 @@
           "denominator": 6,
           "subtype_counts": {
             "incorrect_values": 6
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2543,6 +3127,24 @@
           "subtype_counts": {
             "incorrect_values": 8,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2582,6 +3184,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-unseen_test/run.json",
@@ -2602,6 +3222,24 @@
           "denominator": 5,
           "subtype_counts": {
             "incorrect_values": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2635,6 +3273,24 @@
           "subtype_counts": {
             "incorrect_values": 5,
             "missing_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 16
           }
         },
         "examples": [
@@ -2674,6 +3330,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 96
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
         "examples": [],
         "sources": {
           "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-unseen_test/run.json",
@@ -2695,6 +3369,24 @@
           "denominator": 4,
           "subtype_counts": {
             "incorrect_values": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 20
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 8
           }
         },
         "examples": [
@@ -2734,6 +3426,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 20
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 8
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-dev-get_shipping:carrier-000",
@@ -2764,6 +3474,24 @@
           "denominator": 1,
           "subtype_counts": {
             "incorrect_values": 1
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 10,
+            "denominator": 20
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 10,
+            "denominator": 10
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 8
           }
         },
         "examples": [
@@ -2813,6 +3541,24 @@
             "incorrect_values": 2
           }
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-test-get_policy:opened_allowed-003",
@@ -2852,6 +3598,24 @@
           "denominator": 6,
           "subtype_counts": {
             "incorrect_values": 6
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 8,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
           }
         },
         "examples": [
@@ -2899,6 +3663,24 @@
           "denominator": 0,
           "subtype_counts": {}
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 28,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 28,
+            "denominator": 28
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-test-get_stock:warehouse,reserved-000",
@@ -2935,6 +3717,24 @@
           "denominator": 5,
           "subtype_counts": {
             "incorrect_values": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
           }
         },
         "examples": [
@@ -2977,6 +3777,24 @@
             "incorrect_values": 7
           }
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-test-get_stock:warehouse,reserved-000",
@@ -3015,6 +3833,24 @@
           "denominator": 5,
           "subtype_counts": {
             "incorrect_values": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
           }
         },
         "examples": [
@@ -3057,6 +3893,24 @@
             "incorrect_values": 6
           }
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-test-get_stock:warehouse,reserved-000",
@@ -3095,6 +3949,24 @@
           "denominator": 5,
           "subtype_counts": {
             "incorrect_values": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
           }
         },
         "examples": [
@@ -3137,6 +4009,24 @@
             "incorrect_values": 6
           }
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-test-get_stock:warehouse,reserved-000",
@@ -3177,6 +4067,24 @@
             "incorrect_values": 5
           }
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-test-get_stock:warehouse,reserved-000",
@@ -3215,6 +4123,24 @@
           "denominator": 5,
           "subtype_counts": {
             "incorrect_values": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
           }
         },
         "examples": [
@@ -3258,6 +4184,24 @@
             "incorrect_values": 6
           }
         },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 72,
+            "denominator": 84
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 72,
+            "denominator": 72
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 12
+          }
+        },
         "examples": [
           {
             "task_id": "holdout-test-get_stock:warehouse,reserved-000",
@@ -3294,13 +4238,13 @@
   },
   "limitations": [
     "自动数据，人工审核未完成",
-    "有限模板簇和两个同类未见查表工具",
-    "各方法仅一个固定选样种子，三个训练种子",
-    "新集合仍为已有工具；六道 count_even 测试答案均为3，不支持一般计数推理能力结论",
-    "首轮测试已用于后续开发；协议活动使用另行冻结的新任务，不重新调参",
+    "历史未见工具仅两个同类查表工具；R2增加三类未见工具，但每类样本仍有限",
+    "历史活动仅一个固定选样种子；R2分别改变选样与训练种子，未做完整交叉矩阵",
+    "P1集合仍为已有工具且六道 count_even 答案均为3，不支持一般计数推理能力结论",
+    "两代旧测试已用于开发；R2在另行冻结的新任务上进行预定比较",
     "不支持中途训练恢复；辅助指标尚未全部独立实现",
     "原生基线仅工具调用协议原生，终止答案仍用项目JSON；不同协议输入长度不同，推理token单列",
-    "原生基线每轮仅允许一个调用；其格式失败包含本合同拒绝的多调用输出，不等于一般Qwen原生语法失败",
+    "native每轮仅允许一个调用；native_multi允许多个但沿用相同总动作预算；终止仍为JSON",
     "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"
   ]
 }

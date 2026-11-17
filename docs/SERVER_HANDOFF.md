@@ -164,3 +164,30 @@ uv run --locked --extra train python scripts/run_protocol_baselines.py
 `native` 使用固定 Qwen chat template 的工具协议，终止 answer/clarify 仍为本项目 JSON，并非完全自由语言原生评测。各协议解码上限相同，输入/生成 token 另计。旧测试已用于开发，新集合仍是同域自动模拟，不代表新工具泛化或人工审核完成。不要在活动期间修改源码或生成报告；脚本完成后统一更新唯一 reports/experiments.json。
 
 该活动现已完成，复用入口验证不会新增运行或消耗；累计账本为 58 次 completed、约 1.42072 GPU 小时，剩余约 10.57928 小时。两代测试均已进入结果分析；接续改进须另冻独立测试。原生工具协议仍采用每轮单调用合同，原生并行调用被该合同拒绝，不应解读为一般原生语法不合法。完整真实记录与下一步限制见 EXPERIMENT_LOG 和 EXPERIMENT_AUDIT.json。
+
+### R2 当前入口
+
+按用户要求在 `main` 开发并推送。环境及固定模型缓存继续复用，依赖规范未变。先做CPU验证并提交全部实现，再运行GPU活动；运行中保持源码和配置冻结。
+
+```bash
+uv run --locked --extra train tool-lab build-research-data
+uv run --locked --extra train pytest -q
+uv run --locked --extra train python scripts/run_research.py --dry-run
+```
+
+dry-run应列出45项计划：6次新训练、39次评测、15个不同适配器，并显示本轮剩余额度；该命令不启动GPU。确认UUID仍空闲且工作区干净后执行：
+
+```bash
+uv run --locked --extra train python scripts/run_research.py
+```
+
+监督器读取 `configs/research_campaign.json`，以固定58项账本前缀为起点限制新增2 GPU小时，单次0.25小时，继续受全项目12小时限制。只有已完成且输入、执行源码、权重及输出哈希相符的运行才复用；失败不自动覆盖或重试。历史P1脚本在执行源码变化后会拒绝复用，不要为绕过检查修改旧run记录；查看历史报告直接使用 `tool-lab report`，或按其原冻结提交复现。
+
+人工审核清单在 `data/review_queue.json`，task引用可用下列只读命令查看；审核人员实际检查后填写状态/姓名/说明，自动程序不填写人工通过。显示历史案例同样不消耗GPU，不创建副本：
+
+```bash
+uv run --locked --extra train tool-lab review-task --task-id research-dev-compose:order_product_price_difference-000
+uv run --locked --extra train tool-lab show-case --run-id P1-E1-seed42-test --task-id holdout-test-get_stock:warehouse,reserved-000
+```
+
+`native_multi`接纳同轮多个工具调用，但每个调用及终止均计入同一4动作上限；依赖前一步返回的任务必须有不同生成轮的观测证据。工具批次按确定性顺序执行，原始输出、token和action_turns均保存，可完整重放。

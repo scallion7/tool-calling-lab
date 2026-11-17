@@ -1,0 +1,232 @@
+{
+  "version": "research-suite-v1",
+  "seed": 611,
+  "review_status": "automatic_only_pending_human_review",
+  "split_counts": {
+    "dev": 24,
+    "test": 48,
+    "unseen_test": 24
+  },
+  "group_counts": {
+    "dev": 6,
+    "test": 8,
+    "unseen_test": 6
+  },
+  "reference_validation": {
+    "tasks": 96,
+    "successes": 96,
+    "task_success_rate": 1.0,
+    "format_valid_rate": 1.0,
+    "required_call_recall": {
+      "numerator": 102,
+      "denominator": 102
+    },
+    "clarification": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "unnecessary_calls": {
+      "numerator": 0,
+      "denominator": 102
+    },
+    "mean_call_count": 1.0625,
+    "failures": {},
+    "by_family": {
+      "all_total": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "delivered_count": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "integer_remainder": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "inventory_count": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "inventory_ids": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "length_cm_to_m": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "mass_kg_to_g": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "median_three": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "opened_return_policy": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "order_net_total": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "order_product_price_difference": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "order_stock_fulfills_request": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "product_quantity_cost": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "product_within_budget": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "shipping_arrives_by": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "stock_below_threshold": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "stock_fulfills_request": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "store_open_minutes": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "store_opens_before": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "two_products_cheaper": {
+        "tasks": 6,
+        "successes": 6
+      }
+    }
+  },
+  "answer_diversity": {
+    "aggregate:all_total": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "aggregate:delivered_count": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "compare:two_products_cheaper": {
+      "distinct_answers": 5,
+      "distinct_target_field_values": 5
+    },
+    "compose:order_product_price_difference": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "compose:order_stock_fulfills_request": {
+      "distinct_answers": 6,
+      "distinct_target_field_values": 2
+    },
+    "convert:length_cm_to_m": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "convert:mass_kg_to_g": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "decision:opened_return_policy": {
+      "distinct_answers": 5,
+      "distinct_target_field_values": 2
+    },
+    "decision:product_within_budget": {
+      "distinct_answers": 6,
+      "distinct_target_field_values": 2
+    },
+    "decision:shipping_arrives_by": {
+      "distinct_answers": 2,
+      "distinct_target_field_values": 2
+    },
+    "decision:stock_below_threshold": {
+      "distinct_answers": 2,
+      "distinct_target_field_values": 2
+    },
+    "decision:stock_fulfills_request": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 2
+    },
+    "decision:store_opens_before": {
+      "distinct_answers": 2,
+      "distinct_target_field_values": 2
+    },
+    "derive:order_net_total": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "derive:product_quantity_cost": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "derive:store_open_minutes": {
+      "distinct_answers": 6,
+      "distinct_target_field_values": 6
+    },
+    "direct:integer_remainder": {
+      "distinct_answers": 3,
+      "distinct_target_field_values": 3
+    },
+    "direct:median_three": {
+      "distinct_answers": 6,
+      "distinct_target_field_values": 6
+    },
+    "filter:inventory_count": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    },
+    "filter:inventory_ids": {
+      "distinct_answers": 4,
+      "distinct_target_field_values": 4
+    }
+  },
+  "prior_datasets": [
+    "synthetic-v1",
+    "fresh-holdout-v1"
+  ],
+  "prior_tests_status": "exposed_for_development",
+  "separation_checks": [
+    "task ids",
+    "exact user requests",
+    "task groups",
+    "new tool schema and state tables"
+  ],
+  "limitations": [
+    "Automatic synthetic tasks pending independent human review.",
+    "Group and exact-request isolation do not prove broad semantic independence.",
+    "Small, deterministic read-only tool families; no real-world or official benchmark claim.",
+    "The original training pool is unchanged and does not contain the new analytic tools."
+  ],
+  "generator_sha256": "7ac70b4ed741c7c237f126571cf78b8adc9b049017bc790b6a9ff09e2e804f7d",
+  "tool_implementation_sha256": "f2432ad0391b4248fb55c33117fa30467b8c68ed4581e1024247cb95636b9895",
+  "files": {
+    "dev": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl",
+      "sha256": "39e337abaf3f63b0c9c7ae000c1751441fab068f6929037aa3193713ebbae393"
+    },
+    "test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl",
+      "sha256": "5a1544f0a852699e933b8ed2e2e6b8265b675f0574e5593778a459280c521baf"
+    },
+    "unseen_test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl",
+      "sha256": "95b300ffc0042f3912e13201b922906f6330280eddd79d657d73b4c0f31187a5"
+    }
+  }
+}

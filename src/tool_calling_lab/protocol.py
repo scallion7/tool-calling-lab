@@ -5,8 +5,9 @@ from .data import reference_actions
 from .evaluation import parse_action
 from .sandbox import Sandbox
 
-PROTOCOLS = ("legacy", "explicit_json", "native")
+PROTOCOLS = ("legacy", "explicit_json", "native", "native_multi")
 PROTOCOL_VERSION = "tool-protocols-v1"
+MULTI_PROTOCOL_VERSION = "tool-protocols-v2-multi"
 
 SYSTEM = '''你是电商工具助手。每次只输出一个 JSON 对象，不要 Markdown，不要解释。
 允许动作：{"type":"call","tool":"工具名","arguments":{"参数名":"参数值"}}；
@@ -34,6 +35,14 @@ NATIVE_SYSTEM = '''你是电商工具助手，使用提供的工具查询业务�
 澄清和最终答案只输出上述 JSON 对象，均结束任务。
 必须实际调用工具获取业务信息，不要编造；必须遵循用户指定的字段和计算规则。'''
 
+NATIVE_MULTI_SYSTEM = NATIVE_SYSTEM.replace(
+    "每次仅输出一个工具调用，之后等待工具返回。",
+    "同轮可输出多个相互独立的工具调用，之后等待全部工具返回。")
+MULTI_RULES = EXPLICIT_RULES.replace(
+    "每轮最多调用一个工具；多步查询在收到前一步结果后继续。",
+    "同轮可以调用多个相互独立的工具；依赖前一步返回值的调用必须等收到该结果后另起一轮，不能猜测。"
+    "每个工具调用和最终答复各计为一个动作，同轮多个调用不会增加任务的总动作预算。")
+
 
 def encode_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
@@ -46,7 +55,9 @@ def _check_protocol(protocol):
 
 def initial_messages(task, protocol="legacy"):
     _check_protocol(protocol)
-    if protocol == "native":
+    if protocol == "native_multi":
+        system = NATIVE_MULTI_SYSTEM + MULTI_RULES
+    elif protocol == "native":
         system = NATIVE_SYSTEM + EXPLICIT_RULES
     else:
         system = SYSTEM
@@ -60,12 +71,12 @@ def initial_messages(task, protocol="legacy"):
 def chat_template_kwargs(task, protocol="legacy"):
     """Let the pinned Qwen tokenizer render its own native tool template."""
     _check_protocol(protocol)
-    if protocol == "native":
+    if protocol in {"native", "native_multi"}:
         return {"tools": [{"type": "function", "function": spec} for spec in task["tools"].values()]}
     return {}
 
 
-def strict_json_loads(raw):
+def _strict_json_decoder():
     def unique_object(pairs):
         result = {}
         for key, value in pairs:
@@ -83,8 +94,12 @@ def strict_json_loads(raw):
             raise ValueError(f"Non-finite JSON number: {value}")
         return number
 
-    return json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant,
-                      parse_float=finite_float)
+    return json.JSONDecoder(object_pairs_hook=unique_object, parse_constant=reject_constant,
+                            parse_float=finite_float)
+
+
+def strict_json_loads(raw):
+    return _strict_json_decoder().decode(raw)
 
 
 def parse_model_action(raw, protocol="legacy"):
@@ -95,6 +110,11 @@ def parse_model_action(raw, protocol="legacy"):
     Extra prose, parallel calls, JSON fences, and stringified arguments fail.
     """
     _check_protocol(protocol)
+    if protocol == "native_multi":
+        actions = parse_model_actions(raw, protocol)
+        if len(actions) != 1:
+            raise ValueError("Use parse_model_actions for a multiple-call turn")
+        return actions[0]
     if protocol == "legacy":
         return parse_action(raw)
     if protocol == "explicit_json":
@@ -114,8 +134,64 @@ def parse_model_action(raw, protocol="legacy"):
     return action
 
 
+def parse_model_actions(raw, protocol="legacy"):
+    """Parse one real model turn; only native_multi may contain several calls.
+
+    Decode each JSON payload before reading its closing delimiter, so literal
+    tag strings inside argument values do not split an otherwise valid call.
+    No free text, terminal/call mixtures, or malformed later calls are repaired.
+    """
+    _check_protocol(protocol)
+    if protocol != "native_multi":
+        return [parse_model_action(raw, protocol)]
+    if not isinstance(raw, str):
+        raise ValueError("Native model output must be text")
+    text = raw.strip()
+    if not text.startswith("<tool_call>"):
+        return [parse_model_action(text, "native")]
+    decoder = _strict_json_decoder()
+    actions, cursor = [], 0
+    while cursor < len(text):
+        if not text.startswith("<tool_call>", cursor):
+            raise ValueError("Only consecutive tool_call blocks are permitted")
+        cursor += len("<tool_call>")
+        while cursor < len(text) and text[cursor].isspace():
+            cursor += 1
+        call, cursor = decoder.raw_decode(text, cursor)
+        if (not isinstance(call, dict) or set(call) != {"name", "arguments"}
+                or not isinstance(call["name"], str) or not isinstance(call["arguments"], dict)):
+            raise ValueError("Invalid native tool call")
+        while cursor < len(text) and text[cursor].isspace():
+            cursor += 1
+        if not text.startswith("</tool_call>", cursor):
+            raise ValueError("Native tool call is missing its closing tag")
+        cursor += len("</tool_call>")
+        actions.append(parse_action({"type": "call", "tool": call["name"], "arguments": call["arguments"]}))
+        while cursor < len(text) and text[cursor].isspace():
+            cursor += 1
+    return actions
+
+
+def apply_generation_failure(result, actions):
+    """Give generated-budget/context sentinels their explicit diagnostic meaning."""
+    if actions and actions[-1] == "CONTEXT_LIMIT":
+        result["failure"] = "context_limit"
+    elif actions and actions[-1] == "ACTION_LIMIT":
+        # The whole over-budget batch was well-formed but was not executed.
+        result["success"] = False
+        result["format_valid"] = True
+        result["failure"] = "action_limit"
+        result["errors"] = [error for error in result["errors"] if error != "invalid_format"]
+        if "action_limit" not in result["errors"]:
+            result["errors"].append("action_limit")
+    return result
+
+
 def append_observation(messages, action, result, protocol="legacy"):
     _check_protocol(protocol)
+    if protocol == "native_multi":
+        append_observations(messages, [action], [result], protocol)
+        return
     if protocol == "native":
         messages.append({"role": "assistant", "content": "", "tool_calls": [
             {"type": "function", "function": {"name": action["tool"], "arguments": action["arguments"]}}]})
@@ -123,6 +199,52 @@ def append_observation(messages, action, result, protocol="legacy"):
         return
     messages.append({"role": "assistant", "content": encode_json(action)})
     messages.append({"role": "user", "content": "工具返回：" + encode_json(result)})
+
+
+def append_observations(messages, actions, results, protocol="legacy"):
+    """Append one assistant turn and its observations without inventing turns."""
+    _check_protocol(protocol)
+    if not actions or len(actions) != len(results) or any(a["type"] != "call" for a in actions):
+        raise ValueError("A nonempty call batch needs one observation per call")
+    if protocol != "native_multi":
+        if len(actions) != 1:
+            raise ValueError("This protocol only supports one call per turn")
+        append_observation(messages, actions[0], results[0], protocol)
+        return
+    messages.append({"role": "assistant", "content": "", "tool_calls": [
+        {"type": "function", "function": {"name": a["tool"], "arguments": a["arguments"]}}
+        for a in actions]})
+    for action, result in zip(actions, results):
+        messages.append({"role": "tool", "name": action["tool"], "content": encode_json(result)})
+
+
+def execute_model_turn(raw, protocol, actions, action_turns, messages, env, turn, max_actions):
+    """Parse a whole turn, then execute an accepted batch within a shared cap.
+
+    Invalid or over-budget batches execute zero calls. Tool functions are local
+    and read-only, so batch execution is deterministic and sequential; the
+    assistant nevertheless receives the complete batch as one model turn.
+    Return whether another model generation may take place.
+    """
+    if len(actions) >= max_actions:
+        raise ValueError("No model turn is permitted after exhausting the action budget")
+    try:
+        batch = parse_model_actions(raw, protocol)
+    except (ValueError, TypeError):
+        actions.append(raw if protocol == "legacy" else "PROTOCOL_ERROR")
+        action_turns.append(turn)
+        return False
+    if len(batch) > max_actions - len(actions):
+        actions.append("ACTION_LIMIT")
+        action_turns.append(turn)
+        return False
+    actions.extend([raw] if protocol == "legacy" else [encode_json(action) for action in batch])
+    action_turns.extend([turn] * len(batch))
+    if batch[0]["type"] != "call":
+        return False
+    results = [env.call(action["tool"], action["arguments"]) for action in batch]
+    append_observations(messages, batch, results, protocol)
+    return len(actions) < max_actions
 
 
 def training_examples(task, tokenizer, max_length):

@@ -7,8 +7,8 @@ import time
 from .data import reference_actions
 from .evaluation import EVALUATOR_VERSION, evaluate, evaluator_version, summarize
 from .io import read_jsonl, sha256, write_json, write_jsonl
-from .protocol import (PROTOCOL_VERSION, initial_messages, append_observation, training_examples,
-                       chat_template_kwargs, parse_model_action, encode_json)
+from .protocol import (PROTOCOL_VERSION, MULTI_PROTOCOL_VERSION, initial_messages, training_examples,
+                       chat_template_kwargs, execute_model_turn, apply_generation_failure)
 from .sandbox import Sandbox
 from .selection import choose, error_weights
 
@@ -46,13 +46,16 @@ def eval_model(record, config, model, tokenizer):
         for task in tasks:
             messages = initial_messages(task, protocol)
             env = Sandbox(task["state"], task["tools"])
-            actions, raw_outputs, token_counts = [], [], []
+            actions, raw_outputs, token_counts, action_turns = [], [], [], []
             started = time.perf_counter()
-            for _ in range(config["max_actions"]):
+            for turn in range(config["max_actions"]):
+                if len(actions) >= config["max_actions"]:
+                    break
                 ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
                                                     return_tensors="pt", **chat_template_kwargs(task, protocol)).to("cuda")
                 if ids.shape[1] + config["max_new_tokens"] > config["max_length"]:
                     actions.append("CONTEXT_LIMIT")
+                    action_turns.append(turn)
                     break
                 with torch.inference_mode():
                     output = model.generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=config["max_new_tokens"],
@@ -63,31 +66,22 @@ def eval_model(record, config, model, tokenizer):
                 raw = decoded.strip()
                 token_counts.append({"input_tokens": int(ids.shape[1]),
                                      "generated_tokens": int(output.shape[1] - ids.shape[1])})
-                try:
-                    action = parse_model_action(raw, protocol)
-                except (ValueError, TypeError):
-                    # A native/strict-protocol violation must not accidentally
-                    # pass the legacy evaluator (e.g. an untagged native call).
-                    actions.append(raw if protocol == "legacy" else "PROTOCOL_ERROR")
+                if not execute_model_turn(raw, protocol, actions, action_turns, messages, env,
+                                          turn, config["max_actions"]):
                     break
-                actions.append(raw if protocol == "legacy" else encode_json(action))
-                if action["type"] != "call":
-                    break
-                append_observation(messages, action, env.call(action["tool"], action["arguments"]), protocol)
             torch.cuda.synchronize()
             duration = time.perf_counter() - started
-            result = evaluate(task, actions, config["max_actions"])
-            if actions and actions[-1] == "CONTEXT_LIMIT":
-                result["failure"] = "context_limit"
+            result = apply_generation_failure(
+                evaluate(task, actions, config["max_actions"], action_turns=action_turns), actions)
             result.update(actions=actions, raw_outputs=raw_outputs, token_counts=token_counts,
-                          protocol=protocol, latency_seconds=duration)
+                          protocol=protocol, action_turns=action_turns, latency_seconds=duration)
             out.write(json.dumps(result, ensure_ascii=False)+"\n"); out.flush()
             results.append(result); latencies.append(duration)
             if len(results) % 12 == 0:
                 print(f"evaluated {len(results)}/{len(tasks)} success={sum(r['success'] for r in results)}", flush=True)
     stats = summarize(results)
     stats.update(split=record["split"], limit_tasks=record["limit_tasks"], evaluator_version=evaluator_version(tasks),
-                 protocol=protocol, protocol_version=PROTOCOL_VERSION,
+                 protocol=protocol, protocol_version=(MULTI_PROTOCOL_VERSION if protocol == "native_multi" else PROTOCOL_VERSION),
                  total_input_tokens=sum(t["input_tokens"] for r in results for t in r["token_counts"]),
                  total_generated_tokens=sum(t["generated_tokens"] for r in results for t in r["token_counts"]),
                  mean_latency_seconds=sum(latencies)/len(latencies) if latencies else None,
@@ -109,7 +103,8 @@ def prepare_bundles(record, config, tokenizer):
                 raise ValueError("E0 diagnostics are incomplete or changed")
             if metrics.get("evaluator_version") != EVALUATOR_VERSION:
                 raise ValueError("Replay E0 actions with the current evaluator before selection")
-            if meta["kind"] != "eval" or meta["split"] != split or meta["adapter"] or meta["limit_tasks"]:
+            if (meta["kind"] != "eval" or meta["split"] != split or meta["adapter"] or meta["limit_tasks"]
+                    or meta.get("protocol", "legacy") != "legacy"):
                 raise ValueError("Weights require complete unadapted E0 dev and train runs")
             if meta["config_sha256"] != record["config_sha256"] or meta["manifest_sha256"] != record["manifest_sha256"]:
                 raise ValueError("E0 diagnostics must use the same frozen model config and data")
@@ -126,9 +121,15 @@ def prepare_bundles(record, config, tokenizer):
                         "stratum": assignments.get(task["id"], "unclassified"), "examples": examples,
                         "input_tokens": sum(e["input_tokens"] for e in examples),
                         "loss_tokens": sum(e["loss_tokens"] for e in examples)})
-    selected, report = choose(bundles, record["strategy"], config["input_token_budget"], config["seed"], weights,
+    selection_seed = record.get("selection_seed")
+    if selection_seed is None:
+        selection_seed = config["seed"]
+    if type(selection_seed) is not int:
+        raise ValueError("selection_seed must be an integer")
+    selected, report = choose(bundles, record["strategy"], config["input_token_budget"], selection_seed, weights,
                               config["token_budget_tolerance"])
-    report.update(error_weights=weights, dev_error_counts=counts)
+    report.update(error_weights=weights, dev_error_counts=counts,
+                  selection_seed=selection_seed, train_seed=record["seed"])
     write_json(Path(record["run_dir"])/"selection.json", report)
     return [e for b in selected for e in b["examples"]], report
 

@@ -1,0 +1,57 @@
+{
+  "campaign": "selection-protocol-research-v1",
+  "model_config": "configs/model.json",
+  "training_manifest": "data/manifests/synthetic.json",
+  "evaluation_manifest": "data/manifests/research.json",
+  "base_protocols": [
+    "legacy",
+    "native",
+    "native_multi"
+  ],
+  "base_splits": [
+    "dev",
+    "test",
+    "unseen_test"
+  ],
+  "methods": {
+    "E1": "random",
+    "E2": "error",
+    "E3": "diverse"
+  },
+  "selection_seeds": [
+    42,
+    73,
+    101
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "reference_selection_seed": 42,
+  "reference_training_seed": 42,
+  "historical_checkpoint_commit": "a4bb44749231f2a4556e0d68b4c553ad8a4879a2",
+  "adapter_protocol": "legacy",
+  "adapter_splits": [
+    "test",
+    "unseen_test"
+  ],
+  "max_hours_per_run": 0.25,
+  "max_additional_gpu_hours": 2,
+  "budget_baseline": {
+    "run_count": 58,
+    "gpu_hours": 1.420719694164065,
+    "ledger_prefix_sha256": "07bb730b5e0ee712413363a4ece07a800ae8b7519eddc154f8f39f0fbc59e5a0"
+  },
+  "planned_new_runs": 45,
+  "planned_new_training_runs": 6,
+  "planned_evaluation_runs": 39,
+  "primary_questions": [
+    "How does native multi-call admission change unadapted execution success under the same total action budget?",
+    "Do error-stratified selections improve over random across selection seeds when the training seed is fixed?"
+  ],
+  "design": "Two one-factor slices, not a full selection-seed by training-seed factorial. Existing nine adapters reused by immutable historical manifest.",
+  "test_policy": "Freeze before any inference; no test-informed tuning. Inspect all test comparisons after all predeclared runs finish. Any later test-informed changes require another independent test.",
+  "stop_policy": "No automatic retries. Failures remain in the shared ledger. Stop when the additional two-hour allowance is exhausted.",
+  "evidence_scope": "Exploratory deterministic simulation, automatic review only. Three new tool implementations are held out from training and development. JSON terminal contract remains."
+}

@@ -106,3 +106,34 @@ def test_replay_accepts_preserved_parser_failure_and_context_limit():
 def test_strict_protocol_rejects_exponent_overflow(protocol, number):
     with pytest.raises(ValueError, match="Non-finite JSON number"):
         parse_model_action('{"type":"answer","value":{"x":' + number + '}}', protocol)
+
+
+def test_replay_refreshes_changed_output_hashes_and_keeps_previous_evidence(tmp_path, monkeypatch):
+    run_dir, _, record = make_run(tmp_path, monkeypatch)
+    (run_dir / "stdout.log").write_text("original generation log\n")
+    original_hashes = {name: sha256(run_dir / name)
+                       for name in ["trajectories.jsonl", "metrics.json", "stdout.log"]}
+    record["output_sha256"] = dict(original_hashes)
+    write_json(run_dir / "run.json", record)
+    replay(run_dir)
+    updated = json.loads((run_dir / "run.json").read_text())
+    assert updated["output_sha256"] == {name: sha256(run_dir / name) for name in original_hashes}
+    assert updated["output_sha256"]["stdout.log"] == original_hashes["stdout.log"]
+    assert updated["output_sha256"]["metrics.json"] != original_hashes["metrics.json"]
+    assert updated["evaluation_replay"]["old_trajectories_sha256"] == original_hashes["trajectories.jsonl"]
+    assert updated["evaluation_replay"]["old_metrics_sha256"] == original_hashes["metrics.json"]
+
+
+def test_replay_does_not_refresh_a_previously_tampered_output_hash(tmp_path, monkeypatch):
+    run_dir, _, record = make_run(tmp_path, monkeypatch)
+    record["output_sha256"] = {name: sha256(run_dir / name)
+                               for name in ["trajectories.jsonl", "metrics.json"]}
+    write_json(run_dir / "run.json", record)
+    metrics_path = run_dir / "metrics.json"
+    metrics = json.loads(metrics_path.read_text())
+    metrics["retained_metric"] = "tampered after supervisor settlement"
+    write_json(metrics_path, metrics)
+    before = {path.name: path.read_bytes() for path in run_dir.iterdir()}
+    with pytest.raises(ValueError, match="Recorded output checksum mismatch: metrics.json"):
+        replay(run_dir)
+    assert before == {path.name: path.read_bytes() for path in run_dir.iterdir()}

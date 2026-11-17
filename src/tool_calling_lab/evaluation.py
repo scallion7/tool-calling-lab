@@ -7,9 +7,12 @@ from .sandbox import Sandbox
 
 EVALUATOR_VERSION = "execution-v1.1-numeric"
 ORDERED_EVALUATOR_VERSION = "execution-v1.2-ordered"
+OBSERVED_EVALUATOR_VERSION = "execution-v1.3-observed"
 
 
 def evaluator_version(tasks):
+    if any(t["goal"].get("require_observation_between_calls") for t in tasks):
+        return OBSERVED_EVALUATOR_VERSION
     return ORDERED_EVALUATOR_VERSION if any(t["goal"].get("enforce_call_order") for t in tasks) else EVALUATOR_VERSION
 
 
@@ -41,12 +44,18 @@ def parse_action(raw):
     return action
 
 
-def evaluate(task, actions, max_actions=4):
+def evaluate(task, actions, max_actions=4, action_turns=None):
+    if action_turns is not None and (
+        len(action_turns) != len(actions)
+        or any(type(t) is not int or t < 0 for t in action_turns)
+        or any(a > b for a, b in zip(action_turns, action_turns[1:]))
+    ):
+        raise ValueError("Invalid action-turn evidence")
     sandbox = Sandbox(task["state"], task["tools"])
-    calls, errors = [], []
+    calls, errors, call_indices = [], [], []
     terminal = None
     format_valid = True
-    for raw in actions[:max_actions]:
+    for action_index, raw in enumerate(actions[:max_actions]):
         if terminal is not None:
             errors.append("action_after_terminal")
             break
@@ -59,6 +68,7 @@ def evaluate(task, actions, max_actions=4):
         if action["type"] == "call":
             result = sandbox.call(action["tool"], action["arguments"])
             calls.append({"tool": action["tool"], "arguments": action["arguments"], "result": result})
+            call_indices.append(action_index)
             if "error" in result:
                 errors.append(result["error"])
         else:
@@ -86,9 +96,27 @@ def evaluate(task, actions, max_actions=4):
                 if all(matched):
                     errors.append("wrong_call_order")
                 break
+    if goal.get("require_observation_between_calls"):
+        if action_turns is None:
+            errors.append("missing_turn_evidence")
+        else:
+            cursor, previous_turn = 0, -1
+            for required in goal["required_calls"]:
+                for index in range(cursor, len(calls)):
+                    call = calls[index]
+                    turn = action_turns[call_indices[index]]
+                    if (turn > previous_turn and call["tool"] == required["tool"]
+                            and equal(call["arguments"], required["arguments"]) and "error" not in call["result"]):
+                        cursor, previous_turn = index + 1, turn
+                        break
+                else:
+                    if all(matched):
+                        errors.append("wrong_observation_order")
+                    break
     answer_ok = terminal is not None and equal(terminal, goal["terminal"])
     success = answer_ok and all(matched) and format_valid and not any(
-        e in errors for e in ["action_limit", "action_after_terminal", "tool_not_allowed", "wrong_call_order"])
+        e in errors for e in ["action_limit", "action_after_terminal", "tool_not_allowed", "wrong_call_order",
+                             "wrong_observation_order", "missing_turn_evidence"])
     if not goal["required_calls"] and calls:
         success = False
         errors.append("unnecessary_call")

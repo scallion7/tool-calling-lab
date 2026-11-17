@@ -1,0 +1,375 @@
+{
+  "dataset_manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+  "dataset_manifest_sha256": "98a971e1d5533bc645c4856bf1c27f508a959faa0f30f4fe2f3334a4866a212a",
+  "review_status": "pending_human_review",
+  "sampling": "first two task ids per group, sorted deterministically",
+  "checklist": [
+    "User request is unambiguous",
+    "State is coherent",
+    "Reference answer follows the stated rule",
+    "Tool schema and execution match the intended operation",
+    "Answer diversity is meaningful"
+  ],
+  "tasks": [
+    {
+      "task_id": "research-dev-compose:order_product_price_difference-000",
+      "split": "dev",
+      "group": "compose:order_product_price_difference",
+      "task_sha256": "58edf4fc953065d6895f73fedee4a9529ddffd57a933e91df5972262bea5000e",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-compose:order_product_price_difference-001",
+      "split": "dev",
+      "group": "compose:order_product_price_difference",
+      "task_sha256": "8b9b17d710f232ab09dc36b2289459a057cd8dc5291d19872f429dd5c73b45cb",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-decision:stock_below_threshold-000",
+      "split": "dev",
+      "group": "decision:stock_below_threshold",
+      "task_sha256": "8907190bb1771f7ecccad035a0c6abd1d2e3926357f9c4b078b05b126fe134ec",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-decision:stock_below_threshold-001",
+      "split": "dev",
+      "group": "decision:stock_below_threshold",
+      "task_sha256": "b762c77b7c1ffe7f97099209e4145380c33e1f4f55c7605dc3dd23acd18443d8",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-decision:store_opens_before-000",
+      "split": "dev",
+      "group": "decision:store_opens_before",
+      "task_sha256": "7a635dddffb555331899d2c0015456b4cce2d4d06f1b1aaecc060b7c898ae727",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-decision:store_opens_before-001",
+      "split": "dev",
+      "group": "decision:store_opens_before",
+      "task_sha256": "d2d764c49c90e2b0958a140296409e0ca8060f9e41f151477b1efe53279c8b47",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-derive:order_net_total-000",
+      "split": "dev",
+      "group": "derive:order_net_total",
+      "task_sha256": "26366bea772300a76a63e487c0a50e039fd37c24b05a6d468facaca3dc4f47fd",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-derive:order_net_total-001",
+      "split": "dev",
+      "group": "derive:order_net_total",
+      "task_sha256": "52a20916ecbd93e2189e55aa0a89ae37439d7d1f340caa1e16f1c864972cf0d3",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-derive:product_quantity_cost-000",
+      "split": "dev",
+      "group": "derive:product_quantity_cost",
+      "task_sha256": "9cc0755429369eac146dca0a91e145ddcb391309a6b1d819afb2555f740b556a",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-derive:product_quantity_cost-001",
+      "split": "dev",
+      "group": "derive:product_quantity_cost",
+      "task_sha256": "dbf4300c81e023e0f7e5d705b2a8912fce2f1e683f6c7bbccf2ef7d07eebfad1",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-direct:integer_remainder-000",
+      "split": "dev",
+      "group": "direct:integer_remainder",
+      "task_sha256": "5bcc40c2f3e4dbf2f4e632bdc9c1adeada52d013ea91a2030cd544b8b9c0ded3",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-dev-direct:integer_remainder-001",
+      "split": "dev",
+      "group": "direct:integer_remainder",
+      "task_sha256": "64aeb771fe8e34052ff1273f7f6ef6e92f4812da8f37bca03600110050bf0a11",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-compare:two_products_cheaper-000",
+      "split": "test",
+      "group": "compare:two_products_cheaper",
+      "task_sha256": "45cad4e8f0ffe9a7e30e243378f358fe2a3abe82d61e22601f477bd9e0b4ca4e",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-compare:two_products_cheaper-001",
+      "split": "test",
+      "group": "compare:two_products_cheaper",
+      "task_sha256": "15c72620ecd6d80d6fe86c6c22e837e4fd45629b6d8d2a32a1c0076828d91e1f",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-compose:order_stock_fulfills_request-000",
+      "split": "test",
+      "group": "compose:order_stock_fulfills_request",
+      "task_sha256": "11939f2e9968438bf328a873d23e9b80b704c738e78ec46716e154e3251d6bf1",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-compose:order_stock_fulfills_request-001",
+      "split": "test",
+      "group": "compose:order_stock_fulfills_request",
+      "task_sha256": "f9239b7e76e125f00c8b07e73938fcfac1bf50140101ccd9cf897a88401a67e2",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:opened_return_policy-000",
+      "split": "test",
+      "group": "decision:opened_return_policy",
+      "task_sha256": "d62ace25018917872f03f7dffc5d48c2c213c9c144800ea6c9d9136021ff9026",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:opened_return_policy-001",
+      "split": "test",
+      "group": "decision:opened_return_policy",
+      "task_sha256": "206c9309a5f828a4e0d1b152ff4cce34594940d44a3099ead633ea1fcd790c67",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:product_within_budget-000",
+      "split": "test",
+      "group": "decision:product_within_budget",
+      "task_sha256": "8314c930958c67cd26a65875baec72301a2b86a5cd5ee30bf2502016b5a1e720",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:product_within_budget-001",
+      "split": "test",
+      "group": "decision:product_within_budget",
+      "task_sha256": "150d8b1d4bc9e11a6dc0e16c4ecfff15049a1ffe0a649b3c8b392236f4eac3da",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:shipping_arrives_by-000",
+      "split": "test",
+      "group": "decision:shipping_arrives_by",
+      "task_sha256": "e89978a92d070863f2c31dcbb3bfbc0fb27bc39d1237fd44232af612e5845a07",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:shipping_arrives_by-001",
+      "split": "test",
+      "group": "decision:shipping_arrives_by",
+      "task_sha256": "61124dc1206148a95fc05b2d66fea2f6ed24712a44f4c9af114a285897c750aa",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:stock_fulfills_request-000",
+      "split": "test",
+      "group": "decision:stock_fulfills_request",
+      "task_sha256": "0c441225833b2ff16a83b49e7ac5be610769701e0a800865ca01e740a8566bda",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-decision:stock_fulfills_request-001",
+      "split": "test",
+      "group": "decision:stock_fulfills_request",
+      "task_sha256": "978e6add50343a5ffb7ff3309b6aac4a449ee85e3f58fc90b73221776fad4ec6",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-derive:store_open_minutes-000",
+      "split": "test",
+      "group": "derive:store_open_minutes",
+      "task_sha256": "2eb4e4439e97fe3cc65be5fbce41f5505ebe760f4594e88fd04a1eea87e5bb8f",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-derive:store_open_minutes-001",
+      "split": "test",
+      "group": "derive:store_open_minutes",
+      "task_sha256": "85a1b23ec8b3877d92111fc69bbc0baabffcfffcd906c73a68681866837b0ab9",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-direct:median_three-000",
+      "split": "test",
+      "group": "direct:median_three",
+      "task_sha256": "86d16eb47ecd72601afa7e18b36f9714dd5e016784c1e3befb08e323da503114",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-test-direct:median_three-001",
+      "split": "test",
+      "group": "direct:median_three",
+      "task_sha256": "d24673b6a813200a8581891c30c07e6c710892c3608955b41c6e0e628f150123",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-aggregate:all_total-000",
+      "split": "unseen_test",
+      "group": "aggregate:all_total",
+      "task_sha256": "44b773f97e86b0de19d43a30383ddfa86a9cd2092029b9fde860466e3ff79c48",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-aggregate:all_total-001",
+      "split": "unseen_test",
+      "group": "aggregate:all_total",
+      "task_sha256": "d8e6a794a0742e96e03a24d6291dae2490df8275ffc97554ff4867d7b43a231e",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-aggregate:delivered_count-000",
+      "split": "unseen_test",
+      "group": "aggregate:delivered_count",
+      "task_sha256": "d5ae4a78f52cc2b06ee267bb1dcccffc2bec5030ad7b6876d616b0d1c0224889",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-aggregate:delivered_count-001",
+      "split": "unseen_test",
+      "group": "aggregate:delivered_count",
+      "task_sha256": "1e9a9bc58343810a767b7d5df5fb43394e4c503c9c14fba32349e8874c032f1e",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-convert:length_cm_to_m-000",
+      "split": "unseen_test",
+      "group": "convert:length_cm_to_m",
+      "task_sha256": "6984a7db1a347dbad92f0e2c1e0eaa0fd032124aaabc4c9be9bf4756388ed4e0",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-convert:length_cm_to_m-001",
+      "split": "unseen_test",
+      "group": "convert:length_cm_to_m",
+      "task_sha256": "5593680a9019e9db80425e7fe0db7e7f284817d4d123d29dda51749f071d8a33",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-convert:mass_kg_to_g-000",
+      "split": "unseen_test",
+      "group": "convert:mass_kg_to_g",
+      "task_sha256": "81ff41ad413e278854f7f70c15a0ce70dd60aa231d918b5d3e4913d6e64059d9",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+      "split": "unseen_test",
+      "group": "convert:mass_kg_to_g",
+      "task_sha256": "eda4845b58d3ec569c3080a8312d8a7662eb535ef86d8e6b76e160aa2c4b1e80",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-filter:inventory_count-000",
+      "split": "unseen_test",
+      "group": "filter:inventory_count",
+      "task_sha256": "4822f3c709d112c9c19057c3e4a47391f8038f4ea71fb91a5cee2ebfb52d9cf4",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-filter:inventory_count-001",
+      "split": "unseen_test",
+      "group": "filter:inventory_count",
+      "task_sha256": "45ecd7dd6d6ad2ef1f03e71b2f72100523ff85786cb744253a089db53968a277",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-filter:inventory_ids-000",
+      "split": "unseen_test",
+      "group": "filter:inventory_ids",
+      "task_sha256": "ce8b60956da60e9b05b77a6b55c86b47353bb627ece39b721f95e7c324b00fdb",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    },
+    {
+      "task_id": "research-unseen_test-filter:inventory_ids-001",
+      "split": "unseen_test",
+      "group": "filter:inventory_ids",
+      "task_sha256": "74458712149976e09b67f07f247c0ded10b8a91044f73e68f846b76dacd1f468",
+      "review_status": "pending",
+      "reviewer": null,
+      "notes": ""
+    }
+  ]
+}

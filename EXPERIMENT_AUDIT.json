@@ -1,274 +1,103 @@
 {
   "audit_skill": "experiment-audit",
-  "overall_verdict": "WARN",
-  "integrity_status": "warn",
-  "reason_code": "limited_simulation_scope_and_restricted_native_contract",
-  "summary": "全量证据与最终报告一致，未发现阻断性完整性缺陷。WARN 来自自动模拟任务、有限模板与选样种子，以及受限原生协议的解释边界。",
-  "review_independence": "same-family",
-  "acceptance_status": "provisional",
-  "review_mode": "fresh read-only reviewer",
-  "reviewer_task": "/root/integrity_review",
-  "reviewer_model": "gpt-6-astra",
-  "reviewer_reasoning": "ultra",
-  "date": "2026-11-17",
+  "overall_verdict": "REVIEW_UNAVAILABLE",
+  "integrity_status": "unreviewed",
+  "reason_code": "reviewer_usage_limit",
   "evaluation_type": "simulation_only",
-  "campaign_git_commit": "6667e2911e499fc093775e047b3373e0547c7672",
-  "previous_audit_reference": "git:a027cf1:EXPERIMENT_AUDIT.json",
-  "record_policy": "Canonical audit updated in place; prior audit remains in Git history. No duplicate Markdown or trace body.",
-  "checks": {
-    "A": {
-      "status": "PASS",
-      "evidence": [
-        "src/tool_calling_lab/data.py:49",
-        "src/tool_calling_lab/data.py:104",
-        "src/tool_calling_lab/holdout.py:83",
-        "src/tool_calling_lab/holdout.py:181",
-        "src/tool_calling_lab/protocol.py:47",
-        "src/tool_calling_lab/worker.py:46",
-        "src/tool_calling_lab/worker.py:98"
-      ],
-      "details": [
-        "参考答案来自确定性任务状态、显式业务规则及计算规则，不来自模型输出。",
-        "在内存重生成旧数据672条与新数据96条，全部与规范数据逐项相同；数据哈希、划分、组数和参考执行验证与清单一致。",
-        "初始模型输入只使用系统提示词、用户请求和允许工具的schema；修改隐藏state和goal不会改变三种协议的初始输入。后续观测来自实际Sandbox调用。",
-        "训练只使用原train候选池；E2/E3权重来自E0 dev错误，分层来自E0 train-pool诊断。未发现测试答案进入训练或选样的路径。",
-        "新旧数据及新dev/test之间的任务ID、精确请求和任务组隔离已验证；这些检查不证明广泛语义独立。",
-        "这是自建模拟任务，没有可声称已采用的官方BFCL评测结果。"
-      ]
+  "scope": "R2 selection-protocol-research-v1 implementation and predeclared campaign; no R2 GPU results yet",
+  "previous_audit": {
+    "git_commit": "a4bb44749231f2a4556e0d68b4c553ad8a4879a2",
+    "path": "EXPERIMENT_AUDIT.json",
+    "overall_verdict": "WARN",
+    "covered_completed_runs": 58
+  },
+  "independent_review": {
+    "reviewer_task": "/root/r2_integrity",
+    "reviewer_model": "gpt-6-astra",
+    "reviewer_reasoning": "ultra",
+    "review_independence": "same-family",
+    "acceptance_status": "unavailable",
+    "completed": false,
+    "error": "You have hit your usage limit",
+    "partial_feedback": "Preliminary source check reported no immediate launch blocker; full independent hashes, oracle and result review did not finish. This is not an audit verdict."
+  },
+  "automated_verification": {
+    "performed_by": "executor and implementation agents; not a substitute for independent integrity review",
+    "cpu_tests_passed": 157,
+    "new_reference_tasks_passed": 96,
+    "review_queue_pending": 40,
+    "planned_runs": 45,
+    "planned_new_training_runs": 6,
+    "planned_evaluation_runs": 39,
+    "unique_adapters": 15,
+    "reference_prefix_count_per_protocol": 198,
+    "max_reference_prefix_tokens": {
+      "legacy": 613,
+      "native": 995,
+      "native_multi": 1038
     },
-    "B": {
-      "status": "PASS",
-      "evidence": [
-        "src/tool_calling_lab/evaluation.py:113",
-        "src/tool_calling_lab/selection.py:15",
-        "src/tool_calling_lab/protocol.py:128",
-        "src/tool_calling_lab/worker.py:157",
-        "src/tool_calling_lab/analysis.py:18",
-        "src/tool_calling_lab/diagnostics.py:98"
-      ],
-      "details": [
-        "任务成功率为成功任务数除以实际评测任务数，没有以模型自身最大值、均值或其他预测统计归一化主指标。",
-        "required-call recall与clarification保留任务定义的分母；unnecessary-call使用实际调用数作为操作诊断分母，不影响任务成功率。",
-        "使用固定revision的本地tokenizer重现全部候选轨迹、三种选样及九组训练逐步input/loss-token日志，未发现不一致。",
-        "E1为199710输入token、7859 loss token、425动作样本、107优化步；E2为199948、7881、423、106；E3为199882、7869、422、106。各方法三个训练种子复用相同选样，均满足200000输入token目标的1%容差。",
-        "P1全部1756次生成的输入token数均可从实际提示词、固定tokenizer及真实工具返回重新构造；记录的生成token数均等于解码文本重分词数加1，与终止token被解码移除一致。",
-        "全部历史及P1配对簇bootstrap结果可重现。区间条件于已训练模型，训练种子波动单列；不支持把这些区间当作选样随机性或多重检验保证。",
-        "失败细分以历史wrong_answer任务数为分母，子类型允许重叠。mean_loss是动作样本均值，文档未将其误称为全程逐token交叉熵。"
-      ]
-    },
-    "C": {
-      "status": "PASS",
-      "evidence": [
-        "src/tool_calling_lab/runtime.py:36",
-        "src/tool_calling_lab/runtime.py:56",
-        "src/tool_calling_lab/runtime.py:95",
-        "src/tool_calling_lab/worker.py:61",
-        "src/tool_calling_lab/replay.py:11",
-        "scripts/run_protocol_baselines.py:22",
-        "reports/experiments.json:1",
-        "artifacts/manifests/runs.json:1",
-        "/home/mxc/artifacts/tool-calling-lab/resource_usage.json:1",
-        "docs/EXPERIMENT_LOG.md:82"
-      ],
-      "details": [
-        "58个运行均为completed且exit_code为0：46个评测、9个训练、1个模型probe、2个kernel witness。账本、运行目录、报告和产物索引的run-id集合一致。",
-        "259个索引文件的存在性、文件集合、字节数和SHA-256全部匹配；264项运行输入哈希与对应git提交一致，18项P1适配器输入哈希与实际权重/配置一致。",
-        "对全部3768条评测轨迹重算所有评测字段，并另用独立实现直接检查动作、工具白名单、状态表、必需调用、顺序和终止答案，均为零不一致。",
-        "P1包含完整预定15次评测、936条轨迹和1756次原始生成。raw输出到canonical动作、执行结果及计分一致，没有发现答案修复或丢弃失败样本。",
-        "P1全部运行使用同一冻结提交6667e2911e499fc093775e047b3373e0547c7672；模型、数据、协议与评测输入保持一致。新test参考前缀最大长度604/767/986与文档一致。",
-        "逐运行报告摘要、两组aggregate、12项配对比较及全部失败分析与原始证据一致。",
-        "累计墙钟记账为1.420719694164065 GPU小时，12小时额度余10.579280305835935；逐运行时长与账本一致，未发现漏记运行。",
-        "以a027cf1提交中的旧产物索引直接核验，196个历史产物文件字节哈希全部不变；历史结果没有被新活动覆盖。",
-        "最终README和实验记录的10/10/26原始模型结果、三种SFT方法各163/216及区间均匹配报告。"
-      ]
-    },
-    "D": {
-      "status": "PASS",
-      "evidence": [
-        "src/tool_calling_lab/worker.py:79",
-        "src/tool_calling_lab/worker.py:88",
-        "src/tool_calling_lab/replay.py:74",
-        "src/tool_calling_lab/data.py:153",
-        "src/tool_calling_lab/holdout.py:194",
-        "src/tool_calling_lab/reporting.py:41",
-        "src/tool_calling_lab/analysis.py:94",
-        "src/tool_calling_lab/diagnostics.py:38",
-        "README.md:63"
-      ],
-      "details": [
-        "实际模型评测逐任务调用evaluate，逐运行调用summarize，结果写入轨迹和metrics；保存值均可重算。",
-        "参考轨迹验证调用同一执行评测器，其100%结果被正确标为基础设施验证。",
-        "reporting实际调用aggregate、protocol_comparison及failure_analysis；paired_clusters在报告比较中实际使用，输出可重现。",
-        "没有发现支撑当前报告结论的已实现指标属于未调用代码。",
-        "独立工具选择准确率、参数准确率和错误恢复指标仍未全部实现，文档将其保留为后续工作。"
-      ]
-    },
-    "E": {
-      "status": "WARN",
-      "evidence": [
-        "data/manifests/synthetic.json:1",
-        "data/manifests/holdout.json:1",
-        "configs/protocol_campaign.json:1",
-        "src/tool_calling_lab/holdout.py:124",
-        "src/tool_calling_lab/protocol.py:20",
-        "src/tool_calling_lab/protocol.py:90",
-        "src/tool_calling_lab/analysis.py:124",
-        "README.md:55",
-        "README.md:67",
-        "README.md:69",
-        "docs/EXPERIMENT_LOG.md:84",
-        "docs/EXPERIMENT_LOG.md:86",
-        "docs/EXPERIMENT_LOG.md:90"
-      ],
-      "details": [
-        "实际范围仍为一个固定Qwen2.5-1.5B-Instruct模型、六个已知只读工具及历史两个同类未见查表工具。P1没有新增工具schema。",
-        "旧数据为432 train/72 dev/72 test/96 unseen_test，对应17/9/9/4组；P1新增24 dev/72 test，对应6/12组。新组及不透明ID不构成广泛语义独立证据。",
-        "各方法仅一个选样种子42，三个训练种子42/43/44；P1复用九个适配器，没有重新训练或新增选样种子。",
-        "P1是每轮单调用加项目JSON终止的受限原生基线。native-test的35次invalid_format中22次来自同轮多个tool_call；不能将其解释为35次一般Qwen原生语法错误。",
-        "协议比较同时改变提示词、工具模板和调用表示。动作数、上下文及生成上限一致，但输入/生成成本不同；不能声称等推理算力、单一语法因果效应或纯训练效应。",
-        "native相对explicit_json的新test观测差值为22.22个百分点，条件性簇区间约[-12.50,56.98]个百分点，跨零，不支持稳定优势结论。",
-        "E1/E2/E3新test三种子均值均为75.46%，但逐种子与逐任务结果不完全相同；不能据均值相同宣称一般等价，也未支持错误分层优于随机。",
-        "新test六道count_even题的正确答案全部为3，不能支持一般计数推理能力。自动数据尚未完成独立人工审核。",
-        "最终文档已明确这些限制。WARN来自证据范围和合同边界，不是发现了数字伪造或结果文件缺失。"
-      ]
-    },
-    "F": {
-      "status": "PASS",
-      "classification": "simulation_only",
-      "evidence": [
-        "src/tool_calling_lab/sandbox.py:1",
-        "src/tool_calling_lab/data.py:1",
-        "src/tool_calling_lab/holdout.py:1",
-        "src/tool_calling_lab/worker.py:16",
-        "src/tool_calling_lab/reporting.py:37",
-        "docs/EXPERIMENT_LOG.md:60"
-      ],
-      "details": [
-        "有实际模型训练和推理证据，但工具环境、业务状态及参考答案均为本地确定性模拟。",
-        "不是以模型生成参考答案的synthetic_proxy，不是人工评测、真实业务验证或官方BFCL结果。",
-        "参考轨迹全通过仅验证生成器与执行合同一致，不是模型性能或人工语义有效性的证明。"
-      ]
+    "legacy_selection_42_reproduced": true,
+    "selection_budget_tolerance": 0.01,
+    "documentation_dry_run": {
+      "agent": "/root/doc_witness",
+      "exit_code": 0,
+      "planned_runs": 45,
+      "new_training_runs": 6,
+      "evaluation_runs": 39,
+      "unique_adapters": 15,
+      "remaining_campaign_gpu_hours": 2.0,
+      "scope": "Read-only verbatim documentation command check; not an independent integrity audit."
     }
   },
-  "verified_counts": {
+  "resource_baseline": {
     "completed_runs": 58,
-    "evaluation_runs": 46,
-    "training_runs": 9,
-    "model_probe_runs": 1,
-    "kernel_witness_runs": 2,
-    "indexed_artifact_files": 259,
-    "committed_input_hash_checks": 264,
-    "adapter_input_hash_checks": 18,
-    "dataset_tasks": 768,
-    "evaluation_rows": 3768,
-    "evaluation_successes": 2616,
-    "P1_completed_runs": 15,
-    "P1_evaluation_rows": 936,
-    "P1_raw_generations": 1756,
-    "P1_prompt_token_reconstructions": 1756,
-    "historical_artifact_preservation_checks": 196,
-    "paired_comparisons": 12,
-    "raw_to_canonical_mismatches": 0,
-    "evaluation_field_mismatches": 0,
-    "independent_success_mismatches": 0,
-    "artifact_hash_mismatches": 0,
-    "selection_or_token_log_mismatches": 0,
-    "blocking_findings": 0
+    "gpu_hours": 1.420719694164065,
+    "additional_campaign_limit_gpu_hours": 2,
+    "project_limit_gpu_hours": 12
   },
-  "resource_accounting": {
-    "budget_gpu_hours": 12,
-    "consumed_gpu_hours": 1.420719694164065,
-    "remaining_gpu_hours": 10.579280305835935
+  "implementation_input_hashes": {
+    "configs/research_campaign.json": "sha256:3f2d5c58bb71e29a45671f8e353e2e7b7e1407befda866ccce44d422508d5934",
+    "configs/model.json": "sha256:767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "configs/budget.json": "sha256:d5ed65f6d09e89d0327a6eaacf545f827774d8d1ff739ac236165cb9e8fdc07a",
+    "data/manifests/synthetic.json": "sha256:5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
+    "data/manifests/holdout.json": "sha256:97a4159aa432b46188775d6f21127281d729d70f7fb1d76cff629a38371cf04a",
+    "data/manifests/research.json": "sha256:98a971e1d5533bc645c4856bf1c27f508a959faa0f30f4fe2f3334a4866a212a",
+    "data/review_queue.json": "sha256:5158c731968663b8f319700e83417d544307a32d452dde883b98dd585bfe3fee",
+    "scripts/run_research.py": "sha256:a6d54716b53386d98f3b967093dabe3e096b2c89ca1b47ca31c033e0821b2f0d",
+    "uv.lock": "sha256:819d3258baa5fbc686c0239f89f4bd0a783008298dcbfb68b1be737a87815913",
+    "src/tool_calling_lab/__init__.py": "sha256:d47fa45f7c889058a626fb6790ae75385303b80bc79a107e456fb86d13831946",
+    "src/tool_calling_lab/analysis.py": "sha256:b31c4a1fb2f99a2762dbc15ff28a17cf8a82d3c6243623f507021bd5e82fd56f",
+    "src/tool_calling_lab/cli.py": "sha256:d465753c476aa6d4285d61b1f9dcd4a707552dccca17a7b595194253c0f62b27",
+    "src/tool_calling_lab/data.py": "sha256:bff2545e9c84375a14ed5c4bf7953d9437cc1e838311d7415a535d6eb5c2ddfb",
+    "src/tool_calling_lab/diagnostics.py": "sha256:1723c1b342cf7fd9400e13380f0d037ead96a9cf42e4cbd7e57ce9566b070648",
+    "src/tool_calling_lab/environment.py": "sha256:d639190f6bdf7a9a9adfe80a23c2424190d5a52c4ac1607c19bcf629f84c315d",
+    "src/tool_calling_lab/evaluation.py": "sha256:20e4f71846fee8e16900abb10e567df241d9c6bcf4e58fe513aa765cbbaec158",
+    "src/tool_calling_lab/expanded_tools.py": "sha256:f2432ad0391b4248fb55c33117fa30467b8c68ed4581e1024247cb95636b9895",
+    "src/tool_calling_lab/holdout.py": "sha256:a8af03717a955ea857d40e78672c4650329ac687aaed82e5fd7099eb785c8e81",
+    "src/tool_calling_lab/io.py": "sha256:c6dbb3f53d54ea8d1afc9525e3c378d014b748f125ea6ee42c91b2cde521ee8a",
+    "src/tool_calling_lab/protocol.py": "sha256:5820d442bc2f11347cfe6fd3b4e6024b4d7b44e94d7b7e016f03d3301507de02",
+    "src/tool_calling_lab/replay.py": "sha256:fc3c2e4f2baf4a1fd76d5bfa9852f1ea4886f11d3a7afdb4cb3bc4ada154ac56",
+    "src/tool_calling_lab/reporting.py": "sha256:8c76cc8560ac304b2613106ded82e6543714fe49bb30654ebf1fa08e68329aa9",
+    "src/tool_calling_lab/research_analysis.py": "sha256:c622d07d74c269d67cfb47c78453661c13144bad195e784d4f87ffae5d58ec37",
+    "src/tool_calling_lab/research_data.py": "sha256:7ac70b4ed741c7c237f126571cf78b8adc9b049017bc790b6a9ff09e2e804f7d",
+    "src/tool_calling_lab/runtime.py": "sha256:04248c37d4f03377292cf501d33281fd819ac4b8845f23ca933a16feb0aae73b",
+    "src/tool_calling_lab/sandbox.py": "sha256:8b2629a5146b7b4ee737474ca5c4300dba0559a134afac641c2ac9308fa84899",
+    "src/tool_calling_lab/selection.py": "sha256:dff6d85e34cf18de009a3584dabd7b1553a639c2632712d350eaaaa43396ef01",
+    "src/tool_calling_lab/unseen_tools.py": "sha256:a320777d0c9edc2d5b682b8a76aaf85ad49c00efc3fc568d57e4522180431eb9",
+    "src/tool_calling_lab/worker.py": "sha256:9c5de75c3f5001efbdc97995c078114951f95986e783f8358a91ce90917dc9e5"
   },
   "action_items": [
     {
-      "priority": "required_for_claims",
-      "action": "继续保留simulation_only、人工审核未完成、单选样种子、条件性簇区间、受限原生合同和不同推理token成本的限定。"
-    },
-    {
       "priority": "before_broader_claims",
-      "action": "下一批任务完成独立人工审核，检查答案多样性、业务状态和工具语义，并增加不同工具类型及选样种子。保留本轮冻结数据与原始结果。"
+      "action": "Complete an independent integrity review when the reviewer becomes available; do not label R2 independently audited before that."
     },
     {
-      "priority": "before_test_informed_changes",
-      "action": "新旧测试均已进入结果分析；任何据此改变提示词、协议、选样或训练的工作，须使用另外冻结的测试任务。"
-    }
-  ],
-  "claim_impact": [
-    {
-      "claim": "完整预定P1活动已完成，报告数字可追溯到原始产物。",
-      "impact": "supported",
-      "qualification": "15次运行、936条轨迹及1756次原始生成已全部核验。"
+      "priority": "required_for_claims",
+      "action": "Retain automatic simulation, pending human review, limited task groups, JSON terminal contract and two non-factorial seed slices as explicit limits."
     },
     {
-      "claim": "历史实验结果得到保留，新增活动沿用同一累计预算。",
-      "impact": "supported",
-      "qualification": "旧196个产物字节不变，58个运行与同一账本完整对应。"
-    },
-    {
-      "claim": "native在当前新test的观测成功数高于两个JSON基线。",
-      "impact": "needs_qualifier",
-      "qualification": "26/72对10/72成立；属于受限协议整体比较，簇区间跨零，不支持稳定优势或纯语法效应。"
-    },
-    {
-      "claim": "错误分层选样优于随机选样。",
-      "impact": "unsupported",
-      "qualification": "旧test中E2较低，新test三种方法的三种子均值相同。当前未支持优势的结论适当。"
-    },
-    {
-      "claim": "三种SFT方法在新test上具有相同平均成功率。",
-      "impact": "supported",
-      "qualification": "各为163/216；不等于逐任务、逐种子或总体能力等价。"
-    },
-    {
-      "claim": "训练输入预算在预定容差内匹配。",
-      "impact": "supported",
-      "qualification": "九组训练均处于200000非padding输入token目标的1%容差内；loss token及优化步数另行披露。"
-    },
-    {
-      "claim": "证明了一般工具泛化、一般计数能力或真实业务收益。",
-      "impact": "unsupported",
-      "qualification": "同域有限模板、只读模拟、恒定计数答案及未完成的人工审核不支持这些扩展解释。"
-    }
-  ],
-  "audited_input_hashes": {
-    "src/tool_calling_lab/evaluation.py": "sha256:b7b8cd114c6f71cf9b5ace159bccd7a29fd992cc618659aa757372af9fecbbf5",
-    "src/tool_calling_lab/protocol.py": "sha256:2668074d17e8fce5342215ba453114bc6dbf5c34220815733c27efbe6b6d972b",
-    "src/tool_calling_lab/worker.py": "sha256:a61a9f6491120c24053b72754fe230627cb9f7eec0676bf4a4f9524b8101fc51",
-    "src/tool_calling_lab/holdout.py": "sha256:a8af03717a955ea857d40e78672c4650329ac687aaed82e5fd7099eb785c8e81",
-    "src/tool_calling_lab/reporting.py": "sha256:7d75996e68573c406c54c8d35df7ae1bd57a96a862c9d4d8dfb5921fcbbaa11b",
-    "configs/model.json": "sha256:767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
-    "configs/protocol_campaign.json": "sha256:a14c5c3b8f94acc57e8811ab5f67aa4bd07cbcfa982f3bbdcd7c6c91785f1df7",
-    "data/manifests/synthetic.json": "sha256:5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
-    "data/manifests/holdout.json": "sha256:97a4159aa432b46188775d6f21127281d729d70f7fb1d76cff629a38371cf04a",
-    "reports/experiments.json": "sha256:b9c8683e92ec6936b3cafedf430c87bdfc48abe7bb49d8252c4fad2148c413c1",
-    "artifacts/manifests/runs.json": "sha256:df11273ef878c2fe65a4e8c2b5c49082633e31cf003e970721311ae7a6813181",
-    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "sha256:d898c8470694bf195abef95b64810c8f971eb4001d7acfaa4fab79ce0c7f6732",
-    "README.md": "sha256:a219cb9c2833d94d73bd6e3428426745fcddee7b4d927c71446d73059a1009a2",
-    "docs/PROJECT_PLAN.md": "sha256:8579992399b8f580c24728a2d5e51cc2119038febd28171ddcf1d0973be5309e",
-    "docs/EXPERIMENT_LOG.md": "sha256:f3c7a4f880299eea823aeb6d6ee83a01f31e5149bda752f29bf3029a37a3916e"
-  },
-  "review_limitations": [
-    "本审查没有修改文件、创建审计副本或运行GPU任务；CPU检查在内存进行。",
-    "保存重载结论依据实现、完成记录及保存的独立权重，未重新执行GPU重载。",
-    "历史E0评测修正前的轨迹字节未保留，无法再次逐字节比较修正前后动作；本次确认的是a027cf1之后全部历史产物未变。",
-    "生成token总数与解码文本及终止token相符，但完整生成token-ID序列未单独保存。",
-    "本审查不能替代待完成的独立人工任务审核，也不是对所有潜在缺陷的正确性担保。"
-  ],
-  "audited_historical_inputs": [
-    {
-      "path": "docs/SERVER_HANDOFF.md",
-      "git_commit": "8f7d2e74fa2e4fe2f2ad9251a78a502f558a819f",
-      "sha256": "sha256:69735349cb81424b09d7d9524a9db6188dbbe0606a5e45ce71abe4841dbd1623"
-    }
-  ],
-  "post_review_updates": [
-    {
-      "kind": "workflow_documentation",
-      "path": "docs/SERVER_HANDOFF.md",
-      "reason": "用户要求后续直接更新主分支 main；仅变更分支和同步说明，实验代码、数据、结果及账本未变。",
-      "sha256": "sha256:2f41bdfdc3d929f762c1f47c68484e5b2072fdadf52f7c063a77304db109d4c4",
-      "audit_scope": "原审查对应上述历史版本；此工作流说明更新不声明为重新执行实验审计。"
+      "priority": "human_review",
+      "action": "The 40 review references are pending; only actual human review may set reviewer and approval fields."
     }
   ]
 }

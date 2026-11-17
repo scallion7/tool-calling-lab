@@ -30,6 +30,11 @@ class Sandbox:
     def call(self, name, arguments):
         if name not in self.tools:
             return {"error": "tool_not_allowed"}
+        if name in {"filter_inventory", "aggregate_orders", "convert_measurement"}:
+            # New analytic implementations are loaded only for their episodes;
+            # the original lookup tools keep their historical argument rules.
+            from .expanded_tools import execute
+            return execute(self.state, name, arguments)
         spec = self.tools[name]["parameters"]
         if (not isinstance(arguments, dict) or set(arguments) != set(spec["required"])
                 or any(type(v) is not str or not v for v in arguments.values())):

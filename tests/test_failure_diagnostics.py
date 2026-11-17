@@ -11,9 +11,9 @@ def evidence(tmp_path):
     dataset, trajectory = tmp_path / "test.jsonl", tmp_path / "trajectories.jsonl"
     answers = [{"a": 1}, {"a": 1, "b": 2, "c": 3}, {"a": 1, "b": 3},
                {"a": 9, "c": 3}, None]
-    tasks = [{"id": str(i), "goal": {"terminal": {
+    tasks = [{"id": str(i), "goal": {"required_calls": [], "terminal": {
         "type": "answer", "value": {"a": 1, "b": 2}}}} for i in range(len(answers))]
-    trajectories = [{"task_id": str(i), "success": False, "failure": "wrong_answer",
+    trajectories = [{"task_id": str(i), "success": False, "failure": "wrong_answer", "calls": [],
                      "actions": [{"type": "answer", "value": value} if value is not None
                                  else {"type": "clarify", "field": "id"}]}
                     for i, value in enumerate(answers)]

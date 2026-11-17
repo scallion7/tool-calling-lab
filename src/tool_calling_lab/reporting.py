@@ -5,6 +5,7 @@ from pathlib import Path
 from .io import sha256, write_json
 from .analysis import aggregate, protocol_comparison
 from .diagnostics import failure_analysis
+from .research_analysis import research_comparison
 
 
 def collect(root, report_path="reports/experiments.json", manifest_path="artifacts/manifests/runs.json"):
@@ -20,6 +21,7 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
                "git_commit": record["git_commit"], "seed": record["seed"],
                "strategy": record["strategy"], "split": record["split"], "gpu_hours": record.get("gpu_hours"),
                "protocol": record.get("protocol", "legacy"),
+               "selection_seed": record.get("selection_seed", 42),
                "record": str(record_path)}
         metrics_path = run_dir/"metrics.json"
         if metrics_path.is_file() and record["status"] == "completed":
@@ -40,12 +42,14 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
               "remaining_gpu_hours": max(0,json.loads(Path("configs/budget.json").read_text())["total_gpu_hours"]-used),
               "aggregate": aggregate(rows),
               "protocol_comparison": protocol_comparison(rows),
+              "research_comparison": research_comparison(rows),
               "failure_analysis": failure_analysis(rows),
-              "limitations": ["自动数据，人工审核未完成", "有限模板簇和两个同类未见查表工具", "各方法仅一个固定选样种子，三个训练种子",
-                              "新集合仍为已有工具；六道 count_even 测试答案均为3，不支持一般计数推理能力结论",
-                              "首轮测试已用于后续开发；协议活动使用另行冻结的新任务，不重新调参", "不支持中途训练恢复；辅助指标尚未全部独立实现",
+              "limitations": ["自动数据，人工审核未完成", "历史未见工具仅两个同类查表工具；R2增加三类未见工具，但每类样本仍有限",
+                              "历史活动仅一个固定选样种子；R2分别改变选样与训练种子，未做完整交叉矩阵",
+                              "P1集合仍为已有工具且六道 count_even 答案均为3，不支持一般计数推理能力结论",
+                              "两代旧测试已用于开发；R2在另行冻结的新任务上进行预定比较", "不支持中途训练恢复；辅助指标尚未全部独立实现",
                               "原生基线仅工具调用协议原生，终止答案仍用项目JSON；不同协议输入长度不同，推理token单列",
-                              "原生基线每轮仅允许一个调用；其格式失败包含本合同拒绝的多调用输出，不等于一般Qwen原生语法失败",
+                              "native每轮仅允许一个调用；native_multi允许多个但沿用相同总动作预算；终止仍为JSON",
                               "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"]}
     write_json(report_path, result)
     write_json(manifest_path, {"root": str(root), "runs": manifests})

@@ -1,5 +1,6 @@
 """Single-GPU supervisor with cumulative accounting, including failed runs."""
 import fcntl
+import hashlib
 import json
 import math
 import os
@@ -20,6 +21,41 @@ def remaining_hours(budget, entries):
     return max(0, budget["total_gpu_hours"] - consumed)
 
 
+def ledger_digest(entries):
+    return hashlib.sha256(json.dumps(entries, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def campaign_remaining_hours(spec, entries):
+    baseline = spec["budget_baseline"]
+    count = baseline["run_count"]
+    allowance = spec["max_additional_gpu_hours"]
+    if type(count) is not int or count < 0 or count > len(entries):
+        raise ValueError("Invalid campaign ledger baseline")
+    if not math.isfinite(allowance) or allowance <= 0:
+        raise ValueError("Campaign allowance must be positive and finite")
+    prefix = entries[:count]
+    if ledger_digest(prefix) != baseline["ledger_prefix_sha256"]:
+        raise ValueError("Campaign ledger baseline changed")
+    used_before = sum(e.get("gpu_hours", e["reserved_hours"]) for e in prefix)
+    if not math.isclose(used_before, baseline["gpu_hours"], rel_tol=0, abs_tol=1e-12):
+        raise ValueError("Campaign baseline accounting mismatch")
+    consumed = sum(e.get("gpu_hours", e["reserved_hours"]) for e in entries)
+    return max(0, used_before + allowance - consumed)
+
+
+def execution_source_hashes():
+    directory = Path(__file__).parent
+    names = ("worker.py", "protocol.py", "evaluation.py", "sandbox.py", "unseen_tools.py",
+             "expanded_tools.py", "selection.py", "data.py")
+    return {name: sha256(directory / name) for name in names if (directory / name).exists()}
+
+
+def remaining_run_seconds(started_unix, limit_hours, now):
+    # Loading/setup is billed from started_unix too; leave time for termination
+    # and final evidence/accounting writes instead of granting a second clock.
+    return max(0, started_unix + limit_hours * 3600 - now - 2)
+
+
 def supervise(args):
     if not math.isfinite(args.hours) or args.hours <= 0:
         raise ValueError("hours must be positive and finite")
@@ -28,6 +64,8 @@ def supervise(args):
     if args.kind != "eval" and args.protocol != "legacy":
         raise ValueError("Protocol variants are evaluation-only; training remains legacy")
     budget = json.loads(Path(args.budget).read_text())
+    campaign_path = getattr(args, "campaign", None)
+    campaign = json.loads(Path(campaign_path).read_text()) if campaign_path else None
     root = Path(budget["artifact_root"]).expanduser()
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     root.chmod(0o700)
@@ -39,6 +77,8 @@ def supervise(args):
         entries = json.loads(ledger.read_text()) if ledger.exists() else []
         available = remaining_hours(budget, entries)
         limit = min(args.hours, budget["max_run_hours"], available)
+        if campaign:
+            limit = min(limit, campaign_remaining_hours(campaign, entries), campaign["max_hours_per_run"])
         if limit <= 0:
             raise ValueError("GPU budget exhausted or nonpositive duration")
         run_dir = root / "runs" / args.run_id
@@ -52,6 +92,11 @@ def supervise(args):
         free, used = map(int, gpu.strip().split(","))
         if free < budget["minimum_free_mib"] or used >= 500:
             raise ValueError(f"GPU is occupied: free={free} used={used} MiB")
+        adapter_hashes = None
+        if args.adapter:
+            adapter = Path(args.adapter).expanduser()
+            adapter_hashes = {name: sha256(adapter / name)
+                              for name in ("adapter_config.json", "adapter_model.safetensors")}
         run_dir.mkdir(parents=True, mode=0o700)
         record = {"run_id": args.run_id, "kind": args.kind, "status": "running", "reserved_hours": limit,
                   "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
@@ -59,15 +104,19 @@ def supervise(args):
                   "budget_config_sha256": sha256(args.budget), "dependency_lock_sha256": sha256("uv.lock"),
                   "protocol_sha256": sha256(Path(__file__).with_name("protocol.py")),
                   "evaluator_sha256": sha256(Path(__file__).with_name("evaluation.py")),
+                  "execution_source_sha256": execution_source_hashes(),
                   "manifest": str(Path(args.manifest).resolve()), "manifest_sha256": sha256(args.manifest),
                   "strategy": args.strategy, "split": args.split, "seed": args.seed,
                   "adapter": args.adapter, "dev_errors": args.dev_errors, "pool_errors": args.pool_errors,
                   "artifact_root": str(root), "run_dir": str(run_dir), "gpu_uuid": budget["gpu_uuid"],
                   "limit_tasks": args.limit_tasks, "protocol": args.protocol, "started_unix": time.time()}
-        if args.adapter:
-            adapter = Path(args.adapter).expanduser()
-            record["adapter_sha256"] = {name: sha256(adapter / name)
-                                        for name in ("adapter_config.json", "adapter_model.safetensors")}
+        record["selection_seed"] = (args.selection_seed if args.selection_seed is not None
+                                    else json.loads(Path(args.config).read_text())["seed"])
+        if campaign:
+            record["campaign"] = {"name": campaign["campaign"], "path": str(Path(campaign_path).resolve()),
+                                  "sha256": sha256(campaign_path)}
+        if adapter_hashes:
+            record["adapter_sha256"] = adapter_hashes
         entry = {"run_id": args.run_id, "record": str(run_dir/"run.json"),
                  "status": "running", "reserved_hours": limit}
         entries.append(entry)
@@ -82,7 +131,7 @@ def supervise(args):
                 child = subprocess.Popen([sys.executable, "-m", "tool_calling_lab.worker", str(run_dir / "run.json")],
                                          env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
                 print(f"run={args.run_id} pid={child.pid} limit_hours={limit} log={run_dir / 'stdout.log'}", flush=True)
-                code = child.wait(timeout=limit*3600)
+                code = child.wait(timeout=remaining_run_seconds(record["started_unix"], limit, time.time()))
             record["status"] = "completed" if code == 0 else "failed"
             record["exit_code"] = code
         except BaseException as exc:
@@ -93,6 +142,9 @@ def supervise(args):
             record["exception"] = type(exc).__name__
             raise
         finally:
+            if record["status"] == "completed":
+                record["output_sha256"] = {str(p.relative_to(run_dir)): sha256(p)
+                                            for p in sorted(run_dir.rglob("*")) if p.is_file() and p.name != "run.json"}
             record["ended_unix"] = time.time()
             record["gpu_hours"] = (record["ended_unix"]-record["started_unix"])/3600
             entry.update(status=record["status"], gpu_hours=record["gpu_hours"])
