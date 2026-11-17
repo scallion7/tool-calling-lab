@@ -184,3 +184,35 @@ unseen均值original/random/targeted为48.61%/54.17%/52.78%。targeted−random�
 legacy/native各1276个参考生成前缀，最长680/1070 token；最长完整教师样本722，全部满足2048上下文与160生成余量。324项CPU测试通过。新增诊断只区分真实所需输入在输出前是否已被观察，再分格式、字段/类型/数值等失误；未知证据和未就绪任务明确保留，不修复JSON或更改原评分。
 
 39项运行矩阵（6训练、33评测、9适配器）及主比较/guardrail写入规范配置和计划，当前报告0/39，无虚构结果，全部11个历史报告顶层内容逐项不变。独立文档见证原样执行R4 dry-run和review-queue均退出0，确认39/6/33/9及170pending；账本、规范报告、索引、队列四文件字节不变。工程复核发现的依赖锁复用校验缺口已补齐；R4复用同时核对uv.lock及预算配置哈希。R3原入口因执行源码变化不再适用于当前源码，应在原冻结提交复现，历史结果查看使用规范report命令。
+
+R4预运行独立审计完成（GPT-6-Astra ultra，same-family/provisional）：总体WARN，无未解决的推理前完整性阻断项；A参考来源WARN、B分母PASS、C真实性/预算PASS、D预运行代码连接PASS、E范围WARN、F模拟分类PASS。独立检查了496参考、768个合并训练候选/1808教师动作及mask、两个协议各1276前缀，历史153运行/675文件、129评测/6456轨迹不变。审计针对实现提交`f3da8f4`及README历史措辞修正，规范预运行审查保留于`74f8355:EXPERIMENT_AUDIT.json`，不复制完整审计正文。
+
+## R4完成记录与解释
+
+执行提交固定为`74f835546d072682e2fc80941afb160d1e5616aa`。39/39项按预定顺序全部completed（6训练、33评测），无失败、超时、结果驱动调参或重跑。累计192项completed；本轮条目合计0.636992004248831 GPU小时，其中训练0.1398292185862859，累计3.59841977271769小时，剩余8.40158022728231小时。外部费用0，总12小时及153项活动起点未重置。
+
+唯一主比较满足预定本轮判据：retry_random在recovery_test的fault分配成功为10/24、12/24、12/24，clean_random为0/24、0/24、0/24。平均差+47.22个百分点，条件任务组区间[15.28,79.17]，三个种子方向均正。正常test的retry为7/4/6、clean为4/6/4（各32题），均值17.71%对14.58%，差+3.125个百分点、区间[0,7.29]；按预定均值计算的5个百分点退化限制通过，seed43单独下降6.25个百分点。该结果支持当前固定模型/选样的恢复训练配置，不能外推为一般故障恢复或纯重试监督的因果效应。
+
+恢复分母保持分离：retry三个种子共72个fault分配，实际暴露60次，观察到跨轮同参重试60次，成功恢复34次。主结果是34/72，暴露条件恢复为34/60；未暴露12次仍保留在主分母。clean和r3_random也各60/72实际暴露，但均无观察重试、故障任务均0/72。三组恢复配对clean成功分别为r3_random26/72、clean39/72、retry38/72；clean/fault合计分数不当作恢复率。原始legacy在恢复测试0次暴露，条件恢复为null；native实际暴露8/24，恢复0/8、分配成功0/24。
+
+相对历史参照的能力取舍必须保留：同一正常test上r3_random为6/12/10、均值29.17%；clean低14.58个百分点、区间[−33.33,−1.04]，retry均值也低11.46个百分点。正常test四个算术组在九个适配器上合计0/144。retry的96次正常任务全部已观察到所需工具值，17次成功、9次严格格式失败、70次错误输出；clean同为96次就绪，14成功、6格式失败、76错误输出。条件诊断说明错误发生在工具观察之后，不证明其因果机制。
+
+仅引用现有轨迹的代表案例，可用`tool-lab show-case`查看：
+
+| run_id | task_id | 观察 |
+|---|---|---|
+| R4-retry_random-train42-recovery_test | retry-recovery_test-shipping_eta_buffer-000-fault | 收到错误后跨轮同参重试，将11月15日加两天正确回答11月17日 |
+| R4-retry_random-train42-recovery_test | retry-recovery_test-policy_remaining_days-003-fault | 重试取得days=29后，29−13仍答26，正确16 |
+| R4-retry_random-train42-recovery_test | retry-recovery_test-shipping_holding_charge-003-fault | 错调get_order而非get_shipping，未触发故障，仍计入分配分母 |
+| R4-retry_random-train42-test | retry-test-product_bundle_net-001 | 得到price=15，15×4−6+4应为58，回答47 |
+| R4-retry_random-train42-test | retry-test-order_product_payload-000 | 两次查询与内容正确，但末尾多引号，严格格式失败 |
+
+训练工程复核精确重建6份选样、2283条日志的9132个累计字段及loss汇总，36项输出哈希、72项运行源码哈希、42项配置/清单/预算/锁/协议/评测器/活动哈希与102项冻结提交文件检查一致。六次保存重载标志均true，本次CPU复核未重新加载权重。实际输入/loss/步数与预检一致，retry新来源只补入hours_window_record-002-fault一题；仍保留选中pair覆盖和监督量差异。
+
+评测原始核验覆盖33次/1232轨迹、2444生成轮次、53760个保存的生成token IDs；18128个评价字段与352个汇总字段重算一致。重建输入前缀分词长度合计1258120，与记录逐轮长度相符，最长legacy617/native914；这不是保存了实际输入token IDs的逐token证据。R4-base-legacy-test的retry-test-hours_paid_blocks-002在首轮达到160生成上限并格式失败，保留该失败；不能声称所有生成均未触顶，未增加上限重跑。
+
+另有R4-retry_random-train43-recovery_test的retry-recovery_test-policy_opened_minimum-003-clean连续四次调用get_policy，耗尽动作预算；原始action_limit和条件诊断的other_failure均保留。所有适配器每方法未暴露的12个fault分配均来自shipping_holding_charge错调工具，不以未注入为由排除。
+
+独立文档见证原样重跑当前R4入口，退出0，39行reuse、0新运行；192项账本、experiments.json和runs.json三文件字节不变。收尾查询GPU1为15MiB、0%、无计算进程，未操作GPU0外部任务。完整结果审查状态见根目录唯一EXPERIMENT_AUDIT.json。170条真实人审仍pending，当前R4测试已用于分析；下一轮需新的独立任务，并优先正常能力保持、计算/严格输出与强提示词重试基线，详见PROJECT_PLAN。
+
+完成后独立审计总体WARN，无未解决完整性缺陷；A/E为WARN，B/C/D/F为PASS，same-family/provisional。192运行/849索引文件全部验证，原675文件未变；468项执行源码、273项元数据、663项冻结提交文件检查及135个新输出哈希一致。审查者不用项目bootstrap helper另重算全部24个比较区间，确认唯一主比较及预定success_assessment=true；重放2444个动作、1213次工具调用及返回一致。原有结果行和诊断行不变，通用failure_analysis按实际从129增至162评测，不能把推理前“全部11个旧顶层内容不变”套用于完成后的报告。最终表述保留正常任务退化及全部未暴露分配。

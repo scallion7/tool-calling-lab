@@ -4,14 +4,14 @@
   "integrity_status": "warn",
   "reason_code": "simulation_pending_human_and_fixed_selection_scope",
   "evaluation_type": "simulation_only",
-  "scope": "R4 pre-inference implementation and frozen campaign, plus preserved historical evidence; zero R4 GPU runs",
+  "scope": "Completed R4 frozen campaign and raw-evidence result review",
   "implementation_git_commit": "f3da8f40e865755d44a486d0ccec4471fc7838dc",
-  "implementation_scope_note": "Reviewed implementation commit plus verified README wording correction, committed with this audit.",
+  "implementation_scope_note": "Implementation frozen at f3da8f4; preflight audit and the reviewed README correction are in execution commit74f8355. No code, config or data changes occurred during R4.",
   "previous_audit": {
-    "git_commit": "da17124f1abf320efc076865a275fcf66af4d9dc",
+    "git_commit": "74f835546d072682e2fc80941afb160d1e5616aa",
     "path": "EXPERIMENT_AUDIT.json",
-    "sha256": "03d2131940af5ee3570daf73ced9a09ade66d948f4f93265b90926f2ef4fcfe7",
-    "phase": "R3 post-campaign",
+    "sha256": "8e15801dda3719e7735d378bb03bdc73c99835755a665640b8c5554da7c59988",
+    "phase": "R4 pre-inference",
     "overall_verdict": "WARN",
     "covered_completed_runs": 153
   },
@@ -22,122 +22,114 @@
     "review_independence": "same-family",
     "acceptance_status": "provisional",
     "completed": true,
-    "phase": "R4 pre-inference",
-    "unresolved_pre_inference_integrity_blockers": false,
-    "readme_historical_scope_correction_verified": true
+    "phase": "R4 post-campaign raw evidence",
+    "readme_historical_scope_correction_verified": true,
+    "unresolved_experiment_integrity_defects": false,
+    "contributing_provenance_agent": "/root/r4_integrity/post_provenance"
   },
   "checks": {
     "A_ground_truth": {
       "status": "WARN",
-      "details": "496 R4 answers independently recomputed from constructed state, dates, arithmetic and field projections; no model-derived targets. All26 groups vary. Hidden state/goal/reference/fault assignment/oracle parameters do not affect initial messages. Synthetic references and170 pending human reviews limit evidence.",
+      "details": "496 state-derived R4 references unchanged; all18 dataset files verify. No model-derived targets or hidden-goal leakage. Synthetic construction and170 pending human reviews remain.",
       "evidence": [
         "src/tool_calling_lab/retry_data.py:104",
-        "src/tool_calling_lab/retry_data.py:293",
-        "src/tool_calling_lab/protocol.py:56"
+        "src/tool_calling_lab/protocol.py:56",
+        "data/manifests/retry.json:4"
       ]
     },
     "B_denominators": {
       "status": "PASS",
-      "details": "Sole primary is retry minus clean on all24 assigned fault tasks per seed, including unexposed failures. Exposure-conditional recovery, clean success and paired fault-clean differences are separate; zero exposure is null. No model-statistic normalization.",
+      "details": "Primary includes all24 fault assignments per seed, including wrong-tool cases without exposure. Retry34/72 assignment success is separated from34/60 exposure-conditioned recovery; zero exposure remains null.",
       "evidence": [
-        "src/tool_calling_lab/evaluation.py:172",
         "src/tool_calling_lab/evaluation.py:201",
-        "src/tool_calling_lab/retry_analysis.py:145",
-        "src/tool_calling_lab/retry_analysis.py:305"
+        "src/tool_calling_lab/retry_analysis.py:305",
+        "reports/experiments.json:9647"
       ]
     },
     "C_existence": {
       "status": "PASS",
-      "details": "153 historical runs and675 indexed files match hashes/sizes. All18 datasets verify. Existing11 report values unchanged, only explicit0/39 R4 subtree added. Same153-entry budget baseline preserved.",
+      "details": "Exactly39 planned R4 runs completed with exit0, in order, without overlapping timestamps;6 training and33 evaluation. All192runs/849files verify; original153runs/675files unchanged. Inputs, execution commit and cumulative budget agree.",
       "evidence": [
-        "src/tool_calling_lab/retry_campaign.py:65",
+        "src/tool_calling_lab/retry_campaign.py:48",
         "src/tool_calling_lab/retry_campaign.py:94",
-        "src/tool_calling_lab/runtime.py:28",
-        "reports/experiments.json"
+        "src/tool_calling_lab/runtime.py:102",
+        "artifacts/manifests/runs.json:4298"
       ]
     },
     "D_executed_metrics": {
       "status": "PASS",
-      "scope": "Preflight wiring and historical execution; not R4 results",
-      "details": "Worker invokes scoring/summarization, reporting invokes retry analysis and observational diagnostics.129 historical evaluations/6456 trajectories/90648 evaluator fields replay unchanged.62443 saved R3 token IDs decode consistently over2730 turns. No R4 model results exist yet.",
+      "details": "All R4 trajectories replay, saved generated IDs decode, reconstructed input-prefix lengths match records; six selections and all cumulative training-log fields reconstruct. Entire retry report subtree reproduces from raw evidence.24 comparison intervals independently recalculated without project bootstrap helper.",
       "evidence": [
         "src/tool_calling_lab/worker.py:75",
-        "src/tool_calling_lab/worker.py:84",
-        "src/tool_calling_lab/reporting.py:49",
+        "src/tool_calling_lab/worker.py:175",
         "src/tool_calling_lab/retry_analysis.py:207"
       ]
     },
     "E_scope": {
       "status": "WARN",
-      "details": "Fixed selection seed and3 training seeds. Token-only completion is disclosed, with no score feedback. Input budgets meet tolerance but content exposure, loss tokens and steps differ. Known schemas/error contract with held-out fault locations; lexical/group separation does not prove broad semantic independence.",
+      "details": "Fixed selection seed, three training seeds and six recovery-test groups. Same input-token tolerance does not equalize business-case exposure, loss tokens or optimization steps. Token-only completion disclosed. Known schemas and explicit one-time error hint limit transfer claims; normal-task results remain below historical auxiliary control.",
       "evidence": [
         "src/tool_calling_lab/retry_selection.py:26",
-        "src/tool_calling_lab/retry_selection.py:91",
-        "docs/PROJECT_PLAN.md:183",
-        "src/tool_calling_lab/retry_analysis.py:310"
+        "src/tool_calling_lab/retry_analysis.py:310",
+        "configs/retry_campaign.json:62"
       ]
     },
     "F_evaluation_type": {
       "status": "PASS",
       "classification": "simulation_only",
-      "details": "Deterministic read-only commerce simulation, one explicitly hinted transient error; no real-world ground truth or official benchmark result.",
+      "details": "Deterministic read-only commerce simulation. Post-tool diagnosis is observational and does not replace success labels.",
       "evidence": [
         "src/tool_calling_lab/sandbox.py:45",
-        "src/tool_calling_lab/retry_data.py:499",
-        "README.md:80"
+        "src/tool_calling_lab/post_tool_diagnostics.py:199"
       ]
     }
   },
   "independent_evidence": {
-    "historical_completed_runs": 153,
-    "historical_indexed_files_unchanged": 675,
+    "completed_runs": 192,
+    "r4_completed_runs": 39,
+    "r4_training_runs": 6,
+    "r4_evaluation_runs": 33,
+    "indexed_files_verified": 849,
+    "historical_files_unchanged": 675,
     "dataset_files_verified": 18,
-    "historical_evaluations_replayed": 129,
-    "historical_trajectories_replayed": 6456,
-    "historical_evaluator_fields_replayed": 90648,
-    "r3_generated_token_ids_checked": 62443,
-    "r3_generation_turns": 2730,
-    "r4_completed_runs": 0,
-    "r4_planned_runs": 39,
-    "r4_reference_tasks_checked": 496,
-    "r4_groups": 26,
-    "r4_within_split_pairs": 232,
-    "r4_and_r3_training_candidates": 768,
-    "teacher_examples_mask_verified": 1808,
-    "max_complete_teacher_tokens": 722,
-    "reference_prefixes_per_protocol": 1276,
-    "max_reference_prefix_tokens": {
-      "legacy": 680,
-      "native": 1070
+    "r4_trajectories_replayed": 1232,
+    "generation_turns": 2444,
+    "canonical_actions": 2444,
+    "tool_calls_and_results": 1213,
+    "evaluator_fields_recomputed": 18128,
+    "summary_fields_recomputed": 352,
+    "reconstructed_input_tokens": 1258120,
+    "saved_generated_token_ids_decoded": 53760,
+    "max_input_prefix_tokens": {
+      "legacy": 617,
+      "native": 914
     },
+    "generated_token_length_range": [
+      7,
+      160
+    ],
+    "generation_cap_hits": 1,
+    "context_limit_failures": 0,
+    "training_selections_reconstructed": 6,
+    "training_log_rows": 2283,
+    "training_log_cumulative_fields": 9132,
+    "new_output_hashes_verified": 135,
+    "source_checks": 468,
+    "metadata_checks": 273,
+    "frozen_commit_file_checks": 663,
+    "independently_recomputed_comparison_intervals": 24,
     "common_original_tasks": 93,
     "common_original_input_tokens": 99848,
-    "clean_selection": {
-      "tasks": 182,
-      "input_tokens": 199552,
-      "loss_tokens": 9170,
-      "examples": 384,
-      "optimizer_steps": 96,
-      "added_pairs": 89
+    "added_pair_counts": {
+      "clean": 89,
+      "retry": 59,
+      "intersection": 31,
+      "union": 117
     },
-    "retry_selection": {
-      "tasks": 152,
-      "input_tokens": 200319,
-      "loss_tokens": 9058,
-      "examples": 377,
-      "optimizer_steps": 95,
-      "added_pairs": 59
-    },
-    "selected_pair_intersection": 31,
-    "selected_pair_union": 117,
-    "data_quality_tasks": 1864,
-    "data_quality_historical_warnings": 320,
-    "valid_duplicate_request_pairs": 244,
-    "old_review_rows_unchanged": 118,
     "pending_human_reviews": 170,
-    "reviewer_read_only_tests_passed": 64,
-    "reviewer_did_not_run_full_suite": true,
-    "no_gpu_or_weight_reload": true
+    "no_gpu_or_weight_reload": true,
+    "no_independent_numerical_optimizer_reproduction": true,
+    "input_evidence_scope": "Saved generated token IDs decode exactly; reconstructed deterministic input prefixes match recorded lengths, but raw input token ID sequences were not separately saved."
   },
   "automated_verification": {
     "performed_by": "executor and engineering agents; not human approval",
@@ -153,75 +145,103 @@
       "evaluation_runs": 33,
       "adapters": 9,
       "pending_reviews": 170,
-      "ledger_report_index_queue_byte_unchanged": true
+      "ledger_report_index_queue_byte_unchanged": true,
+      "phase": "R4 preflight"
+    },
+    "reuse_documentation_witness": {
+      "agent": "/root/r4_doc_witness",
+      "command": "uv run --locked --extra train python scripts/run_retry.py",
+      "exit_code": 0,
+      "reused_runs": 39,
+      "new_runs": 0,
+      "ledger_report_index_byte_unchanged": true,
+      "completed_runs_before_and_after": 192,
+      "phase": "R4 post-campaign"
     }
   },
   "resources": {
-    "completed_runs": 153,
-    "gpu_hours": 2.9614277684688584,
-    "remaining_project_gpu_hours": 9.038572231531141,
+    "completed_runs": 192,
+    "r4_gpu_hours": 0.636992004248831,
+    "r4_training_gpu_hours": 0.1398292185862859,
+    "r4_evaluation_gpu_hours": 0.497162785662545,
+    "total_gpu_hours": 3.59841977271769,
+    "remaining_project_gpu_hours": 8.40158022728231,
     "r4_additional_limit_gpu_hours": 2,
-    "r4_gpu_hours": 0,
-    "external_cost": 0
+    "max_run_hours": 0.25,
+    "external_cost": 0,
+    "historical_ledger_prefix_sha256": "31b1ebc6c53d7fc0c2da5c08f48e8fef14265722cdf54828c0970ca26d134fb5"
   },
   "audited_input_hashes": {
-    "README.md": "sha256:cc4a09a37f88fe77be00e3a7a3311bca509b2316a0e1cbc12db19442a4c2ed78",
-    "docs/PROJECT_PLAN.md": "sha256:47e2fdd719e21dc7da5f7d73ee23014b641e120779ab9f069cd09df0a079dd8c",
-    "docs/SERVER_HANDOFF.md": "sha256:71e162bad36d3c9e23270baafa5ad2069a599847b06de8f206b53a86a3f7cecf",
-    "docs/EXPERIMENT_LOG.md": "sha256:15139f7ed56d25d46f58533fb88ceff4e97fec9109b7a37721c11fbbaf4e9c92",
     "configs/retry_campaign.json": "sha256:ee15e3df2cd9d8b444f2148f219ff6167a54fac59c12319ae521f54f934612d7",
-    "configs/model.json": "sha256:767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
-    "configs/budget.json": "sha256:d5ed65f6d09e89d0327a6eaacf545f827774d8d1ff739ac236165cb9e8fdc07a",
-    "data/review_queue.json": "sha256:24f261b663ed3b6a63f1daca764cc3f043d3e224d2203bbd2ced97fdaeb41f0f",
-    "reports/experiments.json": "sha256:c92a9fb8eae134092f0b1325511f8da957d7d0f0673aa0cec528fdcb42424ecf",
-    "reports/data_quality.json": "sha256:c8b9b3bd8963b5fea13356f6520ad1566afa2f9938a3bc1b5b6da1a35b37291e",
-    "artifacts/manifests/runs.json": "sha256:2f0899f6ceec46961c681e4a7b90a6ec5a31ed9b88740f4244c7bac46af0affe",
-    "scripts/run_retry.py": "sha256:da0d4ab858a22c3282b08fef9ddd86181b7571484deb4ec338c5e23d5f05bfdf",
-    "pyproject.toml": "sha256:ec509f8bba10b59a6cd496c5a2d42102a11be4788299cff1c79f712e6d0bc516",
-    "uv.lock": "sha256:819d3258baa5fbc686c0239f89f4bd0a783008298dcbfb68b1be737a87815913",
+    "reports/experiments.json": "sha256:3f07ca9b5552d050b2756eabc7fec128ff62cf69061fb86299888baab0fe2a07",
+    "artifacts/manifests/runs.json": "sha256:4ef29996e41331981de38f649cf0cf7aa859a11582178fb7148afd54d7748922",
     "data/manifests/retry.json": "sha256:2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
-    "data/manifests/remediation.json": "sha256:84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
-    "data/manifests/research.json": "sha256:98a971e1d5533bc645c4856bf1c27f508a959faa0f30f4fe2f3334a4866a212a",
-    "data/manifests/holdout.json": "sha256:97a4159aa432b46188775d6f21127281d729d70f7fb1d76cff629a38371cf04a",
-    "data/manifests/synthetic.json": "sha256:5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
-    "src/tool_calling_lab/retry_data.py": "sha256:f12576998ca4420a23caf115d7b2d68381e2ecefa27d9b831fa75110a5b76570",
-    "src/tool_calling_lab/retry_selection.py": "sha256:efeb3957985e1d3095351bc8671fe2675be476f11f17840edf76220bcc5bdb9f",
-    "src/tool_calling_lab/retry_campaign.py": "sha256:901f44e5ae39cdec9efed44d13cdbcada8bf469343e0cbee8c514fb27291eb77",
+    "data/review_queue.json": "sha256:24f261b663ed3b6a63f1daca764cc3f043d3e224d2203bbd2ced97fdaeb41f0f",
+    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "sha256:95cc988390e3b13c5ccd3bb71b820e8ed8d219e947167d2ec41ee1f07995f74d",
     "src/tool_calling_lab/retry_analysis.py": "sha256:8fe2da5fbdb1a5f1b0346ec9ca325cd04665370eb22a9d7c2659a788a5d6f3a6",
+    "src/tool_calling_lab/retry_campaign.py": "sha256:901f44e5ae39cdec9efed44d13cdbcada8bf469343e0cbee8c514fb27291eb77",
+    "src/tool_calling_lab/retry_selection.py": "sha256:efeb3957985e1d3095351bc8671fe2675be476f11f17840edf76220bcc5bdb9f",
+    "src/tool_calling_lab/retry_data.py": "sha256:f12576998ca4420a23caf115d7b2d68381e2ecefa27d9b831fa75110a5b76570",
     "src/tool_calling_lab/post_tool_diagnostics.py": "sha256:f4a09dbacb46f3e7baf67b719443d72fe7a6c1031d52ba24ea57c6009bd159df",
     "src/tool_calling_lab/worker.py": "sha256:34229c13aa320167bfe52a6646d1d61162b9bbdbd2c324d34d5b349dfbc10443",
-    "src/tool_calling_lab/runtime.py": "sha256:0541138bcd6aa60a7a6ae849f9b6bbaf4cfea21b24981b7ffd098638ff748e0f",
     "src/tool_calling_lab/protocol.py": "sha256:5820d442bc2f11347cfe6fd3b4e6024b4d7b44e94d7b7e016f03d3301507de02",
     "src/tool_calling_lab/evaluation.py": "sha256:36ee21558a07c28b9201dc10a115805789e8a97362ac51914d9329f81be363d1",
-    "src/tool_calling_lab/recovery.py": "sha256:2f3705d281860032cb829d70602da2a8f06423ae3df9759b3794f4b6f1b6a99f",
-    "src/tool_calling_lab/sandbox.py": "sha256:136d5443b5a3ea2ff5cdf985927f8a2e4dcfa779bada9f5c6c1e1a5b87a2df3b",
-    "src/tool_calling_lab/replay.py": "sha256:06ab78905818899a6d81b84228484f7d623c2173362d292ac34b512669c8ed4d",
-    "src/tool_calling_lab/reporting.py": "sha256:582fc9e2f823db23bf901993adef93f80b9e6bc2aa843595f84520d5d5376d99",
-    "src/tool_calling_lab/remediation_analysis.py": "sha256:cdb72cf9a6207d068b559746a710bff384d06726dd37e70d8298c5bc8f6a5eca",
-    "src/tool_calling_lab/remediation_data.py": "sha256:9c265fc7b47190da03fcba4632f90e38eab8aff7711e493325ae6751bdb67ddb",
-    "src/tool_calling_lab/review.py": "sha256:cecbf11efb68649f8014ecaf7c2beccf87e345ab30a68bd589f58b7f15ba4f9e",
-    "src/tool_calling_lab/analysis.py": "sha256:b31c4a1fb2f99a2762dbc15ff28a17cf8a82d3c6243623f507021bd5e82fd56f",
-    "src/tool_calling_lab/selection.py": "sha256:dff6d85e34cf18de009a3584dabd7b1553a639c2632712d350eaaaa43396ef01",
-    "tests/test_retry_analysis.py": "sha256:d95c61881fe332eba008f8186424c5b6f296e770fb7a9ede82b23edcf0e3c4af",
-    "tests/test_retry_campaign.py": "sha256:cdb46b4e3d8a5b72601381e6b02d48cae0bb477fc59cff836cccdb20e1d0c2f5",
-    "tests/test_retry_data.py": "sha256:eb6b529278c1d3dd64ef2b05a7116931062e41c331be4b5848f35c71f1f25fd1",
-    "tests/test_retry_selection.py": "sha256:c6a1b72e24ed391d2654215a493f5650878f22b714d70f55138b18249475a6c6",
-    "tests/test_post_tool_diagnostics.py": "sha256:0ab875b90fec8f0e3f3aaee08543971a82f30a3ffd790900cd728aca81671cfb",
-    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "sha256:8996e5a096c51de8f093f92845fcd8d11c4ea27d222625722b71e6b206069614"
+    "src/tool_calling_lab/replay.py": "sha256:06ab78905818899a6d81b84228484f7d623c2173362d292ac34b512669c8ed4d"
   },
   "action_items": [
     {
-      "priority": "results",
-      "action": "Complete the frozen39-run matrix and independently audit raw R4 evidence before claiming benefit."
-    },
-    {
       "priority": "human_review",
-      "action": "170 task references remain pending; do not convert machine checks into human approval."
+      "action": "170 references remain pending; retain actual human-review status."
     },
     {
-      "priority": "scope",
-      "action": "Retain synthetic scope, fixed selection, token-only completion, unequal content/loss/steps, explicitly cued single errors, known schemas and observational diagnostics."
+      "priority": "research",
+      "action": "Use new independently frozen tests for normal-task retention, arithmetic/strict-output improvements and a strong explicit-retry prompting baseline before scaling training."
+    },
+    {
+      "priority": "interpretation",
+      "action": "Keep all fault assignments, distinguish34/72 from34/60, preserve normal-task regression and unequal exposure/loss/steps, and restrict claims to this simulated fixed-selection comparison."
     }
   ],
-  "result_review_status": "R4 preflight ready with WARN; R4 benefit is untested and post-campaign review is required."
+  "result_review_status": "R4 post-campaign independent review completed; WARN, same-family/provisional",
+  "execution_git_commit": "74f835546d072682e2fc80941afb160d1e5616aa",
+  "result_interpretation": {
+    "frozen_primary_criterion_supported": true,
+    "primary": "retry_random-clean_random/recovery_test/fault assignment success",
+    "primary_difference": 0.4722222222222222,
+    "primary_conditional_cluster_95": [
+      0.15277777777777776,
+      0.7916666666666666
+    ],
+    "all_three_seed_primary_differences_positive": true,
+    "normal_test_mean_guardrail_pass": true,
+    "normal_test_retry_minus_clean": 0.03125,
+    "normal_test_successes": {
+      "retry": 17,
+      "clean": 14,
+      "historical_r3": 28,
+      "denominator_per_method": 96
+    },
+    "retry_fault_assignments": 72,
+    "retry_actual_exposures": 60,
+    "retry_observed_retries": 60,
+    "retry_successful_recoveries": 34,
+    "claim_scope": "Supports the observed training-configuration comparison for a single explicitly cued error in these synthetic tasks. Not a pure retry causal effect, general recovery claim, or improvement across normal tasks.",
+    "new_independent_test_required": true
+  },
+  "observed_limitations": [
+    {
+      "run_id": "R4-base-legacy-test",
+      "task_id": "retry-test-hours_paid_blocks-002",
+      "finding": "One160-token cap hit, malformed output retained as failure."
+    },
+    {
+      "run_id": "R4-retry_random-train43-recovery_test",
+      "trajectory_line": 1,
+      "finding": "One clean task repeatedly calls get_policy four times and action-limits; retained as other failure."
+    },
+    {
+      "finding": "All12 unexposed fault assignments per adapted method are shipping_holding_charge wrong-tool failures, retained in72-assignment denominator."
+    }
+  ],
+  "audited_hash_scope": "Post-campaign code/result hashes independently reviewed. Preflight-only document hashes remain in74f8355:EXPERIMENT_AUDIT.json; final prose/transcription receives a separate consistency check."
 }
