@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-- 阶段：已实现确定性沙箱、按组划分的数据、轨迹评测、静态选样和单卡 LoRA 运行入口；模型结果以实验记录为准。
-- 服务器：3 × RTX 3090 24GB；首版只用空闲 GPU 0，启动前检查占用。总额度 12 GPU 小时，单次最多 2 小时，外部费用 0。
-- 首个候选为 Qwen2.5-1.5B-Instruct，固定 revision；BF16 LoRA 配置须经小批次试跑验证。来源与限制见下文。
+- 阶段：单卡原型及三种子 E0/E1/E2/E3 探索已完成；26 项测试通过，全部 9 组训练保存重载成功。数据人工审核尚未完成。
+- 实验时核验 3 × RTX 3090 24GB，本轮绑定一张空闲卡的 UUID。2026-11-17 收尾时仅两卡可见、原训练卡不可见，当前状态见环境记录与服务器接续。总额度 12 GPU 小时，单次最多 2 小时，外部费用 0。
+- 使用固定 revision 的 Qwen2.5-1.5B-Instruct；BF16 LoRA 已经前反向、保存重载试跑及本轮训练验证，最长实测 teacher prefix 为 598 token。
 - GitHub 私有仓库：[scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)。规划文档纳入 Git 版本管理，服务器接续按下方说明进行。
 
 ## 阅读顺序
@@ -52,4 +52,12 @@ uv run --locked tool-lab build-data
 
 样本以完整参考轨迹选取；所有 teacher prefix 都计入非 padding 输入 token，只有 assistant completion 参与 loss，分别记录两种 token 数。不 packing、不截断，1% 预算容差不足即拒绝运行。E2 使用固定 E0 开发集错误类型权重和同一 E0 对候选池的错误分层，E3 额外鼓励模板簇多样性。数据生成和池诊断成本另计。
 
-模型来自 [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)（Apache-2.0）；训练依赖 PyTorch、Transformers 和 PEFT，上游能力不作为本项目原创贡献。当前自动合成数据、单种子开发集实验只用于探索，正式结论需人工核验、预定测试和多种子比较。首版适配器可保存并重新加载，但不支持中途恢复训练。
+模型来自 [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)（Apache-2.0）；训练依赖 PyTorch、Transformers 和 PEFT，上游能力不作为本项目原创贡献。当前使用自动合成数据、三个训练种子和预定冻结测试，仍只用于模拟环境探索。每方法只固定一次选样；正式结论仍需人工核验及更丰富任务。首版适配器可保存并重新加载，但不支持中途恢复训练。
+
+## 本轮结果与下一步
+
+唯一数值报告为 [reports/experiments.json](reports/experiments.json)，含逐种子结果、输入/loss token、资源用量、训练种子标准差和配对模板簇 bootstrap 区间。原始产物通过 [runs.json](artifacts/manifests/runs.json) 索引，过程说明见 [实验记录](docs/EXPERIMENT_LOG.md)。
+
+本轮未支持“错误分层优于随机”：随机与错误分层加多样性在已知工具测试上相同，单纯错误分层较低。此结论仅描述当前固定选样、模型和合成任务；未见工具只有两个同类查表 schema，不代表复杂真实工具泛化。E0 与 SFT 的大幅差异也包含本项目 JSON 协议适配，不能写成基础模型通用工具能力提升。
+
+后续优先人工审核任务和业务状态、补充更强提示词/原生工具协议基线、扩大未见工具类型，并测试不同选样种子。当前测试已参与本轮报告，后续若据此改进，需要新的独立测试任务。中途训练恢复、独立工具选择/参数/错误恢复指标和 BFCL 尚未完成。

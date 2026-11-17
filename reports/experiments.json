@@ -1,5 +1,5 @@
 {
-  "evidence_level": "exploratory_automatic_data_single_seed",
+  "evidence_level": "exploratory_simulation_only",
   "runs": [
     {
       "run_id": "kernel-witness",
@@ -66,14 +66,1069 @@
         "task_success_rate": 0.1111111111111111,
         "mean_latency_seconds": 0.7039345431495113
       }
+    },
+    {
+      "run_id": "E0-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.010576265321837532,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 16,
+        "task_success_rate": 0.2222222222222222,
+        "mean_latency_seconds": 0.43129399426268517
+      }
+    },
+    {
+      "run_id": "E0-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.012216772437095642,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E0-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "mean_latency_seconds": 0.3876646444744741
+      }
+    },
+    {
+      "run_id": "E1-seed42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.02328901105456882,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42/run.json",
+      "summary": {
+        "actual_input_tokens": 199710,
+        "actual_loss_tokens": 7859,
+        "optimizer_steps": 107,
+        "training_tokens_per_second": 2678.618117820655,
+        "peak_allocated_mib": 4075.40673828125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "E1-seed42-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.02814362068970998,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 68,
+        "task_success_rate": 0.9444444444444444,
+        "mean_latency_seconds": 1.3162995267290778
+      }
+    },
+    {
+      "run_id": "E1-seed42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.027531071768866645,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 59,
+        "task_success_rate": 0.8194444444444444,
+        "mean_latency_seconds": 1.2824071445017278
+      }
+    },
+    {
+      "run_id": "E1-seed42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.03148209101623959,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.1101671921472491
+      }
+    },
+    {
+      "run_id": "E2-seed42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "error",
+      "split": "dev",
+      "gpu_hours": 0.023817927440007526,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42/run.json",
+      "summary": {
+        "actual_input_tokens": 199948,
+        "actual_loss_tokens": 7881,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2620.6263691598133,
+        "peak_allocated_mib": 4075.34814453125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "E2-seed42-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023400960167249043,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 65,
+        "task_success_rate": 0.9027777777777778,
+        "mean_latency_seconds": 1.0756477187419984
+      }
+    },
+    {
+      "run_id": "E2-seed42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.02338695380422804,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 56,
+        "task_success_rate": 0.7777777777777778,
+        "mean_latency_seconds": 1.0736935089161206
+      }
+    },
+    {
+      "run_id": "E2-seed42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.031969887812932335,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.1291882470880712
+      }
+    },
+    {
+      "run_id": "E3-seed42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "dev",
+      "gpu_hours": 0.02319333248668247,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42/run.json",
+      "summary": {
+        "actual_input_tokens": 199882,
+        "actual_loss_tokens": 7869,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2698.615497695678,
+        "peak_allocated_mib": 4066.458984375,
+        "save_reload_verified": true,
+        "max_observed_length": 595
+      }
+    },
+    {
+      "run_id": "E3-seed42-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.024040835830900404,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 68,
+        "task_success_rate": 0.9444444444444444,
+        "mean_latency_seconds": 1.102919745191078
+      }
+    },
+    {
+      "run_id": "E3-seed42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.02977049277888404,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 59,
+        "task_success_rate": 0.8194444444444444,
+        "mean_latency_seconds": 1.3907582982986544
+      }
+    },
+    {
+      "run_id": "E3-seed42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.03502918899059296,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.2404740979060687
+      }
+    },
+    {
+      "run_id": "E1-seed43",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023303547302881877,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43/run.json",
+      "summary": {
+        "actual_input_tokens": 199710,
+        "actual_loss_tokens": 7859,
+        "optimizer_steps": 107,
+        "training_tokens_per_second": 2676.5017767187987,
+        "peak_allocated_mib": 4075.50048828125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "E1-seed43-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.02359564787811703,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 67,
+        "task_success_rate": 0.9305555555555556,
+        "mean_latency_seconds": 1.0871624909826398
+      }
+    },
+    {
+      "run_id": "E1-seed43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.023581369055642024,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 59,
+        "task_success_rate": 0.8194444444444444,
+        "mean_latency_seconds": 1.0805440201462868
+      }
+    },
+    {
+      "run_id": "E1-seed43-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.03209564573234982,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed43-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.132273797331436
+      }
+    },
+    {
+      "run_id": "E2-seed43",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "error",
+      "split": "dev",
+      "gpu_hours": 0.023264534208509657,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43/run.json",
+      "summary": {
+        "actual_input_tokens": 199948,
+        "actual_loss_tokens": 7881,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2689.8921177227608,
+        "peak_allocated_mib": 4071.07470703125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "E2-seed43-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.02744797646999359,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 66,
+        "task_success_rate": 0.9166666666666666,
+        "mean_latency_seconds": 1.2786038931646746
+      }
+    },
+    {
+      "run_id": "E2-seed43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.023386295702722337,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 56,
+        "task_success_rate": 0.7777777777777778,
+        "mean_latency_seconds": 1.068809563617429
+      }
+    },
+    {
+      "run_id": "E2-seed43-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.031816241211361354,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed43-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.1201422203860905
+      }
+    },
+    {
+      "run_id": "E3-seed43",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "diverse",
+      "split": "dev",
+      "gpu_hours": 0.023526598612467448,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43/run.json",
+      "summary": {
+        "actual_input_tokens": 199882,
+        "actual_loss_tokens": 7869,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2673.179579918775,
+        "peak_allocated_mib": 4065.515625,
+        "save_reload_verified": true,
+        "max_observed_length": 595
+      }
+    },
+    {
+      "run_id": "E3-seed43-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023567558725674946,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 68,
+        "task_success_rate": 0.9444444444444444,
+        "mean_latency_seconds": 1.0772252555147537
+      }
+    },
+    {
+      "run_id": "E3-seed43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.025709418257077534,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 59,
+        "task_success_rate": 0.8194444444444444,
+        "mean_latency_seconds": 1.1934686426538974
+      }
+    },
+    {
+      "run_id": "E3-seed43-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 43,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.0342222265402476,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed43-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.2124800046464468
+      }
+    },
+    {
+      "run_id": "E1-seed44",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023832808534304303,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44/run.json",
+      "summary": {
+        "actual_input_tokens": 199710,
+        "actual_loss_tokens": 7859,
+        "optimizer_steps": 107,
+        "training_tokens_per_second": 2628.833231796342,
+        "peak_allocated_mib": 4071.13330078125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "E1-seed44-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023860096799002754,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 68,
+        "task_success_rate": 0.9444444444444444,
+        "mean_latency_seconds": 1.0954024972193617
+      }
+    },
+    {
+      "run_id": "E1-seed44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.02333131406042311,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 59,
+        "task_success_rate": 0.8194444444444444,
+        "mean_latency_seconds": 1.062220062659536
+      }
+    },
+    {
+      "run_id": "E1-seed44-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.0315801414516237,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed44-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.1118852388511489
+      }
+    },
+    {
+      "run_id": "E2-seed44",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "error",
+      "split": "dev",
+      "gpu_hours": 0.02391540639930301,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44/run.json",
+      "summary": {
+        "actual_input_tokens": 199948,
+        "actual_loss_tokens": 7881,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2602.032828882134,
+        "peak_allocated_mib": 4071.12158203125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "E2-seed44-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023525771763589647,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 66,
+        "task_success_rate": 0.9166666666666666,
+        "mean_latency_seconds": 1.0740910202795122
+      }
+    },
+    {
+      "run_id": "E2-seed44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.0230528728167216,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 56,
+        "task_success_rate": 0.7777777777777778,
+        "mean_latency_seconds": 1.0561258751097031
+      }
+    },
+    {
+      "run_id": "E2-seed44-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.03248353865411546,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed44-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.1450709996691633
+      }
+    },
+    {
+      "run_id": "E3-seed44",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "diverse",
+      "split": "dev",
+      "gpu_hours": 0.02395748688115014,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44/run.json",
+      "summary": {
+        "actual_input_tokens": 199882,
+        "actual_loss_tokens": 7869,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2605.7286820694108,
+        "peak_allocated_mib": 4066.494140625,
+        "save_reload_verified": true,
+        "max_observed_length": 595
+      }
+    },
+    {
+      "run_id": "E3-seed44-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.02515270319249895,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-dev/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 67,
+        "task_success_rate": 0.9305555555555556,
+        "mean_latency_seconds": 1.166299586248998
+      }
+    },
+    {
+      "run_id": "E3-seed44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.023122557004292808,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-test/run.json",
+      "summary": {
+        "tasks": 72,
+        "successes": 59,
+        "task_success_rate": 0.8194444444444444,
+        "mean_latency_seconds": 1.0540754077341665
+      }
+    },
+    {
+      "run_id": "E3-seed44-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "bd4023ff3928f63d4470612bc6645e42cdeab16d",
+      "seed": 44,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.03317939506636725,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed44-unseen_test/run.json",
+      "summary": {
+        "tasks": 96,
+        "successes": 96,
+        "task_success_rate": 1.0,
+        "mean_latency_seconds": 1.1714580150534555
+      }
     }
   ],
-  "total_gpu_hours": 0.10409175011846755,
+  "total_gpu_hours": 1.0784513140387006,
   "resource_ledger": "/home/mxc/artifacts/tool-calling-lab/resource_usage.json",
+  "remaining_gpu_hours": 10.9215486859613,
+  "aggregate": {
+    "methods": {
+      "E0": {
+        "dev": {
+          "seeds": [
+            42
+          ],
+          "successes": [
+            8
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.1111111111111111,
+          "training_seed_sd": null
+        },
+        "test": {
+          "seeds": [
+            42
+          ],
+          "successes": [
+            16
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.2222222222222222,
+          "training_seed_sd": null
+        },
+        "unseen_test": {
+          "seeds": [
+            42
+          ],
+          "successes": [
+            0
+          ],
+          "tasks_per_seed": 96,
+          "mean_success_rate": 0.0,
+          "training_seed_sd": null
+        }
+      },
+      "E1": {
+        "dev": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            68,
+            67,
+            68
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.9398148148148148,
+          "training_seed_sd": 0.008018753738744774
+        },
+        "test": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            59,
+            59,
+            59
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.8194444444444444,
+          "training_seed_sd": 0.0
+        },
+        "unseen_test": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            96,
+            96,
+            96
+          ],
+          "tasks_per_seed": 96,
+          "mean_success_rate": 1.0,
+          "training_seed_sd": 0.0
+        }
+      },
+      "E2": {
+        "dev": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            65,
+            66,
+            66
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.912037037037037,
+          "training_seed_sd": 0.008018753738744774
+        },
+        "test": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            56,
+            56,
+            56
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.7777777777777778,
+          "training_seed_sd": 0.0
+        },
+        "unseen_test": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            96,
+            96,
+            96
+          ],
+          "tasks_per_seed": 96,
+          "mean_success_rate": 1.0,
+          "training_seed_sd": 0.0
+        }
+      },
+      "E3": {
+        "dev": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            68,
+            68,
+            67
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.9398148148148148,
+          "training_seed_sd": 0.008018753738744774
+        },
+        "test": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            59,
+            59,
+            59
+          ],
+          "tasks_per_seed": 72,
+          "mean_success_rate": 0.8194444444444444,
+          "training_seed_sd": 0.0
+        },
+        "unseen_test": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "successes": [
+            96,
+            96,
+            96
+          ],
+          "tasks_per_seed": 96,
+          "mean_success_rate": 1.0,
+          "training_seed_sd": 0.0
+        }
+      }
+    },
+    "paired_comparisons": [
+      {
+        "contrast": "E2-E1",
+        "split": "dev",
+        "paired_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": -0.027777777777777776,
+        "paired_seed_differences": [
+          -0.041666666666666664,
+          -0.013888888888888888,
+          -0.027777777777777776
+        ],
+        "seed_difference_sd": 0.013888888888888888,
+        "task_cluster_bootstrap_95": [
+          -0.08333333333333333,
+          0.0
+        ],
+        "tasks": 72,
+        "clusters": 9,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      },
+      {
+        "contrast": "E2-E1",
+        "split": "test",
+        "paired_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": -0.041666666666666664,
+        "paired_seed_differences": [
+          -0.041666666666666664,
+          -0.041666666666666664,
+          -0.041666666666666664
+        ],
+        "seed_difference_sd": 0.0,
+        "task_cluster_bootstrap_95": [
+          -0.125,
+          0.0
+        ],
+        "tasks": 72,
+        "clusters": 9,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      },
+      {
+        "contrast": "E2-E1",
+        "split": "unseen_test",
+        "paired_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": 0,
+        "paired_seed_differences": [
+          0,
+          0,
+          0
+        ],
+        "seed_difference_sd": 0.0,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 96,
+        "clusters": 4,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      },
+      {
+        "contrast": "E3-E2",
+        "split": "dev",
+        "paired_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": 0.027777777777777776,
+        "paired_seed_differences": [
+          0.041666666666666664,
+          0.027777777777777776,
+          0.013888888888888888
+        ],
+        "seed_difference_sd": 0.013888888888888888,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.08333333333333333
+        ],
+        "tasks": 72,
+        "clusters": 9,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      },
+      {
+        "contrast": "E3-E2",
+        "split": "test",
+        "paired_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": 0.041666666666666664,
+        "paired_seed_differences": [
+          0.041666666666666664,
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        "seed_difference_sd": 0.0,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.125
+        ],
+        "tasks": 72,
+        "clusters": 9,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      },
+      {
+        "contrast": "E3-E2",
+        "split": "unseen_test",
+        "paired_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": 0,
+        "paired_seed_differences": [
+          0,
+          0,
+          0
+        ],
+        "seed_difference_sd": 0.0,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 96,
+        "clusters": 4,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      }
+    ],
+    "training_budgets": {
+      "E1": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "input_token_range": [
+          199710,
+          199710
+        ],
+        "loss_token_range": [
+          7859,
+          7859
+        ]
+      },
+      "E2": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "input_token_range": [
+          199948,
+          199948
+        ],
+        "loss_token_range": [
+          7881,
+          7881
+        ]
+      },
+      "E3": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "input_token_range": [
+          199882,
+          199882
+        ],
+        "loss_token_range": [
+          7869,
+          7869
+        ]
+      }
+    }
+  },
   "limitations": [
-    "非人工核验数据",
-    "单训练种子",
-    "开发集用于选样和分析",
-    "未做正式冻结测试比较"
+    "自动数据，人工审核未完成",
+    "有限模板簇和两个同类未见查表工具",
+    "各方法仅一个固定选样种子，三个训练种子",
+    "开发集用于权重与分析；本轮测试结果不用于调参",
+    "不支持中途训练恢复；辅助指标尚未全部独立实现",
+    "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"
   ]
 }

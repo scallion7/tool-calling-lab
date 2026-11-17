@@ -166,6 +166,7 @@ def train_model(record, config, model, tokenizer, probe=False):
     peak = torch.cuda.max_memory_allocated()/2**20
     adapter = Path(record["run_dir"])/"adapter"
     model.save_pretrained(adapter, safe_serialization=True)
+    (adapter/"README.md").unlink(missing_ok=True)  # Canonical provenance lives in project README/config.
     # Reload the SAME saved adapter; compare a seeded teacher forward pass.
     model.eval()
     sample = torch.tensor([examples[0]["input_ids"]], device="cuda")

@@ -1,0 +1,223 @@
+{
+  "overall_verdict": "WARN",
+  "integrity_status": "warn",
+  "checks": {
+    "A": {
+      "status": "PASS",
+      "evidence": [
+        "src/tool_calling_lab/data.py:49",
+        "src/tool_calling_lab/data.py:63",
+        "src/tool_calling_lab/data.py:104",
+        "src/tool_calling_lab/data.py:119",
+        "src/tool_calling_lab/protocol.py:17",
+        "src/tool_calling_lab/worker.py:35",
+        "src/tool_calling_lab/worker.py:84",
+        "data/manifests/synthetic.json:1"
+      ],
+      "details": [
+        "Ground truth comes from deterministic generated task state and explicit business rules. No model output supplies the reference answers.",
+        "Inference initial messages contain only the fixed system instructions, tool schemas, and user request. Hidden state and goal are used by execution and evaluation, not inserted into the initial prompt. Subsequent observations come from actual sandbox calls.",
+        "Training consumes the train split. E2/E3 sampling weights use E0 dev errors and train-pool error strata; their recorded diagnostics satisfy complete coverage, checksum, evaluator-version, and frozen-input requirements.",
+        "Regenerated all four datasets in memory and matched the stored 672 tasks exactly. Dataset hashes, split counts, group counts, and all 672 reference-validation outcomes match the manifest.",
+        "Template-group and exact-request isolation are implemented. These checks do not establish broad semantic independence, and the existing documentation acknowledges that limitation."
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidence": [
+        "src/tool_calling_lab/evaluation.py:92",
+        "src/tool_calling_lab/protocol.py:27",
+        "src/tool_calling_lab/selection.py:15",
+        "src/tool_calling_lab/worker.py:148",
+        "src/tool_calling_lab/analysis.py:18",
+        "src/tool_calling_lab/reporting.py:39"
+      ],
+      "details": [
+        "Task success is the raw successful-task count divided by the evaluated-task count. No model-dependent maximum, minimum, or mean is used to inflate success rates.",
+        "Required-call recall and clarification statistics retain explicit task-defined denominators. The unnecessary-call denominator is the actual number of calls, appropriate for that operational diagnostic; it does not normalize task success.",
+        "Independently tokenized every candidate training trajectory using the cached pinned tokenizer revision, reproduced selection, and checked every cumulative input/loss-token entry in all nine training logs. No mismatches were found.",
+        "E1 selects 229 tasks and 425 action examples: 199710 input tokens, 7859 loss tokens, 107 optimizer steps. E2 selects 222 tasks and 423 examples: 199948 input tokens, 7881 loss tokens, 106 steps. E3 selects 221 tasks and 422 examples: 199882 input tokens, 7869 loss tokens, 106 steps. These values repeat across each method's three training seeds.",
+        "Budget shortfalls are respectively 0.145%, 0.026%, and 0.059%, all inside the declared 1% input-token tolerance. Loss-token counts are separately disclosed.",
+        "Gradient accumulation weights completion loss by completion-token count within each update. The stored mean_loss is an arithmetic mean over action-example losses; current documentation correctly distinguishes it from global token-weighted cross-entropy.",
+        "All six paired bootstrap comparisons were independently reproduced, including the separation of task-cluster uncertainty from training-seed variation."
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidence": [
+        "/home/mxc/artifacts/tool-calling-lab/resource_usage.json:1",
+        "artifacts/manifests/runs.json:1",
+        "reports/experiments.json:1",
+        "docs/EXPERIMENT_LOG.md:53",
+        "src/tool_calling_lab/runtime.py:49",
+        "src/tool_calling_lab/replay.py:10",
+        "docs/SERVER_HANDOFF.md:141"
+      ],
+      "details": [
+        "Verified all 42 ledger entries against their run records: 1 kernel witness, 1 model probe, 9 training runs, and 31 evaluation runs. Every run is completed with exit_code 0; no orphan run directories or unreported failed runs were found in the audited artifact root.",
+        "Verified existence, byte size, and SHA-256 for all 196 files indexed by the run manifest. Indexed file sets match the actual run directories.",
+        "Recomputed every evaluation-result field for all 2832 stored task trajectories and independently checked success from raw action JSON, permitted calls, available state, and terminal answers. Both checks found zero mismatches; 2061 task executions succeeded across all evaluation rows.",
+        "Every report summary matches its underlying metrics and run record. E0 has dev 8/72, train-pool 48/432, test 16/72, and unseen_test 0/96. For seeds 42/43/44, E1 dev successes are 68/67/68, E2 65/66/66, and E3 68/68/67; test successes are respectively 59/59/59, 56/56/56, and 59/59/59. Every adapted unseen_test run has 96/96.",
+        "All nine training logs match reported example counts, optimizer steps, input tokens, loss tokens, and mean loss. Adapter files exist, and all nine trained adapters have distinct weight hashes. Save/reload success is supported by completed worker records and code that raises on mismatching logits; no new GPU verification was performed.",
+        "Recomputed cumulative usage is 1.0784513140387006 GPU hours, leaving 10.9215486859613 of the confirmed 12-hour budget.",
+        "All recorded input hashes match the corresponding committed inputs. All model runs also match the current model config, data manifest, budget config, and dependency lock. The kernel witness alone references the earlier dataset manifest, consistent with the documented correction before any model experiment.",
+        "Historical committed environment evidence lists the recorded training UUID. The refreshed environment's missing training UUID is explicitly documented as a current hardware-visibility change, not used to invalidate historical results.",
+        "E0-dev and E0-pool record the evaluator replay and previous trajectory hashes. Current actions and scores are consistent; the earlier trajectory bytes are not retained, so historical action preservation cannot be independently compared byte-for-byte."
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidence": [
+        "src/tool_calling_lab/worker.py:69",
+        "src/tool_calling_lab/worker.py:77",
+        "src/tool_calling_lab/worker.py:209",
+        "src/tool_calling_lab/replay.py:26",
+        "src/tool_calling_lab/data.py:153",
+        "src/tool_calling_lab/reporting.py:38",
+        "src/tool_calling_lab/analysis.py:85",
+        "README.md:63"
+      ],
+      "details": [
+        "The model evaluation loop calls evaluate for each generated trajectory, calls summarize for each run, and writes both raw trajectories and metrics. Their values reproduce from the stored actions.",
+        "The replay path calls the same evaluator and summarizer. Reference validation also calls the evaluator, and its perfect score is explicitly labeled infrastructure validation.",
+        "The reporting path calls aggregate; aggregate invokes paired_clusters for the declared contrasts. The complete aggregate object reproduces exactly.",
+        "No implemented metric underpinning the reported conclusions was found to be dead code.",
+        "Independent tool-selection accuracy, parameter accuracy, and error-recovery success metrics remain unimplemented, as the current README and report limitations disclose. They must remain future work rather than claimed completed measurements."
+      ]
+    },
+    "E": {
+      "status": "WARN",
+      "evidence": [
+        "data/manifests/synthetic.json:1",
+        "configs/model.json:5",
+        "src/tool_calling_lab/worker.py:115",
+        "src/tool_calling_lab/worker.py:140",
+        "src/tool_calling_lab/analysis.py:18",
+        "scripts/run_baselines.py:44",
+        "README.md:55",
+        "README.md:61",
+        "docs/EXPERIMENT_LOG.md:57",
+        "docs/EXPERIMENT_LOG.md:58",
+        "docs/SERVER_HANDOFF.md:125"
+      ],
+      "details": [
+        "Actual scope is one pinned Qwen2.5-1.5B-Instruct model, six seen commerce tools, two unseen read-only lookup tools, 432 training candidates in 17 groups, 72 dev tasks in 9 groups, 72 test tasks in 9 groups, and 96 unseen tasks in 4 groups.",
+        "E1/E2/E3 each use one fixed selected subset from selection seed 42 and three training seeds 42/43/44. Reproduced selection files and per-step token sequences confirm this distinction. E0 is one unadapted greedy-decoding baseline.",
+        "All adapted methods have dev training-seed sample SD 0.008018753738744774 in success-rate units; their test and unseen_test SDs are zero. These describe the three observed training runs, not selection-seed uncertainty.",
+        "Paired comparisons average within-task differences across the three matched training seeds, then bootstrap template groups 10000 times with seed 2026. Known-test E2−E1 is −0.041666666666666664 with interval [−0.125, 0]; E3−E2 is +0.041666666666666664 with interval [0, 0.125]. These are conditional descriptive intervals, not general training-randomness or multiple-testing guarantees.",
+        "Only four unseen clusters, all consisting of two similar lookup schemas, support the observed 100% result. Degenerate [0, 0] contrast intervals there reflect identical outcomes on this finite dataset; they do not establish universal equivalence or robust tool generalization.",
+        "Automatic data have not received the planned human review. E0-to-SFT improvements also include adaptation to this project's JSON protocol. The current README and experiment log state these limitations and do not claim broad business or benchmark validity.",
+        "WARN reflects limited evidence scope, not a detected numerical inconsistency or unsupported positive method claim."
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidence": [
+        "src/tool_calling_lab/sandbox.py:1",
+        "src/tool_calling_lab/data.py:1",
+        "src/tool_calling_lab/unseen_tools.py:1",
+        "reports/experiments.json:2",
+        "docs/EXPERIMENT_LOG.md:60",
+        "README.md:51"
+      ],
+      "details": [
+        "Primary evaluation classification: simulation_only.",
+        "The models are actually trained and invoked, but task environments and reference answers are deterministic local synthetic simulations with read-only tools.",
+        "This is not model-generated-reference synthetic_proxy evaluation, human evaluation, real-world business validation, or an official BFCL evaluation.",
+        "Reference-trajectory validation is an infrastructure check and is not a model-performance result. The current documentation makes that distinction."
+      ]
+    }
+  },
+  "action_items": [
+    {
+      "priority": "required_for_claims",
+      "action": "Retain the existing simulation-only, pending-human-review, fixed-selection-seed, and conditional-bootstrap qualifiers when presenting these results."
+    },
+    {
+      "priority": "before_broader_claims",
+      "action": "Complete human task review and evaluate additional selection seeds and substantially different tool types before claiming robust selection gains or broad tool generalization. Any improvements informed by the current test results require new independent test tasks."
+    },
+    {
+      "priority": "before_new_gpu_runs",
+      "action": "Follow the documented hardware recheck because the historical training UUID is currently absent. This does not require rerunning or changing the completed results."
+    }
+  ],
+  "claim_impact": [
+    {
+      "claim": "The predeclared E0/E1/E2/E3 campaign completed and its reported numerical results correspond to preserved artifacts.",
+      "impact": "supported",
+      "qualification": "Supported by the audited 42 completed records, 196 artifact checksums, 2832 recomputed evaluation rows, and training-log/token reconciliation."
+    },
+    {
+      "claim": "Error-stratified selection outperforms random selection.",
+      "impact": "unsupported",
+      "qualification": "The current negative conclusion is appropriate: E2 has lower observed known-test success than E1."
+    },
+    {
+      "claim": "Adding template diversity restores the observed known-test result to the random baseline.",
+      "impact": "supported",
+      "qualification": "Descriptive result for these fixed selected subsets and three training seeds; no robust or significant superiority claim follows."
+    },
+    {
+      "claim": "Training inputs are matched within the declared token-budget tolerance.",
+      "impact": "supported",
+      "qualification": "All methods are within 1% of 200000 non-padding input tokens; completion loss tokens and optimizer-step counts are disclosed separately."
+    },
+    {
+      "claim": "The adapted models achieve 100% on the specified unseen-tool test.",
+      "impact": "needs_qualifier",
+      "qualification": "Correct for 96 automatic tasks, four template groups, and two similar lookup schemas; it does not establish general tool-use ability."
+    },
+    {
+      "claim": "The experiment demonstrates improved general base-model tool capability or real business performance.",
+      "impact": "unsupported",
+      "qualification": "Protocol adaptation, synthetic task scope, and absent human/business evaluation prevent that interpretation."
+    }
+  ],
+  "audited_scope": {
+    "project": "/home/mxc/projects/tool-calling-lab",
+    "artifact_root": "/home/mxc/artifacts/tool-calling-lab",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "review_mode": "fresh read-only reviewer",
+    "files_reviewed": [
+      "src/tool_calling_lab/*.py",
+      "scripts/run_baselines.py",
+      "tests/*.py",
+      "README.md",
+      "docs/PROJECT_PLAN.md",
+      "docs/EXPERIMENT_LOG.md",
+      "docs/SERVER_HANDOFF.md",
+      "implement-stage/ASSUMPTIONS.md",
+      "implement-stage/BUILD_NOTE.md",
+      "configs/model.json",
+      "configs/budget.json",
+      "reports/experiments.json",
+      "reports/environment.json",
+      "artifacts/manifests/runs.json",
+      "data/manifests/synthetic.json",
+      "/home/mxc/artifacts/tool-calling-lab/resource_usage.json",
+      "/home/mxc/artifacts/tool-calling-lab/runs/",
+      "Committed input files and historical environment records referenced by run provenance"
+    ],
+    "verified_counts": {
+      "completed_runs": 42,
+      "indexed_artifact_files": 196,
+      "dataset_tasks": 672,
+      "evaluation_runs": 31,
+      "evaluation_rows": 2832,
+      "training_runs": 9,
+      "paired_comparisons": 6,
+      "raw_evaluation_mismatches": 0,
+      "artifact_hash_mismatches": 0,
+      "selection_or_token_log_mismatches": 0
+    },
+    "limitations": [
+      "No GPU jobs or new model inference were launched.",
+      "No files were modified and no duplicate audit artifact was created.",
+      "Saved-adapter reload correctness was assessed from implementation and completed run evidence, without a new GPU replay.",
+      "Historical pre-replay trajectory bytes are unavailable for direct old-versus-new action comparison.",
+      "This audit verifies the preserved evidence and stated evaluation semantics; it does not supply the pending independent human task review."
+    ]
+  }
+}

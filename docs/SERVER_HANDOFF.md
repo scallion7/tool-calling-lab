@@ -129,3 +129,15 @@ uv run --locked --extra train python scripts/run_baselines.py
 ```
 
 此入口复用已完成且输入一致的运行，拒绝覆盖失败或不同配置的记录。E0 在数值比较规则修正前生成的动作需先由 `tool-lab replay-eval --run-dir <existing-run-dir>` 在 CPU 重放；动作内容和 GPU 用量保持原记录，更新同一规范评测文件并注明重放提交。候选诊断消费前检查已有校验值和每任务唯一性。
+
+### 已完成活动与口径
+
+三种子活动已完成，运行同一 `scripts/run_baselines.py` 入口会复用已完成且输入相符的记录并重建规范报告，不重复训练。结果和剩余额度见 `reports/experiments.json`；全部原始运行见服务器资源账本和 `artifacts/manifests/runs.json`。
+
+为保留已运行配置的原始校验值，`configs/model.json` 中最初的 `evaluation_scope` 描述保留不动，但该字段已弃用、不控制评测；实际范围始终由 `run.json.split` 和预定脚本显式决定。它不能作为“仅评测 dev”的证据。
+
+评测区间为固定三个训练模型下的模板簇抽样区间，训练种子波动单列；原始 `mean_loss` 是动作样本均值。源码和原始动作复核见项目根目录唯一的 `EXPERIMENT_AUDIT.json`（同模型家族审查，provisional，不是正确性担保）。不导出重复 Markdown/PDF 审计副本。
+
+### 收尾时的 GPU 可见性变化
+
+2026-11-17 收尾复查时，`nvidia-smi` 仅列出两张 3090：UUID `GPU-55e0bb86-64ec-f95a-1f74-0353410eb826` 与 `GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e`。原训练 UUID `GPU-1d485f43-8e29-a240-21e7-535eabbe7d3e` 当前不可见；原因尚未诊断。规范 environment.json 反映当前观察，42 个历史 run.json 保留实际运行时记录。预算配置保留已用 GPU UUID，不按变化后的索引自动迁移；未来要启动新模型运行，先重新检查硬件并明确选择空闲 UUID。仅重建已完成报告无需 GPU。

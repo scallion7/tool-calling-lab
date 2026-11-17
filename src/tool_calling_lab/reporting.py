@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .io import sha256, write_json
+from .analysis import aggregate
 
 
 def collect(root, report_path="reports/experiments.json", manifest_path="artifacts/manifests/runs.json"):
@@ -29,10 +30,15 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
         manifests.append({"run_id": record["run_id"], "record": str(record_path),
                           "files": [{"relative_path": str(p.relative_to(run_dir)), "sha256": sha256(p), "bytes": p.stat().st_size}
                                     for p in sorted(run_dir.rglob("*")) if p.is_file()]})
-    result = {"evidence_level": "exploratory_automatic_data_single_seed", "runs": rows,
+    used=sum(e.get("gpu_hours", e["reserved_hours"]) for e in entries)
+    result = {"evidence_level": "exploratory_simulation_only", "runs": rows,
               "total_gpu_hours": sum(e.get("gpu_hours", e["reserved_hours"]) for e in entries),
               "resource_ledger": str(ledger),
-              "limitations": ["非人工核验数据", "单训练种子", "开发集用于选样和分析", "未做正式冻结测试比较"]}
+              "remaining_gpu_hours": max(0,json.loads(Path("configs/budget.json").read_text())["total_gpu_hours"]-used),
+              "aggregate": aggregate(rows),
+              "limitations": ["自动数据，人工审核未完成", "有限模板簇和两个同类未见查表工具", "各方法仅一个固定选样种子，三个训练种子",
+                              "开发集用于权重与分析；本轮测试结果不用于调参", "不支持中途训练恢复；辅助指标尚未全部独立实现",
+                              "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"]}
     write_json(report_path, result)
     write_json(manifest_path, {"root": str(root), "runs": manifests})
     return result
