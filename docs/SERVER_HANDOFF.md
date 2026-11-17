@@ -137,7 +137,7 @@ uv run --locked --extra train python scripts/run_baselines.py
 
 为保留已运行配置的原始校验值，`configs/model.json` 中最初的 `evaluation_scope` 描述保留不动，但该字段已弃用、不控制评测；实际范围始终由 `run.json.split` 和预定脚本显式决定。它不能作为“仅评测 dev”的证据。
 
-评测区间为固定三个训练模型下的模板簇抽样区间，训练种子波动单列；原始 `mean_loss` 是动作样本均值。历史源码和原始动作审查保留在 `a4bb447:EXPERIMENT_AUDIT.json`（同模型家族审查，provisional，不是正确性担保）；项目根目录唯一 `EXPERIMENT_AUDIT.json` 记录当前R2审查状态。不导出重复 Markdown/PDF 审计副本。
+评测区间为固定三个训练模型下的模板簇抽样区间，训练种子波动单列；原始 `mean_loss` 是动作样本均值。历史源码和原始动作审查保留在 `a4bb447:EXPERIMENT_AUDIT.json`（同模型家族审查，provisional，不是正确性担保）；项目根目录唯一 `EXPERIMENT_AUDIT.json` 记录当前阶段审查状态，R2当时未完成审计的记录保留在Git历史。不导出重复 Markdown/PDF 审计副本。
 
 ### 收尾时的 GPU 可见性变化
 
@@ -163,9 +163,9 @@ uv run --locked --extra train python scripts/run_protocol_baselines.py
 
 `native` 使用固定 Qwen chat template 的工具协议，终止 answer/clarify 仍为本项目 JSON，并非完全自由语言原生评测。各协议解码上限相同，输入/生成 token 另计。旧测试已用于开发，新集合仍是同域自动模拟，不代表新工具泛化或人工审核完成。不要在活动期间修改源码或生成报告；脚本完成后统一更新唯一 reports/experiments.json。
 
-该活动现已完成，复用入口验证不会新增运行或消耗；累计账本为 58 次 completed、约 1.42072 GPU 小时，剩余约 10.57928 小时。两代测试均已进入结果分析；接续改进须另冻独立测试。原生工具协议仍采用每轮单调用合同，原生并行调用被该合同拒绝，不应解读为一般原生语法不合法。完整真实记录与下一步限制见 EXPERIMENT_LOG 和 EXPERIMENT_AUDIT.json。
+该P1活动完成当时，复用入口验证未新增运行或消耗；当时累计账本为58次completed、约1.42072 GPU小时，剩余约10.57928小时。这是历史资源状态，当前余额见R3完成交接。两代测试均已进入结果分析；接续改进须另冻独立测试。原生工具协议仍采用每轮单调用合同，原生并行调用被该合同拒绝，不应解读为一般原生语法不合法。完整真实记录与下一步限制见 EXPERIMENT_LOG 和 EXPERIMENT_AUDIT.json。
 
-### R2 当前入口
+### R2 历史入口
 
 按用户要求在 `main` 开发并推送。环境及固定模型缓存继续复用，依赖规范未变。先做CPU验证并提交全部实现，再运行GPU活动；运行中保持源码和配置冻结。
 
@@ -192,9 +192,9 @@ uv run --locked --extra train tool-lab show-case --run-id P1-E1-seed42-test --ta
 
 `native_multi`接纳同轮多个工具调用，但每个调用及终止均计入同一4动作上限；依赖前一步返回的任务必须有不同生成轮的观测证据。工具批次按确定性顺序执行，原始输出、token和action_turns均保存，可完整重放。
 
-R2已完成45/45项：6次新训练、39次评测。运行源码固定提交为 `93259befa3d4be821f3990b7a326b31c35fe29cf`；累计103次completed，无失败/超时。新增0.7542880568239427 GPU小时，累计2.1750077509880077，剩余9.824992249011991；GPU1已空闲。原样重跑R2入口45项全复用，账本与两个规范报告字节不变，零额外GPU。后续源码变化仍需遵守复用哈希检查，不能改旧运行记录绕过。
+R2完成时为45/45项：6次新训练、39次评测。运行源码固定提交为 `93259befa3d4be821f3990b7a326b31c35fe29cf`；当时累计103次completed，无失败/超时。R2新增0.7542880568239427 GPU小时，当时累计2.1750077509880077、剩余9.824992249011991；收尾时GPU1空闲。原样重跑R2入口45项全复用，账本与两个规范报告字节不变，零额外GPU。后续源码变化仍需遵守复用哈希检查，不能改旧运行记录绕过。
 
-本轮测试已进入分析，不再用于后续改进的独立验证。完整独立审计因服务usage limit未完成，当前为REVIEW_UNAVAILABLE；确定性工程校验已完成但不作为替代。40条人工审核引用仍pending，优先检查inventory_count的冗余product_ids排序提示；冻结数据和评分未改，详细案例引用见EXPERIMENT_LOG。
+R2测试当时已进入分析，不再用于后续改进的独立验证。R2完整独立审计当时因服务usage limit未完成，历史状态为REVIEW_UNAVAILABLE；确定性工程校验不作为替代。当时40条人工审核引用为pending，inventory_count的冗余product_ids排序提示列入审核；冻结数据和评分未改，详细案例引用见EXPERIMENT_LOG。当前审核队列和审计状态按下方R3完成交接及根目录规范审计文件读取。
 
 ### R3 当前入口
 
@@ -226,3 +226,15 @@ uv run --locked --extra train tool-lab record-review --manifest data/manifests/r
 ```
 
 人工结论必须具名且有说明；覆盖已有结论需显式`--replace --replacement-reason`，旧结论保留在同一队列行的历史元数据中。该工具不认证人的身份，也不能让机器检查自动成为人工通过。
+
+### R3完成交接
+
+R3预定50项已全部completed：6次新训练、44次评测，原始模型两个协议与九个适配器均完成预定划分。累计账本现为153项completed，R3新增0.7864200174808507 GPU小时，总用量2.9614277684688584 / 12小时，剩余9.038572231531141小时，外部费用0。后续继续使用唯一resource_usage.json，不重置活动或全项目额度。
+
+以上R3运行入口、dry-run和数据审核命令继续保留。复用只读取完成且输入、源码、适配器和输出哈希相符的记录；不得通过改写原始记录绕过校验。逐运行、token、失败案例与比较结果分别见规范reports/experiments.json、artifacts/manifests/runs.json和docs/EXPERIMENT_LOG.md。完成后的独立审计见根目录规范审计文件EXPERIMENT_AUDIT.json，不把工程复核当作独立审计结论。
+
+本轮执行提交为`efef2d5c0cb26f647c338e11dcee719afc46c67c`。完成后原样运行当前R3命令，经独立文档见证50项全部复用、0新运行，账本及两个规范结果文件字节不变。项目没有仍运行的实验；收尾GPU1已有其他用户的VLLM进程，占用约23295MiB、100%，未操作该进程。再次启动前必须重新检查共享资源，不能依据此前空闲状态判断。
+
+当前主比较targeted_added−random_added在test上均值差为0，未满足预定收益判据。随机新增相对original是辅助比较，不能据其改善宣称定向选样有效。新增六次训练只匹配输入token，loss token和优化步不同，不能称为完全等计算量。九个适配器的108个fault任务均触发错误，但没有观察到重试或成功恢复；clean/fault混合成功率不能用作恢复率。
+
+审核队列118条仍pending，真实审核人员继续使用上述review-task与record-review命令。R3新测试已用于结果分析，后续开发先补受控跨轮重试、正确工具值后的运算及严格输出能力，并保留同输入预算随机对照；所有后续改进均需新的独立冻结测试，不修改本轮数据或评分。新运行前仍检查GPU1 UUID、占用与干净Git状态，验证后直接提交并推送main。

@@ -135,7 +135,9 @@ def test_complete_matrix_keeps_seed_and_category_denominators(campaign):
     for contrast in result["paired_comparisons"]:
         assert contrast["mean_difference"] == .5
         assert contrast["paired_seeds"] == [42, 43, 44]
-        assert contrast["primary"] == (contrast["split"] == "test")
+    # The frozen plan makes content replacement auxiliary, even on the test split.
+    assert [(c["contrast"], c["split"]) for c in result["paired_comparisons"] if c["primary"]] == [
+        ("targeted_added-random_added", "test")]
     summary = result["methods"]["random_added"]["test"]
     assert summary["tasks_per_seed"] == 4 and summary["successes"] == [2, 2, 2]
     assert summary["by_category"]["arithmetic"] == {"tasks_per_seed": 2, "successes": [1, 1, 1], "mean_success_rate": .5}

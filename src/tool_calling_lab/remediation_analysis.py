@@ -272,7 +272,8 @@ def remediation_comparison(rows, spec_path=SPEC_PATH):
     for left, right in (("random_added", "targeted_added"), ("original", "random_added")):
         for split in SPLITS:
             seeds = [seed for seed in SEEDS if (left, seed, split) in raw and (right, seed, split) in raw]
-            result = {"contrast": right + "-" + left, "split": split, "primary": split == "test",
+            result = {"contrast": right + "-" + left, "split": split,
+                      "primary": (left, right, split) == ("random_added", "targeted_added", "test"),
                       "complete": len(seeds) == len(SEEDS), "paired_seeds": seeds,
                       "missing_seeds": sorted(set(SEEDS) - set(seeds))}
             if seeds:
