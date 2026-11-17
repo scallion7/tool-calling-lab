@@ -1,0 +1,221 @@
+{
+  "version": "prompt-suite-v1",
+  "seed": 572381,
+  "review_status": "automatic_only_pending_human_review",
+  "split_counts": {
+    "dev": 32,
+    "test": 48,
+    "recovery_test": 48
+  },
+  "group_counts": {
+    "dev": 4,
+    "test": 8,
+    "recovery_test": 6
+  },
+  "category_counts": {
+    "dev": {
+      "arithmetic": 24,
+      "dependency": 8
+    },
+    "test": {
+      "arithmetic": 18,
+      "decision": 6,
+      "dependency": 12,
+      "fields": 12
+    },
+    "recovery_test": {
+      "arithmetic": 40,
+      "decision": 8
+    }
+  },
+  "pair_counts": {
+    "dev": 16,
+    "test": 0,
+    "recovery_test": 24
+  },
+  "fault_tools": {
+    "dev": [
+      "get_order",
+      "get_policy",
+      "get_stock",
+      "get_store_hours"
+    ],
+    "recovery_test": [
+      "get_order",
+      "get_policy",
+      "get_product",
+      "get_shipping",
+      "get_stock",
+      "get_store_hours"
+    ]
+  },
+  "answer_diversity": {
+    "prompt:hours_appointment_fit": 2,
+    "prompt:hours_last_entry": 6,
+    "prompt:hours_midpoint": 4,
+    "prompt:order_capped_refund": 4,
+    "prompt:order_even_delivered": 2,
+    "prompt:order_policy_remaining": 4,
+    "prompt:order_stock_snapshot": 6,
+    "prompt:order_tax_ceiling": 4,
+    "prompt:policy_opened_label": 2,
+    "prompt:policy_window_end": 4,
+    "prompt:product_budget_change": 5,
+    "prompt:product_budget_shortfall": 3,
+    "prompt:product_label_pairs": 6,
+    "prompt:product_policy_late_fee": 4,
+    "prompt:shipping_eta_weekday": 2,
+    "prompt:stock_replenishment": 3,
+    "prompt:stock_transfer_balance": 4,
+    "prompt:stock_two_item_kits": 6
+  },
+  "reference_validation": {
+    "tasks": 128,
+    "successes": 128,
+    "task_success_rate": 1.0,
+    "format_valid_rate": 1.0,
+    "required_call_recall": {
+      "numerator": 154,
+      "denominator": 154
+    },
+    "clarification": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "unnecessary_calls": {
+      "numerator": 40,
+      "denominator": 194
+    },
+    "mean_call_count": 1.515625,
+    "failures": {},
+    "by_family": {
+      "hours_appointment_fit": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "hours_last_entry": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "hours_midpoint": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "order_capped_refund": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "order_even_delivered": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "order_policy_remaining": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "order_stock_snapshot": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "order_tax_ceiling": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "policy_opened_label": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "policy_window_end": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "product_budget_change": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "product_budget_shortfall": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "product_label_pairs": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "product_policy_late_fee": {
+        "tasks": 6,
+        "successes": 6
+      },
+      "shipping_eta_weekday": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "stock_replenishment": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "stock_transfer_balance": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "stock_two_item_kits": {
+        "tasks": 6,
+        "successes": 6
+      }
+    },
+    "controlled_recovery": {
+      "tasks": 80,
+      "planned_faults": 40,
+      "injected_faults": 40,
+      "recovery_given_exposure": {
+        "numerator": 40,
+        "denominator": 40
+      },
+      "fault_assignment_success": {
+        "numerator": 40,
+        "denominator": 40
+      },
+      "clean_assignment_success": {
+        "numerator": 40,
+        "denominator": 40
+      },
+      "complete_pairs": 40,
+      "mean_paired_success_difference": 0.0
+    }
+  },
+  "historical_tasks_screened": 1864,
+  "prior_datasets": [
+    "synthetic-v1",
+    "fresh-holdout-v1",
+    "research-suite-v1",
+    "remediation-suite-v1",
+    "retry-suite-v1"
+  ],
+  "separation_checks": [
+    "unique task identifiers",
+    "historical exact and entity/number-normalized request exclusion",
+    "declared operation skeleton and group exclusion across splits/history",
+    "exact duplication only inside one same-split clean/fault pair"
+  ],
+  "limitations": [
+    "Synthetic evaluation-only tasks; no human approval is implied.",
+    "Finite lexical and declared-skeleton screening is not proof of broad semantic independence.",
+    "Known schemas and arithmetic/output atoms recur; dev order_policy_remaining reuses the historical delivered-order remaining-days formula.",
+    "Every fault is one transient read error with an explicit same-arguments retry hint.",
+    "Recovery test covers all six known tools; no unseen-tool or novel-fault-location claim."
+  ],
+  "generator_sha256": "984e5e88a0a10fe538beee1504791b923b2c3c9b4b187c64d0e426faba83d6f8",
+  "files": {
+    "dev": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/dev.jsonl",
+      "sha256": "27c64a37ffe413272e945f6609c8bbd86d4e71e5abd88960195a863aebd18900"
+    },
+    "test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/test.jsonl",
+      "sha256": "194b9c14aabb7b553f53356f82622fb8bb354b36b0c8a813bb5524551ffba665"
+    },
+    "recovery_test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/recovery_test.jsonl",
+      "sha256": "50e079cfcd6fe2063f501fde7cc35b45714026a40e4f457d2f13a7858b6be66c"
+    }
+  }
+}

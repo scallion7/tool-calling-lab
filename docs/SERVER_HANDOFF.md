@@ -2,7 +2,7 @@
 
 本项目采用本地与服务器各持有一份 Git 克隆、通过 GitHub 交换提交的方式。Git 同步已提交的文件；运行中的训练进程、环境和服务器硬件状态需要另外记录。
 
-私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。服务器已接续，当前按用户要求直接在主分支 `main` 更新并推送；历史实验分支 `codex/baseline` 的已验证内容已同步到 `main`。实际阶段以实验记录和下方运行入口为准。首次克隆命令仅供新机器使用。
+私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。服务器已接续，开发位于主分支 `main`；历史实验分支 `codex/baseline` 的已验证内容已同步到 `main`。用户要求先不提交GitHub，随后要求利用服务器GPU和本地模型验证；当前为满足代码来源门槛仅建立本地提交，不推送。下文历史阶段的自动推送约定继续暂停。实际阶段以实验记录和下方运行入口为准。首次克隆命令仅供新机器使用。
 
 ## 文件如何存放
 
@@ -20,7 +20,7 @@ GitHub 普通 Git 存储会阻止大于 100 MiB 的单文件；大产物适合�
 
 ## 仓库与分支
 
-仓库所有者为 `scallion7`，可见性为私有。主分支为 `main`，首轮开发和实验使用 `codex/baseline`。按用户最新要求，后续默认直接在 `main` 开发，验证后提交并推送，让仓库首页直接显示更新；不再要求用户切换开发分支。保留 `codex/baseline` 作为历史实验分支。
+仓库所有者为 `scallion7`，可见性为私有。主分支为 `main`，首轮开发和实验使用 `codex/baseline`。此前阶段直接在 `main` 开发、验证后提交并推送；当前模型验证阶段只建立本地提交，不推送GitHub。保留 `codex/baseline` 作为历史实验分支。
 
 本地 Mac 项目目录为 `/Users/mxc/Documents/实习，简历，项目/tool-calling-lab`。它是独立仓库，其他项目不属于本次同步范围。服务器直接克隆远端，无需重新初始化仓库。
 
@@ -274,3 +274,90 @@ uv run --locked --extra train python scripts/run_retry.py
 170条人工审核仍pending。R4测试已经进入结果分析，后续研究必须新增独立冻结测试，并继续保留随机数据控制和对既有正常能力的保持检查。完成后的独立审计与复用命令见证，以根目录EXPERIMENT_AUDIT.json和EXPERIMENT_LOG实际记录为准，不将此交接文字代替审计完成证明。重新启动任何GPU工作前仍须检查GPU1 UUID与当前占用；验证后直接提交、推送main，不修改旧运行记录绕过复用校验。
 
 完成后的独立文档见证已原样执行R4入口：39项全部reuse、0新运行，账本与两个规范结果文件字节不变。项目没有仍运行的实验；收尾GPU1为15MiB、0%、无计算进程。共享资源状态仍需下次启动时重新检查。
+
+### R5本地开发入口
+
+当前用户要求先不提交GitHub。本轮以`7dd2ca100f4816565c42af3c67a5fcb8e055dbb4`为本地开发起点，改动保留在main工作区，不创建Git提交或推送。下列命令只生成或校验本地数据及执行CPU预检，不启动模型；完整数据位于既有artifact根目录的`data/prompt-suite-v1`，唯一清单为`data/manifests/prompt.json`。
+
+```bash
+uv run --locked --extra train tool-lab build-prompt-data
+uv run --locked --extra train tool-lab audit-data
+uv run --locked --extra train tool-lab review-queue
+uv run --locked --extra train tool-lab check-prompt-inputs
+uv run --locked --extra train python scripts/run_prompt.py --dry-run
+```
+
+应见128道任务（32dev、48正常test、48恢复test）、206条pending人审引用；矩阵48eval、0train、6个历史适配器。check-prompt-inputs仅从原缓存离线加载固定revision的tokenizer，不加载模型或使用GPU。当前全部400项CPU测试通过；全部参考轨迹成功，legacy/native各两个profile的322个参考前缀均保留160-token生成余量。
+
+正式入口为`scripts/run_prompt.py`，本轮未执行。它继续要求干净且已提交的代码来源；未提交工作区会在GPU查询、创建运行目录和账本预留之前被拒绝。不得为本轮开发跳过该检查。未来具备来源冻结条件再运行时，先核验GPU1 UUID及占用，并完成推理前审查；不要把当前工程交叉复核当作正式实验审计。
+
+累计账本仍为192项completed、3.59841977271769 / 12 GPU小时，剩余8.40158022728231小时。R5配置只预设增量上限1.5小时、每项0.25小时，未产生实际预留或消耗，外部费用0。源码变化后，R4旧入口在当前工作区会拒绝历史复用；使用冻结提交查看其原运行条件，或用report命令查看已保存结果，不能改旧记录使其通过。
+
+当前唯一reports/experiments.json追加prompt_comparison，完成0/48、判断incomplete；历史各节保持原值。EXPERIMENT_AUDIT.json仍针对R4完成状态及相应提交，不覆盖这批尚未运行的模型比较。数据清单、审核引用和工程检查过程见EXPERIMENT_LOG，不另建报告副本。
+
+### 演示与外部评测交付入口
+
+本阶段按简历展示目标完成工程交付，仍只保留本地修改。人工审核继续pending，不阻止CPU开发；没有把参考成功或历史回放写成新的模型成绩。
+
+现有训练环境无需安装新依赖即可运行：
+
+```bash
+uv run --frozen --offline tool-lab smoke
+uv run --frozen --offline tool-lab demo --mode reference --scenario retry
+uv run --frozen --offline tool-lab demo --mode reference --scenario retry --variant omit_retry
+uv run --frozen --offline tool-lab demo --mode saved --run-id R4-retry_random-train42-recovery_test --task-id retry-recovery_test-shipping_eta_buffer-000-fault
+uv run --frozen --offline tool-lab serve-demo
+```
+
+页面默认仅监听127.0.0.1:8765，只提供GET读取/参考执行；没有通过网页启动GPU的接口。服务器上启动后，可在个人电脑执行`ssh -N -L 8765:127.0.0.1:8765 用户@服务器`，再访问个人电脑的127.0.0.1:8765。将用户/服务器替换为已有SSH连接信息，不把凭据写入仓库。界面含参考反例、历史同题对照、原始模型输出、工具返回及规范报告摘要；所有历史成绩保持原分母。
+
+现场模型入口已接入原监督器，以下是代码来源已冻结、GPU1空闲时的使用示例，本阶段未执行：
+
+```bash
+uv run --locked --extra train tool-lab demo --mode live --scenario retry --run-id DEMO-retry-native-explicit --protocol native --prompt-profile retry_explicit --hours 0.1
+```
+
+现场请求固定为内置场景，避免自由输入沿用错误参考答案。每次run-id必须唯一且以DEMO-开头，可用`--adapter`选择已有适配器。输入位于artifact根目录demo_inputs，输出位于runs，同一累计账本计费；来源检查在准备输入前执行，当前未提交工作区不会启动模型。历史模式`--root`控制产物目录；现场模式目录由`--budget`配置控制。
+
+外部数据已固定官方来源与许可，当前服务器可离线复核：
+
+```bash
+uv run --frozen --offline tool-lab external-fetch
+```
+
+下载不是默认行为。新机器需显式`--download`并指定本机的唯一数据清单，例如`tool-lab external-fetch --download --root ~/artifacts/tool-calling-lab --manifest ~/artifacts/tool-calling-lab/data/external/manifest.json --config configs/external.json`；仓库内服务器清单保留历史来源，本机运行只引用新机器清单。禁止覆盖不同的已有冻结清单，不自动创建备份或时间戳版本。原始questions/answers/LICENSE只在artifact目录保留一份。
+
+以下完整40题模型入口也尚未运行；它与沙箱评测同样受GPU1占用、全项目12小时和干净Git来源检查约束：
+
+```bash
+uv run --locked --extra train tool-lab run --kind external_eval --run-id EXT-base-native-test --manifest data/manifests/external.json --split test --protocol native --prompt-profile standard --hours 0.25
+```
+
+external_eval要求test完整子集，不允许limit-tasks或多调用协议。输出predictions.jsonl保存原始文本、生成IDs、逐题token/耗时及生成上限情况；metrics.json只保存静态匹配分数，不冒充业务执行成功。`tool-lab report`将实际external_eval条目写入唯一报告external_comparison；当前完成数为0。CLI的external-score可单独核验自备JSONL预测，但该输出标为provided_predictions，不能未经来源核验称为模型成绩。
+
+完整回归与安装验证：
+
+```bash
+uv run --frozen --offline pytest -q
+uv run --frozen --offline python scripts/check_install.py --offline
+```
+
+新机器空缓存时去掉offline，按README建立独立CPU环境。check_install使用临时目录构建wheel与全新环境，在仓库外验证CLI、27项参考检查及静态页面资源，结束即删除临时产物。GitHub workflow仅配置手动自托管CPU运行，本轮未配置runner或执行远端任务；不将本地测试结果冒充CI运行记录。工程阶段证据维护在implement-stage/BUILD_NOTE.md，研究实验审计仍在原EXPERIMENT_AUDIT.json。
+
+交付时纯CPU新环境452项测试、27项smoke及独立安装均通过；真实浏览器验证三个参考场景与三组历史对照，桌面/移动布局可用。最终GPU1采样仍为指定UUID，但已有其他项目python进程占用约929MiB/24%；没有本项目GPU任务在跑，下次执行需重新查询。账本仍192项、3.59841977271769小时。
+
+### 模型验证执行阶段
+
+用户要求利用现有GPU与本地模型进行真实验证。复用原.venv、固定Qwen revision及六个历史adapter；权重与环境锁均已核验，无需下载或重建。仅建立本地Git提交来冻结来源，不推送GitHub、不放宽显存/预算门禁。开始准备时GPU1已被VLLM占用约23295MiB，必须等其释放，不停止其他项目进程。
+
+预定范围唯一配置为configs/validation_campaign.json：先运行原R5全部48项，再进行8项外部完整40题评测，最后2个固定retry场景现场验证，共58项、0训练。外部原始模型分别用legacy/native；R3 random与R4 retry各三个历史训练种子都用legacy、standard提示。外部只作描述性静态匹配，不用该子集调参，也不把它当官方BFCL成绩。两次demo为base/native/retry_explicit和R4 retry42/legacy/standard，均为公开夹具上的工程验证，不加入R5成绩。
+
+沿用192项起点及12小时总账本。本验证阶段新增最多2GPU小时；R5继续使用已冻结1.5小时上限，external使用validation配置的同一起点2小时阶段上限。每项最多0.25小时；demo最多0.1小时，并在调用前按`campaign_remaining_hours(validation_spec, ledger)`再次裁剪可用额度。所有运行含加载、失败都计费，执行错误时停止检查，不以业务失败为由重跑。运行时设置HF_HUB_OFFLINE=1和TRANSFORMERS_OFFLINE=1，仅使用现有缓存。
+
+R5正式入口仍为`uv run --frozen --offline python scripts/run_prompt.py`，按dev→test→recovery_test顺序运行。入口末尾会更新规范报告；接续external前只提交本地结果，使工作区恢复干净，执行代码和冻结输入不变。external各项使用配置中的run_id/seed/strategy/protocol/adapter，公共参数如下：
+
+```bash
+uv run --frozen --offline tool-lab run --kind external_eval --run-id EXT-base-native-test --manifest data/manifests/external.json --split test --protocol native --prompt-profile standard --hours 0.25 --campaign configs/validation_campaign.json
+```
+
+适配器参数使用配置内展开后的绝对路径，不向worker传入未展开的波浪号。两次demo使用配置中固定run-id，按剩余阶段预算裁剪`--hours`后调用`tool-lab demo --mode live`；原监督器另检查全局余额。完整矩阵与逐项来源只以实际run.json和账本为准，未启动的任务保持未完成；不要在GPU仍占用时直接调用模型入口。

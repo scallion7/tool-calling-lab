@@ -6,7 +6,17 @@ import subprocess
 from .evaluation import evaluate, evaluator_version, summarize
 from .io import read_jsonl, sha256, write_json, write_jsonl
 from .protocol import (PROTOCOL_VERSION, MULTI_PROTOCOL_VERSION, encode_json,
-                       parse_model_actions, apply_generation_failure)
+                       parse_model_actions, apply_generation_failure, prompt_profile_metadata)
+
+
+def validate_prompt_profile(row, prompt_profile="standard", require_metadata=False):
+    """Bind new prompt evidence while retaining untouched historical records."""
+    expected = prompt_profile_metadata(prompt_profile)
+    if row.get("prompt_profile", "standard") != prompt_profile:
+        raise ValueError("Prompt profile does not match the run")
+    for key, value in expected.items():
+        if (require_metadata or key in row) and row.get(key) != value:
+            raise ValueError(f"Prompt-profile evidence disagrees with instructions: {key}")
 
 
 def validate_raw_actions(row, protocol, max_actions=4):
@@ -99,9 +109,14 @@ def replay(run_dir):
                 raise ValueError(f"Recorded output checksum mismatch: {name}")
     if len({r["task_id"] for r in old}) != len(old): raise ValueError("Duplicate task results")
     protocol = record.get("protocol", "legacy")
+    prompt_profile = record.get("prompt_profile", "standard")
+    explicit_prompt_evidence = "prompt_profile" in record
+    validate_prompt_profile(record, prompt_profile, require_metadata=explicit_prompt_evidence)
+    validate_prompt_profile(old_metrics, prompt_profile, require_metadata=explicit_prompt_evidence)
     updated = []
     for row in old:
         task = tasks[row["task_id"]]
+        validate_prompt_profile(row, prompt_profile, require_metadata=explicit_prompt_evidence)
         validate_raw_actions(row, protocol, task["max_actions"])
         result = apply_generation_failure(evaluate(
             task, row["actions"], task["max_actions"], action_turns=row.get("action_turns")), row["actions"])

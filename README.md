@@ -1,16 +1,44 @@
-# 小模型工具调用训练与评测
+# 小模型工具调用训练与可靠性评测平台
 
-在可执行工具沙箱中研究：**相同训练输入 token 预算下，按开发集错误分层选样，能否比随机选样提高任务执行成功率？**
+围绕小模型工具调用的协议适配、错误恢复和能力退化，建立**可执行评测 → 受控训练/提示词对照 → 原始轨迹追溯 → 交互演示**的完整流程。数据选样是其中一条已验证的研究问题：现有结果尚未支持错误分层优于随机。
 
-项目实现了数据划分、严格输出协议、工具执行评测、LoRA 训练、累计资源账本及可追溯的结果分析。模型来自 [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)（Apache-2.0），固定 revision 见 [model.json](configs/model.json)；上游模型和框架能力不作为项目原创贡献。
+项目实现了数据划分、严格输出协议、工具执行评测、LoRA训练、累计资源账本及可追溯结果分析。模型来自[Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)（Apache-2.0），固定revision见[model.json](configs/model.json)；上游模型和框架能力不作为项目原创贡献。
+
+## 先运行一个演示
+
+新机器可创建单独的CPU环境，无需GPU、权重或原服务器数据；不会替换已有训练环境：
+
+```bash
+UV_PROJECT_ENVIRONMENT=.venv-cpu uv sync --locked --no-default-groups --group dev
+UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab smoke
+UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab serve-demo
+```
+
+打开本机`http://127.0.0.1:8765`。CPU模式展示预设参考动作与失败反例，不代表模型成绩。有历史artifact时，可切换“历史真实模型”对比同一道任务的基线和重试模型，查看真实错误、工具返回、token、耗时与原始输出。网页只读，不会启动模型或改写实验。
+
+现有服务器环境直接使用`uv run --frozen --offline tool-lab serve-demo`。远程访问可通过SSH本地端口转发，不开放公网服务；命令与现场GPU入口见[服务器交接](docs/SERVER_HANDOFF.md#演示与外部评测交付入口)。
+
+## 技术贡献与展示顺序
+
+| 模块 | 实现的工程问题 | 入口 |
+|---|---|---|
+| 工具执行与严格评分 | 隔离任务状态、限制动作预算、区分真实执行与猜中答案、注入一次临时故障 | [sandbox.py](src/tool_calling_lab/sandbox.py)、[evaluation.py](src/tool_calling_lab/evaluation.py) |
+| 协议与训练 | 原生调用协议适配、跨轮观察、LoRA completion loss mask、输入token预算与多种子对照 | [protocol.py](src/tool_calling_lab/protocol.py)、[worker.py](src/tool_calling_lab/worker.py) |
+| 可追溯运行 | 单GPU互斥、累计费用/时长上限、冻结输入与输出校验、失败中止及严格复用 | [runtime.py](src/tool_calling_lab/runtime.py)、[campaign_runner.py](src/tool_calling_lab/campaign_runner.py) |
+| 结果解释 | 保留全部故障分配、区分实际暴露、按任务组估计区间、观察工具返回后的失败 | [retry_analysis.py](src/tool_calling_lab/retry_analysis.py)、[post_tool_diagnostics.py](src/tool_calling_lab/post_tool_diagnostics.py) |
+| 可交付验证 | 交互轨迹、离线CPU检查、独立wheel安装、公开外部数据静态评分 | [demo.py](src/tool_calling_lab/demo.py)、[external.py](src/tool_calling_lab/external.py) |
+
+五分钟展示顺序：先演示“省略必要重试”的参考反例，再查看历史同题恢复对照；随后展示“重试后仍算错”案例和正常任务退化，最后沿运行ID追溯配置与原始证据。案例按展示目的选择，完整结论以下方全量对照为准。简历可描述为“实现小模型工具调用训练与可靠性评测平台，覆盖协议适配、受控故障、LoRA对照、轨迹重放和资源审计”；不将上游模型、自动参考轨迹通过或尚未运行的比较包装为模型提升。
 
 ## 当前状态
 
 - 已完成首轮、P1/R2 协议与多种子比较、R3 数据选样对照，以及 R4 正常/重试轨迹训练对照。累计192次运行均完成；R4为6次新训练、33次评测，复用3个历史适配器。
-- 324项CPU测试通过；27个正式训练适配器均在训练时通过保存重载校验。R4的1,232条评测轨迹及53,760个生成token IDs已核验，与原记录一致。
+- 当前本地452项CPU测试通过；27个正式训练适配器均在训练时通过保存重载校验。R4的1,232条评测轨迹及53,760个生成token IDs已核验，与原记录一致。
 - R4使用GPU 1，现已结束。累计 **3.59842 / 12 GPU小时**，余 **8.40158小时**；本轮新增0.63699小时，外部费用0。
-- R4完成后的独立审计为 `WARN`，未发现未解决的实验完整性缺陷；170条数据引用仍待人工审核。证据只维护在 [EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)；同模型家族审查为provisional，机器核验不代替人审。
-- 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，按用户要求直接更新 `main`。
+- R4完成后的独立审计为 `WARN`，原文保留于Git提交`7dd2ca1`。当前[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)是58项本地模型验证的推理前审查：`WARN`、无未解决阻断项，尚不代表模型运行完成或效果通过。当前206条数据引用待人工审核；审查为same-family/provisional，机器核验不代替人审。
+- R5本地已实现显式重试提示词、128道评测任务和48次纯评测入口；参考轨迹与离线分词预检通过，实际模型运行 **0/48**，尚无效果结论。
+- 新增交互演示、独立wheel安装验证和40题外部静态调用评分入口；外部模型评测尚未执行。人工审核暂不可开展，206条引用继续pending，不阻止工程交付。
+- 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，开发位于 `main`。用户随后要求使用服务器GPU和本地模型验证；为满足运行来源校验，验证阶段建立本地Git提交，继续不推送GitHub。执行安排见[服务器交接](docs/SERVER_HANDOFF.md#模型验证执行阶段)。
 
 ## 研究结果
 
@@ -63,20 +91,20 @@ R3 的未见工具 schema 曾在 R2 测试中曝光，只是未进入当前训�
 ```bash
 uv sync --locked --extra train
 uv run --locked --extra train pytest -q
-uv run --locked --extra train python scripts/run_retry.py --dry-run
+uv run --locked --extra train python scripts/run_prompt.py --dry-run
 ```
 
-当前入口执行预定R4活动，已完成项必须通过输入、源码、依赖锁、预算配置、权重及输出校验才会复用。首次执行前按[服务器接续](docs/SERVER_HANDOFF.md#r4-当前入口)检查环境、数据、GPU UUID、预算和干净Git状态。历史R2/R3复用验证发生于各自冻结提交；当前执行源码已变化，不能直接用旧入口复用。查看历史结果可用`tool-lab report`，不要修改旧运行记录绕过检查。
+当前入口预检R5的48次评测；用户已要求进入模型验证，先冻结本地提交并等待GPU1空闲。准备工作见[服务器接续](docs/SERVER_HANDOFF.md#r5本地开发入口)。正式运行仍要求输入冻结、GPU UUID与预算核对、干净Git工作区；完成项须通过来源和输出校验才可复用。历史R2/R3/R4复用验证发生于各自冻结提交；当前执行源码已变化，不能直接用旧入口复用。查看历史结果可用`tool-lab report`，不要修改旧运行记录绕过检查。
 
 ```bash
-uv run --locked --extra train python scripts/run_retry.py
+uv run --locked --extra train tool-lab check-prompt-inputs
 uv run --locked --extra train tool-lab review-queue
 uv run --locked --extra train tool-lab show-case --run-id R3-targeted_added-train42-test --task-id remediation-test-crossnight_net_minutes-000
 ```
 
 完整数据、模型缓存、权重和原始日志仅在 `~/artifacts/tool-calling-lab`，不提交 Git；[R3 数据清单](data/manifests/remediation.json)与[人工审核队列](data/review_queue.json)保存版本、校验值和任务引用，不复制完整数据。资源始终沿用同一累计账本，每次启动重新检查 UUID 和占用，不操作其他项目进程。
 
-接续工作优先由真实审核人员处理待审引用，围绕跨轮重试、取得正确工具值后的运算、严格输出合同设计改进，并保留同预算随机选样对照。下一阶段另冻独立测试，具体顺序见[项目方案](docs/PROJECT_PLAN.md)。
+人工审核目前无法开展，继续保留待审状态；开发和展示不以人工通过为前提。后续模型改进围绕正常能力保持、运算及严格输出，并另冻独立测试；具体顺序见[项目方案](docs/PROJECT_PLAN.md)。
 
 ## R3 数据与审核工具
 
@@ -91,3 +119,40 @@ uv run --locked --extra train tool-lab show-case --run-id R3-targeted_added-trai
 已实现配对的正常/故障训练数据、同输入预算随机对照、39项冻结运行入口，以及工具返回后的输出错误诊断，全部预定运行完成。整任务随机选样若欠预算超1%，采用统一的token长度单任务补齐，仍保持原±1%容差；最终子集不是纯均匀随机。clean/retry分别使用89/59个新增pair，输入199552/200319、loss token9170/9058、优化步96/95；不同内容覆盖不能称为完全配对的因果对照。
 
 正常测试和恢复测试均另行构造；恢复测试在训练未注入故障的物流/政策工具上检查迁移，仍使用已知工具及一次显式可重试错误。唯一主比较是全部fault分配任务上的retry_random−clean_random；恢复混合分数不代替它。计划与判据见[项目方案](docs/PROJECT_PLAN.md#r4随机正常轨迹与随机重试轨迹对照)，数据版本见[清单](data/manifests/retry.json)。
+
+## R5 本地提示词基线
+
+同一模型、同一工具协议分别使用standard与retry_explicit：前者保持历史提示词字节不变，后者只追加观察到可重试错误后的明确处理规则。比较原始模型legacy/native及六个历史适配器，沿用4动作、160生成token和2048上下文，不自动补重试、修复输出或新增训练。
+
+[评测清单](data/manifests/prompt.json)包含32道dev、48道正常test、48道恢复test。128条参考轨迹全部通过；四种协议/提示词组合各检查322个参考前缀，最长1140 token，保留完整160-token生成余量。参考前缀通过不保证模型实际生成历史不会超长，运行时仍逐轮检查。dev有一组复用历史剩余期限公式，不能把有限请求/骨架筛查称为全面语义独立；人工审核仍待完成。
+
+[活动配置](configs/prompt_campaign.json)预定48次评测、0次训练。唯一主比较为原始模型native的全部故障分配成功率差；矩阵未完成时报告明确为incomplete，缺失结果不填零。执行前计划与限制见[项目方案](docs/PROJECT_PLAN.md#r5本地开发显式重试提示词基线)。
+
+## 外部静态调用评测
+
+接入[BFCL官方simple_python数据](https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json)，固定提交与Apache-2.0许可见[配置](configs/external.json)。400道源题中326道满足单轮、单函数和平面标量参数限制；按数字ID选前40道，74道排除原因及286道合格未选数量见[规范清单](data/manifests/external.json)。选择不读取模型输出，公开数据可能进入基础模型预训练。
+
+指标为`strict_static_call_match`：严格比较工具名、参数和大小写，布尔与数值分开；整数schema允许10与10.0等值表示。可选参数仅在参考含空串省略标记时允许省略，该标记不当作传入值。该口径不执行外部函数，也不等同官方BFCL评分；与项目沙箱任务成功率分开记录。
+
+```bash
+uv run --frozen --offline tool-lab external-fetch
+```
+
+服务器已有原始文件，该命令仅离线核验。新机器按交接文档显式下载到自己的artifact根目录并建立本机清单；不会自动覆盖服务器冻结路径。预测JSONL每行需`task_id`与`raw_output`，全部40题恰好一条，遗漏/重复拒绝，非法输出计失败。
+
+```bash
+uv run --frozen --offline tool-lab external-score --manifest data/manifests/external.json --predictions /path/to/predictions.jsonl --protocol native
+```
+
+当前只完成数据与检查器验证，没有外部模型分数；构造参考调用通过不属于模型成绩。受监督模型入口、预算和独立报告子树见服务器交接。
+
+## 安装与自动检查
+
+```bash
+uv run --frozen --offline pytest -q
+uv run --frozen --offline python scripts/check_install.py --offline
+```
+
+安装检查构建wheel，进入仓库之外的临时CPU环境安装，在无torch/transformers时执行27项语义检查并验证页面资源，退出后删除临时构建物，不创建永久副本。空缓存机器去掉`--offline`。历史完整模型复现仍需获取原始artifact或按冻结提交重跑，最小CPU验证不冒充模型复现。
+
+[CI配置](.github/workflows/ci.yml)执行同类CPU检查，仅手动触发自托管runner以保持外部费用为0。本轮未注册runner、未运行GitHub工作流；本地检查结果不能写成远端CI已通过。动作配置依据[setup-uv官方文档](https://github.com/astral-sh/setup-uv)及[checkout官方文档](https://github.com/actions/checkout)。

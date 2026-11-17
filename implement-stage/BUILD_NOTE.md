@@ -1,5 +1,44 @@
 # 分阶段实现记录
 
+## 当前简历展示交付阶段
+
+effort: balanced；assurance: draft；ASK: never。基准与范围见SPEC.md；用户不提交GitHub的要求优先于技能逐阶段提交惯例，本阶段不创建提交或推送。复用原规范文件，以下D阶段与下方历史F阶段分别记录。
+
+| Rung | 交付 | 验证命令 | Tier | 状态 |
+|---|---|---|---|---|
+| D0 | 原CLI至真实轨迹证据贯通 | `uv run --frozen --offline tool-lab show-case --run-id R4-retry_random-train42-recovery_test --task-id retry-recovery_test-shipping_eta_buffer-000-fault` | MUST | passed |
+| D1 | 参考/历史/现场入口及本机只读交互演示 | `uv run --frozen --offline pytest -q tests/test_demo.py` | MUST | passed（GPU现场待验证） |
+| D2 | 外部单轮调用数据、严格评分和受监督模型入口 | `uv run --frozen --offline pytest -q tests/test_external.py` | MUST | passed（GPU现场待验证） |
+| D3 | CPU冒烟、安装构建、CI、公共活动执行及文档 | `uv run --frozen --offline pytest -q` | MUST | passed（远端CI未执行） |
+
+### 当前阶段记录
+
+D0原样命令退出0，读取既有run.json/metrics/清单/轨迹校验后显示真实错误、同参重试及最终答案；artifact文件已存在，无新模型运行或复制。开始开发独立模块，合并时逐项检查并回归此前检查。完整模型比较仍以真实GPU账本为准，未执行不得写成完成。
+
+D1实现三种固定场景、三种参考策略、历史同题双栏对照及现场CLI。25项测试覆盖真实HTTP端点、来源/哈希校验、只读边界和来源门禁；另读取六条真实R4评测轨迹验证恢复成功、算术失败和格式失败。现场生成走原监督器和账本，本阶段未加载模型。浏览器检查采用独立临时工具环境中的Playwright 1.48.0 / Chromium 130，访问本机HTTP，保留页面CSP；查看桌面及390px移动布局。视觉检查发现历史模式的参考策略控件被CSS覆盖hidden属性，已修复并复测；该纯展示修正由执行者验证，未声称第三轮独立评审。
+
+D2固定官方BFCL提交、许可和原始文件SHA；400道源题中326道支持、40道入选、74道排除、286道合格未选。19项测试覆盖冻结来源、选择、参数类型/省略、完整分母、原始预测核对及worker模拟接口。真实缓存tokenizer离线预检40题，legacy/native最长输入251/356 token，均保留160生成余量；参考构造的40条匹配只证明检查器路径，不是模型成绩。下载后的离线external-fetch退出0、七个相关规范/原始文件字节不变。规范报告仅追加external_comparison（0个完成项），其余13个顶层内容逐项不变。
+
+D3提取R4/R5共用活动循环，保持既有来源与复用检查；完整452项CPU回归通过。smoke在仓库外独立执行27项参考语义检查；check_install构建wheel并在临时无torch/transformers环境安装，CLI和打包HTML可用、没有回读源码目录，临时目录自动移除。CI仅提供手动自托管CPU配置，未注册runner或执行远端工作流；不将其写成已通过的GitHub CI。
+
+最终交付复测：临时UV_PROJECT_ENVIRONMENT按README的locked/no-default-groups/dev参数创建，只安装6个CPU包，确认无torch/transformers后452项全通过（25.60秒），27项smoke通过；随后删除临时环境，未替换原训练环境。页面最终版本的3个参考场景与3组历史对照均可加载，历史模式正确隐藏参考策略控件，390px下无横向溢出、无页面JavaScript错误。桌面/移动截图检查后删除，不保留图表副本。最后一次wheel安装验证退出0。
+
+本阶段第1轮假设审查发现外部整数schema将10.0与10区别评分，偏离既有A-019；在任何模型评测前修正并记录D-012。第2轮（最后一轮）验证10/10.0在两协议均匹配、10.5/true/字符串仍拒绝，结果no_findings；唯一审查正文更新在SILENT_ASSUMPTION_SWEEP.json。评审为GPT-6-Astra xhigh、fresh context、same-family/provisional工程审查，不覆盖未运行的GPU效果，也不替代R4正式EXPERIMENT_AUDIT.json。
+
+最终证据核验：累计账本192项completed、3.59841977271769 GPU小时未变，849个历史产物大小/SHA全部一致，18个历史原始数据文件校验通过，R4正式审计字节未改。历史kernel-witness保存的synthetic清单哈希与现清单不同，该非数据评测记录本身未变，不能宣称全部192项清单绑定一致；其余191项绑定一致。206条人审引用继续pending。未创建Git提交或推送。
+
+收尾查询GPU1 UUID仍为预算指定值，但已被其他项目python进程占用（约929MiB、24%，仅当次采样）；没有启动本项目GPU任务或操作外部进程。下次模型运行必须重新查询，不沿用此时占用作为实时状态。
+
+### 当前阶段Deferred
+
+真实人工审核无法开展，保持pending。生产业务写操作和部署不属于本次简历研究项目交付。正式R5/外部GPU成绩及现场模型冒烟在代码来源冻结前不运行，保留已有监督器约束。
+
+### 当前阶段Blockers
+
+当前无阻断CPU工程开发的外部条件。
+
+## 首轮实现历史
+
 effort: balanced；最多 5 级、每级最多 5 次修复；假设审查最多 2 轮，same-family / provisional。
 
 | Rung | 交付 | 验证命令 | Tier | 状态 |

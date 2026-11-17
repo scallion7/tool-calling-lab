@@ -1,247 +1,180 @@
 {
-  "audit_skill": "experiment-audit",
   "overall_verdict": "WARN",
-  "integrity_status": "warn",
-  "reason_code": "simulation_pending_human_and_fixed_selection_scope",
-  "evaluation_type": "simulation_only",
-  "scope": "Completed R4 frozen campaign and raw-evidence result review",
-  "implementation_git_commit": "f3da8f40e865755d44a486d0ccec4471fc7838dc",
-  "implementation_scope_note": "Implementation frozen at f3da8f4; preflight audit and the reviewed README correction are in execution commit74f8355. No code, config or data changes occurred during R4.",
-  "previous_audit": {
-    "git_commit": "74f835546d072682e2fc80941afb160d1e5616aa",
-    "path": "EXPERIMENT_AUDIT.json",
-    "sha256": "8e15801dda3719e7735d378bb03bdc73c99835755a665640b8c5554da7c59988",
-    "phase": "R4 pre-inference",
-    "overall_verdict": "WARN",
-    "covered_completed_runs": 153
-  },
-  "independent_review": {
-    "reviewer_task": "/root/r4_integrity",
-    "reviewer_model": "gpt-6-astra",
-    "reviewer_reasoning": "ultra",
-    "review_independence": "same-family",
-    "acceptance_status": "provisional",
-    "completed": true,
-    "phase": "R4 post-campaign raw evidence",
-    "readme_historical_scope_correction_verified": true,
-    "unresolved_experiment_integrity_defects": false,
-    "contributing_provenance_agent": "/root/r4_integrity/post_provenance"
-  },
+  "scope": "Pre-inference integrity review of the planned 58-run local validation: 48 R5 evaluations, 8 external evaluations and 2 fixed live demos; no training.",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
   "checks": {
-    "A_ground_truth": {
+    "A": {
       "status": "WARN",
-      "details": "496 state-derived R4 references unchanged; all18 dataset files verify. No model-derived targets or hidden-goal leakage. Synthetic construction and170 pending human reviews remain.",
       "evidence": [
-        "src/tool_calling_lab/retry_data.py:104",
-        "src/tool_calling_lab/protocol.py:56",
-        "data/manifests/retry.json:4"
-      ]
-    },
-    "B_denominators": {
-      "status": "PASS",
-      "details": "Primary includes all24 fault assignments per seed, including wrong-tool cases without exposure. Retry34/72 assignment success is separated from34/60 exposure-conditioned recovery; zero exposure remains null.",
-      "evidence": [
-        "src/tool_calling_lab/evaluation.py:201",
-        "src/tool_calling_lab/retry_analysis.py:305",
-        "reports/experiments.json:9647"
-      ]
-    },
-    "C_existence": {
-      "status": "PASS",
-      "details": "Exactly39 planned R4 runs completed with exit0, in order, without overlapping timestamps;6 training and33 evaluation. All192runs/849files verify; original153runs/675files unchanged. Inputs, execution commit and cumulative budget agree.",
-      "evidence": [
-        "src/tool_calling_lab/retry_campaign.py:48",
-        "src/tool_calling_lab/retry_campaign.py:94",
-        "src/tool_calling_lab/runtime.py:102",
-        "artifacts/manifests/runs.json:4298"
-      ]
-    },
-    "D_executed_metrics": {
-      "status": "PASS",
-      "details": "All R4 trajectories replay, saved generated IDs decode, reconstructed input-prefix lengths match records; six selections and all cumulative training-log fields reconstruct. Entire retry report subtree reproduces from raw evidence.24 comparison intervals independently recalculated without project bootstrap helper.",
-      "evidence": [
-        "src/tool_calling_lab/worker.py:75",
-        "src/tool_calling_lab/worker.py:175",
-        "src/tool_calling_lab/retry_analysis.py:207"
-      ]
-    },
-    "E_scope": {
-      "status": "WARN",
-      "details": "Fixed selection seed, three training seeds and six recovery-test groups. Same input-token tolerance does not equalize business-case exposure, loss tokens or optimization steps. Token-only completion disclosed. Known schemas and explicit one-time error hint limit transfer claims; normal-task results remain below historical auxiliary control.",
-      "evidence": [
-        "src/tool_calling_lab/retry_selection.py:26",
-        "src/tool_calling_lab/retry_analysis.py:310",
-        "configs/retry_campaign.json:62"
-      ]
-    },
-    "F_evaluation_type": {
-      "status": "PASS",
-      "classification": "simulation_only",
-      "details": "Deterministic read-only commerce simulation. Post-tool diagnosis is observational and does not replace success labels.",
-      "evidence": [
-        "src/tool_calling_lab/sandbox.py:45",
-        "src/tool_calling_lab/post_tool_diagnostics.py:199"
-      ]
-    }
-  },
-  "independent_evidence": {
-    "completed_runs": 192,
-    "r4_completed_runs": 39,
-    "r4_training_runs": 6,
-    "r4_evaluation_runs": 33,
-    "indexed_files_verified": 849,
-    "historical_files_unchanged": 675,
-    "dataset_files_verified": 18,
-    "r4_trajectories_replayed": 1232,
-    "generation_turns": 2444,
-    "canonical_actions": 2444,
-    "tool_calls_and_results": 1213,
-    "evaluator_fields_recomputed": 18128,
-    "summary_fields_recomputed": 352,
-    "reconstructed_input_tokens": 1258120,
-    "saved_generated_token_ids_decoded": 53760,
-    "max_input_prefix_tokens": {
-      "legacy": 617,
-      "native": 914
-    },
-    "generated_token_length_range": [
-      7,
-      160
-    ],
-    "generation_cap_hits": 1,
-    "context_limit_failures": 0,
-    "training_selections_reconstructed": 6,
-    "training_log_rows": 2283,
-    "training_log_cumulative_fields": 9132,
-    "new_output_hashes_verified": 135,
-    "source_checks": 468,
-    "metadata_checks": 273,
-    "frozen_commit_file_checks": 663,
-    "independently_recomputed_comparison_intervals": 24,
-    "common_original_tasks": 93,
-    "common_original_input_tokens": 99848,
-    "added_pair_counts": {
-      "clean": 89,
-      "retry": 59,
-      "intersection": 31,
-      "union": 117
-    },
-    "pending_human_reviews": 170,
-    "no_gpu_or_weight_reload": true,
-    "no_independent_numerical_optimizer_reproduction": true,
-    "input_evidence_scope": "Saved generated token IDs decode exactly; reconstructed deterministic input prefixes match recorded lengths, but raw input token ID sequences were not separately saved."
-  },
-  "automated_verification": {
-    "performed_by": "executor and engineering agents; not human approval",
-    "cpu_tests_passed": 324,
-    "documentation_witness": {
-      "agent": "/root/r4_doc_witness",
-      "commands_exit_code": [
-        0,
-        0
+        "data/manifests/prompt.json",
+        "src/tool_calling_lab/prompt_data.py",
+        "configs/external.json",
+        "data/manifests/external.json",
+        "src/tool_calling_lab/external.py",
+        "data/review_queue.json"
       ],
-      "planned_runs": 39,
-      "training_runs": 6,
-      "evaluation_runs": 33,
-      "adapters": 9,
-      "pending_reviews": 170,
-      "ledger_report_index_queue_byte_unchanged": true,
-      "phase": "R4 preflight"
+      "details": "Independently recomputed all 128 R5 targets across 18 families from frozen state and declared arithmetic/date rules; all matched. Deterministic generation reproduces the three frozen datasets. All 128 reference executions pass, and 40 omitted-retry negative controls fail. Verified 512 invariance checks showing that hidden goals, state, references and oracle metadata do not enter initial prompts. External cached questions, answers and license match pinned hashes; deterministic selection reproduces 400 source tasks, 326 eligible, 40 selected and 74 excluded. Constructed reference calls pass all 80 legacy/native scorer cases, and modifying reference candidates does not alter external prompts. Synthetic data remain automatically reviewed only; 206 human-review references remain pending. No remote provenance re-fetch was performed."
     },
-    "reuse_documentation_witness": {
-      "agent": "/root/r4_doc_witness",
-      "command": "uv run --locked --extra train python scripts/run_retry.py",
-      "exit_code": 0,
-      "reused_runs": 39,
-      "new_runs": 0,
-      "ledger_report_index_byte_unchanged": true,
-      "completed_runs_before_and_after": 192,
-      "phase": "R4 post-campaign"
+    "B": {
+      "status": "PASS",
+      "evidence": [
+        "src/tool_calling_lab/evaluation.py",
+        "src/tool_calling_lab/prompt_analysis.py",
+        "src/tool_calling_lab/remediation_analysis.py",
+        "src/tool_calling_lab/analysis.py",
+        "src/tool_calling_lab/external.py",
+        "configs/prompt_campaign.json"
+      ],
+      "details": "R5's sole primary comparison is base/native retry_explicit minus standard on all 24 fault-assigned recovery-test tasks. Unexposed assignments remain included: an independently constructed zero-exposure control yields 0/24 assignment success and 0/0 conditional exposure. Conditional rates become null at zero exposure. Paired comparisons preserve task identities, group clusters and training-seed distinctions. Support requires all 48 evaluations, a positive lower conditional group-bootstrap bound and the normal-test guardrail. External scoring requires exactly one prediction for every selected task; invalid outputs and context failures retain the full 40-task denominator. Static call matching remains separate from sandbox execution success."
+    },
+    "C": {
+      "status": "PASS",
+      "evidence": [
+        "configs/model.json",
+        "configs/budget.json",
+        "configs/prompt_campaign.json",
+        "configs/validation_campaign.json",
+        "src/tool_calling_lab/runtime.py",
+        "src/tool_calling_lab/prompt_campaign.py",
+        "artifacts/manifests/runs.json",
+        "reports/experiments.json",
+        "/home/mxc/artifacts/tool-calling-lab/resource_usage.json"
+      ],
+      "details": "Verified all 849 indexed files across 192 historical runs, 456 recorded output hashes and 21 dataset-file hashes without discrepancies. Ledger, report and artifact-index run-ID sets agree. All six reused adapters pass historical committed-index, training-manifest, configuration and save/reload-evidence checks. All seven pinned HF snapshot files match their cache content addresses, including the 3,087,467,144-byte base model. Both campaign frozen-input maps match current bytes. The ledger remains 192 completed runs and 3.59841977271769 GPU hours; remaining project budget is 8.40158022728231 hours. R5 retains its 1.5-hour increment; validation retains a 2-hour increment from the same immutable prefix. Failed runs are billed and existing runs cannot be overwritten. Current reports correctly contain 0/48 R5, zero external model evaluations and no new demo results."
+    },
+    "D": {
+      "status": "PASS",
+      "evidence": [
+        "scripts/run_prompt.py",
+        "src/tool_calling_lab/campaign_runner.py",
+        "src/tool_calling_lab/runtime.py",
+        "src/tool_calling_lab/worker.py",
+        "src/tool_calling_lab/protocol.py",
+        "src/tool_calling_lab/prompt_preflight.py",
+        "src/tool_calling_lab/external_worker.py",
+        "src/tool_calling_lab/demo.py",
+        "src/tool_calling_lab/cli.py",
+        "docs/SERVER_HANDOFF.md"
+      ],
+      "details": "R5 executes all dev, then normal test, then recovery test through the existing supervisor. Greedy decoding, four total actions, 160 generated tokens and 2048 context remain fixed; the intervention only appends task-independent retry guidance. No automatic retry or output repair was found. Real offline tokenizer checks cover 322 reference prefixes per protocol/profile arm, with maxima 630, 750, 1020 and 1140 tokens. All 40 external prefixes also fit: legacy maximum 251, native maximum 356. Worker routing reaches actual model.generate calls and retains raw text, generated IDs and costs. External functions are never executed. Live demos use fixed fixtures and the ordinary supervisor; HTTP cannot start inference. Seven CPU demo semantic controls and six preserved model cases revalidated. The final validation configuration uses absolute adapter paths. Documented execution order is 48 R5, 8 external, then 2 demos. Demo validation-budget enforcement depends on the documented executor clipping duration immediately before launch; live_demo itself passes campaign=None and enforces the global budget through supervise."
+    },
+    "E": {
+      "status": "WARN",
+      "evidence": [
+        "README.md",
+        "docs/PROJECT_PLAN.md",
+        "docs/SERVER_HANDOFF.md",
+        "docs/EXPERIMENT_LOG.md",
+        "implement-stage/ASSUMPTIONS.md",
+        "configs/prompt_campaign.json",
+        "configs/validation_campaign.json"
+      ],
+      "details": "The plan freezes prompts, inputs, primary comparison and thresholds before inference and prohibits result-informed revisions or selective reruns. The new R5 suite has no training split; finite screening covers 1,864 historical tasks. Documentation correctly discloses reuse of the dev remaining-days formula, recurring schemas/arithmetic atoms, one explicitly signaled transient error and pending human review. These checks do not establish semantic independence or general recovery. Public BFCL examples may occur in pretraining; the 40-task result is descriptive strict static matching, not an official BFCL score. Fixed demos are engineering fixtures and do not enter R5 scores. Historical normal-task regression and limitations remain disclosed."
+    },
+    "F": {
+      "status": "PASS",
+      "evidence": [
+        "reports/experiments.json",
+        "src/tool_calling_lab/demo.py",
+        "src/tool_calling_lab/external.py",
+        "src/tool_calling_lab/external_worker.py",
+        "EXPERIMENT_AUDIT.json"
+      ],
+      "details": "Evidence categories are distinguishable: frozen-input/hash verification, CPU reference execution, preserved historical model outputs, provided external predictions, and future model-generated evaluations. Reference successes, tokenizer checks and saved replays are not presented as new model performance. R5 remains incomplete with supported=null; absent external results remain an empty run list. This review loaded only the offline tokenizer, inspected weight bytes without loading models, ran read-only CPU checks, and performed no GPU jobs, network requests, file edits or Git mutations. The existing canonical audit was reviewed as historical R4 evidence, not mistaken for R5 approval."
     }
   },
-  "resources": {
-    "completed_runs": 192,
-    "r4_gpu_hours": 0.636992004248831,
-    "r4_training_gpu_hours": 0.1398292185862859,
-    "r4_evaluation_gpu_hours": 0.497162785662545,
-    "total_gpu_hours": 3.59841977271769,
-    "remaining_project_gpu_hours": 8.40158022728231,
-    "r4_additional_limit_gpu_hours": 2,
-    "max_run_hours": 0.25,
-    "external_cost": 0,
-    "historical_ledger_prefix_sha256": "31b1ebc6c53d7fc0c2da5c08f48e8fef14265722cdf54828c0970ca26d134fb5"
-  },
-  "audited_input_hashes": {
-    "configs/retry_campaign.json": "sha256:ee15e3df2cd9d8b444f2148f219ff6167a54fac59c12319ae521f54f934612d7",
-    "reports/experiments.json": "sha256:3f07ca9b5552d050b2756eabc7fec128ff62cf69061fb86299888baab0fe2a07",
-    "artifacts/manifests/runs.json": "sha256:4ef29996e41331981de38f649cf0cf7aa859a11582178fb7148afd54d7748922",
-    "data/manifests/retry.json": "sha256:2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
-    "data/review_queue.json": "sha256:24f261b663ed3b6a63f1daca764cc3f043d3e224d2203bbd2ced97fdaeb41f0f",
-    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "sha256:95cc988390e3b13c5ccd3bb71b820e8ed8d219e947167d2ec41ee1f07995f74d",
-    "src/tool_calling_lab/retry_analysis.py": "sha256:8fe2da5fbdb1a5f1b0346ec9ca325cd04665370eb22a9d7c2659a788a5d6f3a6",
-    "src/tool_calling_lab/retry_campaign.py": "sha256:901f44e5ae39cdec9efed44d13cdbcada8bf469343e0cbee8c514fb27291eb77",
-    "src/tool_calling_lab/retry_selection.py": "sha256:efeb3957985e1d3095351bc8671fe2675be476f11f17840edf76220bcc5bdb9f",
-    "src/tool_calling_lab/retry_data.py": "sha256:f12576998ca4420a23caf115d7b2d68381e2ecefa27d9b831fa75110a5b76570",
-    "src/tool_calling_lab/post_tool_diagnostics.py": "sha256:f4a09dbacb46f3e7baf67b719443d72fe7a6c1031d52ba24ea57c6009bd159df",
-    "src/tool_calling_lab/worker.py": "sha256:34229c13aa320167bfe52a6646d1d61162b9bbdbd2c324d34d5b349dfbc10443",
-    "src/tool_calling_lab/protocol.py": "sha256:5820d442bc2f11347cfe6fd3b4e6024b4d7b44e94d7b7e016f03d3301507de02",
-    "src/tool_calling_lab/evaluation.py": "sha256:36ee21558a07c28b9201dc10a115805789e8a97362ac51914d9329f81be363d1",
-    "src/tool_calling_lab/replay.py": "sha256:06ab78905818899a6d81b84228484f7d623c2173362d292ac34b512669c8ed4d"
-  },
-  "action_items": [
-    {
-      "priority": "human_review",
-      "action": "170 references remain pending; retain actual human-review status."
-    },
-    {
-      "priority": "research",
-      "action": "Use new independently frozen tests for normal-task retention, arithmetic/strict-output improvements and a strong explicit-retry prompting baseline before scaling training."
-    },
-    {
-      "priority": "interpretation",
-      "action": "Keep all fault assignments, distinguish34/72 from34/60, preserve normal-task regression and unequal exposure/loss/steps, and restrict claims to this simulated fixed-selection comparison."
-    }
+  "blocking_findings": [],
+  "warnings": [
+    "Synthetic task semantics remain pending actual human review; finite automatic checks are not human approval.",
+    "Recovery and uncertainty claims must remain conditional on these fixed models, task groups, known read-only tools and explicitly hinted transient errors.",
+    "External static matching is a narrow public subset with possible pretraining exposure and deliberately differs from official BFCL scoring.",
+    "Before inference, freeze the reviewed source in a clean local commit and satisfy the existing GPU UUID/occupancy gate. This review does not certify live GPU availability.",
+    "Execute the documented sequential validation plan, including fresh validation-budget clipping before each demo. The generic demo entrypoint alone does not enforce the validation-specific two-hour campaign cap."
   ],
-  "result_review_status": "R4 post-campaign independent review completed; WARN, same-family/provisional",
-  "execution_git_commit": "74f835546d072682e2fc80941afb160d1e5616aa",
-  "result_interpretation": {
-    "frozen_primary_criterion_supported": true,
-    "primary": "retry_random-clean_random/recovery_test/fault assignment success",
-    "primary_difference": 0.4722222222222222,
-    "primary_conditional_cluster_95": [
-      0.15277777777777776,
-      0.7916666666666666
+  "audited_file_hashes": {
+    "README.md": "4596b428b7a2d76b6f6e31eaaf1d81777f547ba142b376574b50ba3a4eabf954",
+    "docs/PROJECT_PLAN.md": "d1862eb451fa0b84ff7fc29f5a03f082e37f1354393e817e4aed8c9abda2de45",
+    "docs/SERVER_HANDOFF.md": "9f9912f1c847bd5d0c8f7971a82b915b2d41d7e75400cea3b3c20a637c58f595",
+    "docs/EXPERIMENT_LOG.md": "f8be5d24770d677c2f936d3dbb9add2d6f614a9733445d2f50d9ab42b37f0113",
+    "implement-stage/ASSUMPTIONS.md": "bb21ee327452d95d393498b696515f69f5a0ad7b12f37afb229a06a7f187abe4",
+    "EXPERIMENT_AUDIT.json": "eb21a239608c50bcd1f6fd7d82daa225e8f4770d423a3ef6d45ab2c238cb2537",
+    "configs/model.json": "767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "configs/budget.json": "d5ed65f6d09e89d0327a6eaacf545f827774d8d1ff739ac236165cb9e8fdc07a",
+    "configs/prompt_campaign.json": "801c0b06ad2a0666d6b168d6a9704f0e633dc3663a618f3a6f901531f6adce05",
+    "configs/external.json": "74429d072b339f77053c1450c3d5a0b45b828f37575d19fe612d4e96790e0b6b",
+    "configs/validation_campaign.json": "d7c3d4fd3ae6524497025e0bbe4d8f6badf866ca65a382a76fb7e3fca9c5eb0a",
+    "data/manifests/prompt.json": "b3c7878bbb6e1f7f19a01dd142bcf8cefc1dd8fb587c28bc1fb871dcbaa21c99",
+    "data/manifests/external.json": "cd8f65bc7abaf067cd8ee931f323bb2d71e902912d3efb01ef09562a9dd01a12",
+    "data/manifests/remediation.json": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
+    "data/manifests/retry.json": "2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
+    "data/review_queue.json": "611f3dce83196126e759501dd819051e999b3f287147129b9cf6ad0dd5691992",
+    "reports/experiments.json": "a23ea2b7ffae8f504215eaab57d5b2c4e82fedc7260fc9dcc9a842f449c5043e",
+    "artifacts/manifests/runs.json": "4ef29996e41331981de38f649cf0cf7aa859a11582178fb7148afd54d7748922",
+    "uv.lock": "819d3258baa5fbc686c0239f89f4bd0a783008298dcbfb68b1be737a87815913",
+    "scripts/run_prompt.py": "0122c6c4e1c7cdb016624c7572de40d84b5dd8b77d0d17e5732078c5fc8a3dbc",
+    "src/tool_calling_lab/runtime.py": "28b4e8594c2c51fbfac90a0526c8760b3811dfe403ba736807942b8cf3def560",
+    "src/tool_calling_lab/worker.py": "73a30f55ed86be529dc3b7c23397df7a73785c7167fe41191ef500ff2165776d",
+    "src/tool_calling_lab/protocol.py": "2f54808d3e25ded0dfb5c5e65bebd87ca6ace4d1ad1aa599131111acf629fb30",
+    "src/tool_calling_lab/evaluation.py": "36ee21558a07c28b9201dc10a115805789e8a97362ac51914d9329f81be363d1",
+    "src/tool_calling_lab/sandbox.py": "136d5443b5a3ea2ff5cdf985927f8a2e4dcfa779bada9f5c6c1e1a5b87a2df3b",
+    "src/tool_calling_lab/replay.py": "2f2a8e06e87894fc329a854dc31aabaa3dec96baad67d6f7e41db803f0c52d87",
+    "src/tool_calling_lab/prompt_data.py": "984e5e88a0a10fe538beee1504791b923b2c3c9b4b187c64d0e426faba83d6f8",
+    "src/tool_calling_lab/prompt_preflight.py": "30f6242a134a51786f4e65b893706395facc7dfb8aa18c2766cb1eeaf8993784",
+    "src/tool_calling_lab/prompt_campaign.py": "8a46e6fedf9ae3e410887f10244eb87a4629df480d7f04b0b700f7a20818d55b",
+    "src/tool_calling_lab/prompt_analysis.py": "0ed7d95572f7887d337014b9b7935c1864444bd17689318016e629108b2f9bd3",
+    "src/tool_calling_lab/campaign_runner.py": "9245768a05b4c221c556c2fec97c1f0fb72833b4f1b6dfd3089a34c96a803c5b",
+    "src/tool_calling_lab/external.py": "08db5af08e6a57e91f0bb51a51b8f86f5b4e17be336e053b0a722859008ed81d",
+    "src/tool_calling_lab/external_worker.py": "16d8bfe040687f3fc3729c1ff1855c0e6491d5c2993d8c21c096224a150aac03",
+    "src/tool_calling_lab/demo.py": "816b6ba6831e548320ca83b009d40cfce6a847cd15a8dc93a758a337623d4e5b",
+    "src/tool_calling_lab/cli.py": "c30e311a28aa979858814b0bb54542999dcf0cdb383ce08f2b3630aacfb91bfc",
+    "src/tool_calling_lab/demo_server.py": "f5a0eda1fb7c3ffe4aa5948038aa3783cd2189d076d1ab0f4014a06b9cdd18d3",
+    "src/tool_calling_lab/remediation_analysis.py": "cdb72cf9a6207d068b559746a710bff384d06726dd37e70d8298c5bc8f6a5eca",
+    "src/tool_calling_lab/analysis.py": "b31c4a1fb2f99a2762dbc15ff28a17cf8a82d3c6243623f507021bd5e82fd56f",
+    "tests/test_prompt_analysis.py": "09748383e6f8e449cee25d22a3f81fc5ff2a738113984ca242595d6d9b83e116",
+    "tests/test_prompt_campaign.py": "19d75332fa8049b69e1ac1a14f9782901f7907fac82617070f3c72260351c6de",
+    "tests/test_prompt_data.py": "7ca90e40023bf51a3575fff2d7f8865363bfdc0dd7c028346dc2aa0825ca8bee",
+    "tests/test_prompt_integration.py": "27009762727b95dfcb94363d10b930dbed66788d4dcedf063450e1557fddf686",
+    "tests/test_prompt_preflight.py": "9529397ea880f6d6e0c65e74ea7907ba035cb2bed1e79f5469e0c4287344a364",
+    "tests/test_prompt_profile.py": "5e7ac93d1537cb9efd94585c99414cdfd5464ac2a7e9458012acc11826f7b311",
+    "tests/test_external.py": "69eebd45a073e61f72917266d50c0e0680bb652308be69bee6b43134b5a4dcb9",
+    "tests/test_demo.py": "0a5eb4b6bf174715c36928d977535c80ba8ab6ab4cffd956676f84cf18c54ed3",
+    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "95cc988390e3b13c5ccd3bb71b820e8ed8d219e947167d2ec41ee1f07995f74d",
+    "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/dev.jsonl": "27c64a37ffe413272e945f6609c8bbd86d4e71e5abd88960195a863aebd18900",
+    "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/test.jsonl": "194b9c14aabb7b553f53356f82622fb8bb354b36b0c8a813bb5524551ffba665",
+    "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/recovery_test.jsonl": "50e079cfcd6fe2063f501fde7cc35b45714026a40e4f457d2f13a7858b6be66c",
+    "/home/mxc/artifacts/tool-calling-lab/data/external/bfcl-simple-python/questions.jsonl": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+    "/home/mxc/artifacts/tool-calling-lab/data/external/bfcl-simple-python/answers.jsonl": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc",
+    "/home/mxc/artifacts/tool-calling-lab/data/external/bfcl-simple-python/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "/home/mxc/artifacts/tool-calling-lab/runs/R3-random_added-train42/adapter/adapter_model.safetensors": "fd73531ace0e4f32dfee450d1866c44c1b79c01d1a8c8bd917375ad0fe91dde8",
+    "/home/mxc/artifacts/tool-calling-lab/runs/R3-random_added-train43/adapter/adapter_model.safetensors": "45b077110cdbef0a81f419a24ef5fa53217976a51681965cd6075cdb2d9f8338",
+    "/home/mxc/artifacts/tool-calling-lab/runs/R3-random_added-train44/adapter/adapter_model.safetensors": "362f63dd20edb3e6c3fbecccc75810be098a8afeab9e9fa2bb497b89a0912da5",
+    "/home/mxc/artifacts/tool-calling-lab/runs/R4-retry_random-train42/adapter/adapter_model.safetensors": "42a36fb4b3d32967331178a8577b1a827048c75d98456f75a23b4e307fc19f58",
+    "/home/mxc/artifacts/tool-calling-lab/runs/R4-retry_random-train43/adapter/adapter_model.safetensors": "923f332fb9a2be62c2cc2e2948721f6f7df894d0d51ff0709c16a0ba305e29ad",
+    "/home/mxc/artifacts/tool-calling-lab/runs/R4-retry_random-train44/adapter/adapter_model.safetensors": "2a7b1b99ddc1f1a0a9f175a9f9bf8c194b857dff13353e003f7e332065c265b5",
+    "/home/mxc/artifacts/tool-calling-lab/hf/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "/home/mxc/artifacts/tool-calling-lab/hf/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "/home/mxc/artifacts/tool-calling-lab/hf/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+  },
+  "hash_scope": "SHA-256 of reviewed bytes before the parent updates the canonical audit. The EXPERIMENT_AUDIT.json hash identifies the historical R4 input. All 849 historical artifact hashes were verified through the existing canonical runs index; their full listing is not duplicated here.",
+  "audit_skill": "experiment-audit",
+  "phase": "pre-inference",
+  "reviewer_task": "/root/validation_preflight",
+  "reviewer_model": "gpt-6-astra",
+  "reviewer_reasoning": "ultra",
+  "previous_audit": {
+    "git_commit": "7dd2ca100f4816565c42af3c67a5fcb8e055dbb4",
+    "path": "EXPERIMENT_AUDIT.json",
+    "sha256": "eb21a239608c50bcd1f6fd7d82daa225e8f4770d423a3ef6d45ab2c238cb2537",
+    "phase": "R4 completed"
+  },
+  "review_trace": {
+    "request_messages": [
+      "You are an independent pre-inference experiment integrity auditor, same-family/provisional, read-only. Project /home/mxc/projects/tool-calling-lab; artifacts /home/mxc/artifacts/tool-calling-lab. Read files directly: README.md; docs/PROJECT_PLAN.md; docs/SERVER_HANDOFF.md; docs/EXPERIMENT_LOG.md; EXPERIMENT_AUDIT.json; configs/{model,budget,prompt_campaign,external}.json; data/manifests/{prompt,external,remediation,retry}.json; src/tool_calling_lab/{runtime,worker,protocol,evaluation,sandbox,replay,prompt_data,prompt_preflight,prompt_campaign,prompt_analysis,campaign_runner,external,external_worker,demo}.py; scripts/run_prompt.py; tests/test_prompt*.py, tests/test_external.py, tests/test_demo.py; reports/experiments.json; artifacts/manifests/runs.json; artifact resource_usage.json and referenced raw data/weights. Audit planned GPU validation for R5, external evaluation and live-demo entrypoints. Check A ground truth provenance, B score denominators, C source/artifact/budget integrity and no phantom results, D actual execution paths, E scope/claims and heldout use, F classify evidence. Verify frozen inputs, prompts, scorer and budget logic before inference. Do not load models or execute GPU jobs, change any files, stage/commit/push, or contact external services. Return JSON only with overall_verdict PASS/WARN/FAIL, checks A-F each status/evidence/details, blocking_findings, warnings, audited_file_hashes, review_independence same-family, acceptance_status provisional. Identify substantive pre-inference defects if any; do not assume there are any. Trace response will be maintained by parent in canonical audit, not duplicated.",
+      "Additional pre-inference artifact to read directly: /home/mxc/projects/tool-calling-lab/configs/validation_campaign.json. Planned commands are in docs/SERVER_HANDOFF.md, next section will be appended while audit runs. Include validation campaign budget/order/model scope and referenced frozen inputs in audit; no expected conclusion.",
+      "Read updated docs/SERVER_HANDOFF.md section 模型验证执行阶段, docs/PROJECT_PLAN.md section 本地模型验证安排, implement-stage/ASSUMPTIONS.md V rows, configs/validation_campaign.json. Those artifacts are now ready for final audit checks. Please return final JSON with referenced hashes; executor will freeze it in canonical EXPERIMENT_AUDIT.json and preserve historical R4 audit by existing Git commit 7dd2ca1.",
+      "Please finish review now if checks are complete. Return final JSON without duplicating entire historical audit; hash only relevant current execution/config/data manifest files and ledger/index. No need to wait for GPU or local commit; review is pre-inference with immutable file hashes. Canonical audit will reference historical R4 at 7dd2ca1."
     ],
-    "all_three_seed_primary_differences_positive": true,
-    "normal_test_mean_guardrail_pass": true,
-    "normal_test_retry_minus_clean": 0.03125,
-    "normal_test_successes": {
-      "retry": 17,
-      "clean": 14,
-      "historical_r3": 28,
-      "denominator_per_method": 96
-    },
-    "retry_fault_assignments": 72,
-    "retry_actual_exposures": 60,
-    "retry_observed_retries": 60,
-    "retry_successful_recoveries": 34,
-    "claim_scope": "Supports the observed training-configuration comparison for a single explicitly cued error in these synthetic tasks. Not a pure retry causal effect, general recovery claim, or improvement across normal tasks.",
-    "new_independent_test_required": true
-  },
-  "observed_limitations": [
-    {
-      "run_id": "R4-base-legacy-test",
-      "task_id": "retry-test-hours_paid_blocks-002",
-      "finding": "One160-token cap hit, malformed output retained as failure."
-    },
-    {
-      "run_id": "R4-retry_random-train43-recovery_test",
-      "trajectory_line": 1,
-      "finding": "One clean task repeatedly calls get_policy four times and action-limits; retained as other failure."
-    },
-    {
-      "finding": "All12 unexposed fault assignments per adapted method are shipping_holding_charge wrong-tool failures, retained in72-assignment denominator."
-    }
-  ],
-  "audited_hash_scope": "Post-campaign code/result hashes independently reviewed. Preflight-only document hashes remain in74f8355:EXPERIMENT_AUDIT.json; final prose/transcription receives a separate consistency check."
+    "response_location": "本JSON顶层审查字段"
+  }
 }

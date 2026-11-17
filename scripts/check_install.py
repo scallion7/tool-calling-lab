@@ -1,0 +1,65 @@
+"""Build a wheel and verify it in a fresh CPU environment outside the checkout.
+
+Temporary build/install files are removed after validation. Nothing is copied
+to a second report or permanent environment. Use --offline with a warm uv cache.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args()
+    repository = Path(__file__).resolve().parents[1]
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    env.pop("VIRTUAL_ENV", None)
+    env["PYTHONNOUSERSITE"] = "1"
+    network = ["--offline"] if args.offline else []
+    with TemporaryDirectory(prefix="tool-lab-install-") as temporary:
+        work = Path(temporary)
+        subprocess.run(["uv", "build", "--wheel", "--out-dir", str(work / "dist"), *network],
+                       cwd=repository, env=env, check=True)
+        wheels = list((work / "dist").glob("*.whl"))
+        if len(wheels) != 1:
+            raise ValueError("Expected exactly one built wheel")
+        environment = work / "env"
+        subprocess.run(["uv", "venv", "--python", sys.executable, str(environment), *network],
+                       cwd=work, env=env, check=True)
+        python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        subprocess.run(["uv", "pip", "install", "--python", str(python), "--no-deps", str(wheels[0]), *network],
+                       cwd=work, env=env, check=True)
+        smoke = subprocess.run([str(python), "-I", "-m", "tool_calling_lab.cli", "smoke"],
+                               cwd=work, env=env, text=True, capture_output=True, check=True)
+        result = json.loads(smoke.stdout)
+        if result["status"] != "passed" or result["model_inference"]:
+            raise ValueError("Installed-wheel smoke failed")
+        code = """from importlib.resources import files
+import importlib.util
+import tool_calling_lab
+assert importlib.util.find_spec('torch') is None
+assert importlib.util.find_spec('transformers') is None
+page=files('tool_calling_lab').joinpath('static/demo.html').read_text()
+assert '<html' in page.lower()
+print(tool_calling_lab.__file__)
+"""
+        installed = subprocess.run([str(python), "-I", "-c", code], cwd=work, env=env,
+                                   text=True, capture_output=True, check=True)
+        if str(environment) not in installed.stdout:
+            raise ValueError("Import leaked back to source checkout")
+        subprocess.run([str(python), "-I", "-m", "tool_calling_lab.cli", "--help"],
+                       cwd=work, env=env, capture_output=True, check=True)
+        print(json.dumps({"status": "passed", "installed_wheel": wheels[0].name,
+                          "reference_checks": result["checks_passed"], "torch_installed": False,
+                          "static_page_packaged": True, "outside_checkout": True,
+                          "temporary_files_removed_on_exit": True}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

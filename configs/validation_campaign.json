@@ -1,0 +1,114 @@
+{
+  "campaign": "model-validation",
+  "model_config": "configs/model.json",
+  "prompt_campaign": "configs/prompt_campaign.json",
+  "external_manifest": "data/manifests/external.json",
+  "budget_baseline": {
+    "run_count": 192,
+    "gpu_hours": 3.59841977271769,
+    "ledger_prefix_sha256": "c434f4ca741ae41e8bf8047b95a4ca49149b9f023f41c60aa94459fbe6377d6b"
+  },
+  "max_additional_gpu_hours": 2,
+  "max_hours_per_run": 0.25,
+  "planned_new_runs": 58,
+  "planned_new_training_runs": 0,
+  "external_runs": [
+    {
+      "run_id": "EXT-base-legacy-test",
+      "method": "base",
+      "seed": 42,
+      "strategy": "random",
+      "protocol": "legacy",
+      "adapter": null
+    },
+    {
+      "run_id": "EXT-base-native-test",
+      "method": "base",
+      "seed": 42,
+      "strategy": "random",
+      "protocol": "native",
+      "adapter": null
+    },
+    {
+      "run_id": "EXT-r3_random-train42-legacy-test",
+      "method": "r3_random",
+      "seed": 42,
+      "strategy": "random_added",
+      "protocol": "legacy",
+      "adapter": "/home/mxc/artifacts/tool-calling-lab/runs/R3-random_added-train42/adapter"
+    },
+    {
+      "run_id": "EXT-r3_random-train43-legacy-test",
+      "method": "r3_random",
+      "seed": 43,
+      "strategy": "random_added",
+      "protocol": "legacy",
+      "adapter": "/home/mxc/artifacts/tool-calling-lab/runs/R3-random_added-train43/adapter"
+    },
+    {
+      "run_id": "EXT-r3_random-train44-legacy-test",
+      "method": "r3_random",
+      "seed": 44,
+      "strategy": "random_added",
+      "protocol": "legacy",
+      "adapter": "/home/mxc/artifacts/tool-calling-lab/runs/R3-random_added-train44/adapter"
+    },
+    {
+      "run_id": "EXT-r4_retry-train42-legacy-test",
+      "method": "r4_retry",
+      "seed": 42,
+      "strategy": "retry_random",
+      "protocol": "legacy",
+      "adapter": "/home/mxc/artifacts/tool-calling-lab/runs/R4-retry_random-train42/adapter"
+    },
+    {
+      "run_id": "EXT-r4_retry-train43-legacy-test",
+      "method": "r4_retry",
+      "seed": 43,
+      "strategy": "retry_random",
+      "protocol": "legacy",
+      "adapter": "/home/mxc/artifacts/tool-calling-lab/runs/R4-retry_random-train43/adapter"
+    },
+    {
+      "run_id": "EXT-r4_retry-train44-legacy-test",
+      "method": "r4_retry",
+      "seed": 44,
+      "strategy": "retry_random",
+      "protocol": "legacy",
+      "adapter": "/home/mxc/artifacts/tool-calling-lab/runs/R4-retry_random-train44/adapter"
+    }
+  ],
+  "external_prompt_profile": "standard",
+  "external_metric": "strict_static_call_match",
+  "live_demos": [
+    {
+      "run_id": "DEMO-base-native-retry",
+      "scenario": "retry",
+      "protocol": "native",
+      "prompt_profile": "retry_explicit",
+      "adapter": null
+    },
+    {
+      "run_id": "DEMO-r4-retry42-legacy",
+      "scenario": "retry",
+      "protocol": "legacy",
+      "prompt_profile": "standard",
+      "adapter": "/home/mxc/artifacts/tool-calling-lab/runs/R4-retry_random-train42/adapter"
+    }
+  ],
+  "max_live_demo_hours": 0.1,
+  "execution_order": [
+    "prompt_campaign_all48",
+    "external_runs_all8",
+    "live_demos_all2"
+  ],
+  "frozen_inputs": {
+    "configs/model.json": "767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "configs/prompt_campaign.json": "801c0b06ad2a0666d6b168d6a9704f0e633dc3663a618f3a6f901531f6adce05",
+    "configs/external.json": "74429d072b339f77053c1450c3d5a0b45b828f37575d19fe612d4e96790e0b6b",
+    "data/manifests/external.json": "cd8f65bc7abaf067cd8ee931f323bb2d71e902912d3efb01ef09562a9dd01a12",
+    "data/manifests/prompt.json": "b3c7878bbb6e1f7f19a01dd142bcf8cefc1dd8fb587c28bc1fb871dcbaa21c99"
+  },
+  "failure_policy": "Keep failed runs and billed time; stop on an execution error. Do not alter prompts, data or scores based on model results, and do not rerun model failures as infrastructure errors.",
+  "scope": "R5 retains its preregistered comparison and 1.5 GPU-hour bound. External 40-task scalar subset: descriptive static match, not official BFCL or tool-execution success. Demos are fixed public engineering smoke fixtures, not independent tests. All phases share the original cumulative 12 GPU-hour ledger; validation adds at most 2 GPU hours. Live-demo duration is clipped to remaining validation and global budgets before launch."
+}

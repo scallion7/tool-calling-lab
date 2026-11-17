@@ -47,7 +47,8 @@ def execution_source_hashes():
     directory = Path(__file__).parent
     names = ("worker.py", "protocol.py", "evaluation.py", "sandbox.py", "unseen_tools.py",
              "expanded_tools.py", "selection.py", "data.py", "remediation_selection.py", "recovery.py",
-             "retry_selection.py", "retry_campaign.py")
+             "retry_selection.py", "retry_campaign.py", "prompt_campaign.py", "campaign_runner.py",
+             "runtime.py", "external.py", "external_worker.py", "demo.py")
     return {name: sha256(directory / name) for name in names if (directory / name).exists()}
 
 
@@ -58,12 +59,19 @@ def remaining_run_seconds(started_unix, limit_hours, now):
 
 
 def supervise(args):
+    from .protocol import prompt_profile_metadata
+    profile = prompt_profile_metadata(getattr(args, "prompt_profile", "standard"))
     if not math.isfinite(args.hours) or args.hours <= 0:
         raise ValueError("hours must be positive and finite")
     if args.limit_tasks is not None and args.limit_tasks <= 0:
         raise ValueError("limit-tasks must be positive")
-    if args.kind != "eval" and args.protocol != "legacy":
+    if args.kind not in {"eval", "external_eval"} and args.protocol != "legacy":
         raise ValueError("Protocol variants are evaluation-only; training remains legacy")
+    if args.kind != "eval" and profile["prompt_profile"] != "standard":
+        raise ValueError("Prompt profiles are evaluation-only; training remains standard")
+    if args.kind == "external_eval" and (args.protocol not in {"legacy", "native"}
+                                         or args.split != "test" or args.limit_tasks is not None):
+        raise ValueError("External evaluations require the complete test subset and legacy/native protocol")
     budget = json.loads(Path(args.budget).read_text())
     campaign_path = getattr(args, "campaign", None)
     campaign = json.loads(Path(campaign_path).read_text()) if campaign_path else None
@@ -111,6 +119,7 @@ def supervise(args):
                   "adapter": args.adapter, "dev_errors": args.dev_errors, "pool_errors": args.pool_errors,
                   "artifact_root": str(root), "run_dir": str(run_dir), "gpu_uuid": budget["gpu_uuid"],
                   "limit_tasks": args.limit_tasks, "protocol": args.protocol, "started_unix": time.time()}
+        record.update(profile)
         record["selection_seed"] = (args.selection_seed if args.selection_seed is not None
                                     else json.loads(Path(args.config).read_text())["seed"])
         if campaign:

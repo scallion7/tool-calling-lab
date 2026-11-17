@@ -216,3 +216,45 @@ R4预运行独立审计完成（GPT-6-Astra ultra，same-family/provisional）�
 独立文档见证原样重跑当前R4入口，退出0，39行reuse、0新运行；192项账本、experiments.json和runs.json三文件字节不变。收尾查询GPU1为15MiB、0%、无计算进程，未操作GPU0外部任务。完整结果审查状态见根目录唯一EXPERIMENT_AUDIT.json。170条真实人审仍pending，当前R4测试已用于分析；下一轮需新的独立任务，并优先正常能力保持、计算/严格输出与强提示词重试基线，详见PROJECT_PLAN。
 
 完成后独立审计总体WARN，无未解决完整性缺陷；A/E为WARN，B/C/D/F为PASS，same-family/provisional。192运行/849索引文件全部验证，原675文件未变；468项执行源码、273项元数据、663项冻结提交文件检查及135个新输出哈希一致。审查者不用项目bootstrap helper另重算全部24个比较区间，确认唯一主比较及预定success_assessment=true；重放2444个动作、1213次工具调用及返回一致。原有结果行和诊断行不变，通用failure_analysis按实际从129增至162评测，不能把推理前“全部11个旧顶层内容不变”套用于完成后的报告。最终表述保留正常任务退化及全部未暴露分配。
+
+## R5本地开发与CPU验证（尚未运行模型）
+
+从干净main `7dd2ca100f4816565c42af3c67a5fcb8e055dbb4`接续。用户改为“继续推进开发，先不要提交github”，本阶段不创建Git提交或推送，全部改动保留工作区。累计账本192项completed、3.59841977271769 GPU小时，余额8.40158022728231；本轮未预留或消耗GPU，外部费用0。重新查询GPU1 UUID与预算一致，为15MiB、0%；GPU0为外部llama-server，不操作。依赖锁与模型配置未变。
+
+实现standard/retry_explicit两个独立于工具协议的提示词profile。standard维持历史行为；retry_explicit仅追加实际收到明确retryable错误后跨轮同参数重试的规则，没有自动重试执行器、输出修复或新计算规则。监督器、worker和重放保存并核对profile名称、版本、规则SHA；非标准profile不能用于训练。对应48eval/0train配置、历史权重校验、完整矩阵判定、token成本与故障分母分析均已实现，主比较及限制在PROJECT_PLAN和configs/prompt_campaign.json，不在本日志另复制整套运行矩阵。
+
+生成评测专用128题（32dev、48正常test、48恢复test），18组、40对clean/fault，无训练集。完整数据在原artifact根目录下data/prompt-suite-v1，唯一清单data/manifests/prompt.json；128条参考轨迹成功且满足4动作上限，恢复测试覆盖六种已知只读工具。与1864道历史任务做有限ID、请求、归一化文本和声明骨架筛查。新增36条pending引用，原170条审核记录逐项不变，现206条全部pending。数据质量报告覆盖1992题，仍为320条历史warning，未发现新增机器标记；这不代表人工通过。
+
+工程交叉复核发现dev的order_policy_remaining复用首轮已签收订单剩余期限公式，不能把所有128题称为新业务组合。已在首次模型推理前收窄源码、清单、README及计划表述；仅修正范围元数据及生成器校验，三个原始数据文件字节未改。36条R5待审引用同步绑定更新后的清单哈希，原170条记录未动；生成器的禁止覆盖检查保留，不提供绕过开关。此修正不是按模型成绩修改数据或判据。
+
+完整`uv run --frozen --offline pytest -q`退出0，400项通过。真实缓存Qwen2TokenizerFast离线预检固定revision：legacy/native各两个profile、每种322个参考生成前缀；最长输入分别630/750/1020/1140，全部满足2048上下文与160生成余量。每种显式提示在这批固定参考路径上累计多38640输入token（322×120），这是参考路径成本，不是尚未执行模型的实测消耗。实际模型历史仍需worker逐轮执行上下文检查。
+
+交叉复核为same-family/provisional工程检查，不是独立正式实验审计。非数据实现者按状态与规则另重算128个oracle，均一致；六个历史适配器42个索引文件的大小及SHA与7dd2ca1一致。非提示词实现者比较当前全部1992道任务四种协议的7968项standard消息/模板输出，均与HEAD旧实现一致；training_examples AST未变。开发集公式复用的范围问题修正后复核通过，没有其他已发现的阻断缺陷。
+
+服务器交接中的五条命令由另一执行者原样运行，退出码均0：build-prompt-data、audit-data、review-queue、check-prompt-inputs、run_prompt.py --dry-run。其本人参与数据实现，因此只作为命令见证。九个规范文件/原始文件在执行前后字节一致，证明重建与预检未产生副本或重写旧数据。dry-run确认48eval、0train、6历史适配器、每划分16配置。
+
+reports/experiments.json仅追加prompt_comparison：完成0/48、success_assessment=incomplete、supported=null，没有把缺失成绩写成0。原12个顶层内容逐项不变，artifacts/manifests/runs.json字节未变。唯一resource_usage.json的SHA仍为95cc988390e3b13c5ccd3bb71b820e8ed8d219e947167d2ec41ee1f07995f74d。EXPERIMENT_AUDIT.json继续保留R4已完成审计及其冻结提交范围，不冒充R5的效果审查。正式模型入口尚未执行，现有干净Git来源门槛未绕过；之后具备来源冻结条件时再安排推理前审查与GPU1评测。
+
+## 简历展示工程交付（无新增模型运行）
+
+按用户“完成所有可以开发的内容”继续本地开发，保留已有R5修改，不创建Git提交或推送。交付范围及逐级验证见implement-stage/SPEC.md和BUILD_NOTE.md；真实人审暂不能进行，206条引用仍pending，自动校验没有改写审核状态。
+
+新增本机只读交互页面，区分CPU参考执行、已保存模型轨迹和由CLI监督器启动的现场推理。界面读取规范报告与六条历史同题轨迹，展示成功恢复、重试后计算错误、严格格式失败，保留完整结果中的正常任务退化。原始输出、返回、token/耗时和来源可追溯；只读post-tool诊断不修改历史最早错误标签或成绩。现场CLI已连接原来源/预算门禁，但本阶段未运行模型。
+
+接入固定官方BFCL提交的simple_python标量子集，原始数据及许可只存artifact目录，选择和排除记录见data/manifests/external.json。400源题、326支持、40入选、74排除、286支持未选；选择不按模型成绩。静态工具名/参数匹配与沙箱执行及官方BFCL成绩分开。真实离线tokenizer验证全部40题输入余量；构造参考预测的检查器验证不计模型成绩。受监督external_eval worker、完整覆盖评分、成本记录和汇总入口已实现，实际external_eval为0项。collect只给原报告追加external_comparison，已有13个顶层内容不变，原运行索引字节未改。
+
+提取共用活动运行循环，新增27项独立参考冒烟、wheel安装验证及手动自托管CPU CI配置。完整452项回归在原环境通过后，又在按README安装的全新无torch/transformers CPU环境中全部通过；独立安装检查在仓库外执行CLI与打包页面，临时产物随验证清理。浏览器检查通过3种参考场景、3组历史对照和390px布局，无页面JavaScript错误；修复了CSS导致历史模式参考控件未隐藏的问题。未执行远端CI，没有将本地检查写成GitHub工作流结果。
+
+工程假设审查第1轮发现外部integer schema将10.0判为错误，与已有数值等价规则不一致；在首次外部模型评测前修正，保持布尔、字符串和非整数浮点拒绝，数据与40题选择未变。第2轮结果no_findings，规范结果只保留implement-stage/SILENT_ASSUMPTION_SWEEP.json；它是fresh-context、same-family/provisional工程复核，不是新增模型效果审计，R4的EXPERIMENT_AUDIT.json字节未改。
+
+只读见证确认192项completed、3.59841977271769 GPU小时及849个历史产物大小/SHA全部保持，18个历史原始数据文件校验通过；离线external-fetch成功且相关7个文件字节不变。既有非数据kernel-witness的清单哈希仍是旧引用，未篡改原记录，不据此宣称全部运行的清单绑定都一致。收尾GPU1 UUID与预算一致，但当次已有外部python进程、约929MiB/24%占用，未操作该进程。R5仍0/48、外部模型与现场模型均未验证；累计额度未预留或消耗，外部费用0。
+
+## 模型验证启动准备
+
+用户随后要求使用服务器GPU和本地模型验证。为满足现有监督器的干净来源门槛，建立本地Git提交；不推送GitHub，也不放宽GPU占用检查。唯一configs/validation_campaign.json预定48项R5、8项外部完整子集、2项固定现场demo，0训练；原数据/提示词/阈值不变，新增最多2GPU小时且沿用原总12小时和R5增量1.5小时。具体顺序和命令维护在SERVER_HANDOFF，不另复制整套矩阵。
+
+环境与权重只读见证完成：Python3.11.18、torch2.8.0+cu126、transformers4.57.6、peft0.18.0、accelerate1.12.0与原锁及环境记录一致；模型固定revision的3,087,467,144字节权重SHA与缓存blob一致，六个历史适配器及原849个索引产物均核验通过。离线执行check-prompt-inputs、run_prompt.py --dry-run、external-fetch全部退出0，21个监控文件字节不变；没有重建环境、重新下载权重或调用模型。
+
+推理前审查由fresh-context GPT-6-Astra ultra完成，same-family/provisional，总体WARN，未发现未解决的推理前完整性缺陷。独立重算128个oracle、512项隐藏信息不进入初始提示词的检查、40个省略重试负例及外部两协议80个参考评分；真实离线分词也全部保留生成余量。审查正文更新至唯一EXPERIMENT_AUDIT.json，原R4完成审计引用`7dd2ca1:EXPERIMENT_AUDIT.json`，不留额外副本。该审查不认证GPU可用性或尚未执行的模型效果。
+
+准备期间GPU1 UUID与预算一致，但VLLM进程占用约23295MiB、空闲约841MiB，未满足原门禁；GPU0亦被其他项目占用。不停止其他进程，不调用共享服务替换冻结模型。当前本项目没有新增运行、没有预算预留，仍为192项completed、3.59841977271769GPU小时；待GPU1空闲才进入实际推理。

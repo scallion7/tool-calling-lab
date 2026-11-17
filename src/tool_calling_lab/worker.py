@@ -8,7 +8,8 @@ from .data import reference_actions
 from .evaluation import EVALUATOR_VERSION, evaluate, evaluator_version, summarize
 from .io import read_jsonl, sha256, write_json, write_jsonl
 from .protocol import (PROTOCOL_VERSION, MULTI_PROTOCOL_VERSION, initial_messages, training_examples,
-                       chat_template_kwargs, execute_model_turn, apply_generation_failure)
+                       chat_template_kwargs, execute_model_turn, apply_generation_failure,
+                       prompt_profile_metadata)
 from .sandbox import Sandbox
 from .selection import choose, error_weights
 
@@ -40,11 +41,15 @@ def eval_model(record, config, model, tokenizer):
         tasks = tasks[:record["limit_tasks"]]
     model.eval()
     protocol = record.get("protocol", "legacy")
+    prompt_meta = prompt_profile_metadata(record.get("prompt_profile", "standard"))
+    for key, value in prompt_meta.items():
+        if key in record and record[key] != value:
+            raise ValueError("Run prompt-profile metadata differs from the active instructions")
     results, latencies = [], []
     path = Path(record["run_dir"]) / "trajectories.jsonl"
     with path.open("w") as out:
         for task in tasks:
-            messages = initial_messages(task, protocol)
+            messages = initial_messages(task, protocol, prompt_meta["prompt_profile"])
             env = Sandbox(task["state"], task["tools"])
             actions, raw_outputs, token_counts, action_turns, generated_token_ids = [], [], [], [], []
             started = time.perf_counter()
@@ -76,7 +81,8 @@ def eval_model(record, config, model, tokenizer):
                 evaluate(task, actions, config["max_actions"], action_turns=action_turns), actions)
             result.update(actions=actions, raw_outputs=raw_outputs, token_counts=token_counts,
                           generated_token_ids=generated_token_ids,
-                          protocol=protocol, action_turns=action_turns, latency_seconds=duration)
+                          protocol=protocol, action_turns=action_turns, latency_seconds=duration,
+                          **prompt_meta)
             out.write(json.dumps(result, ensure_ascii=False)+"\n"); out.flush()
             results.append(result); latencies.append(duration)
             if len(results) % 12 == 0:
@@ -87,7 +93,8 @@ def eval_model(record, config, model, tokenizer):
                  total_input_tokens=sum(t["input_tokens"] for r in results for t in r["token_counts"]),
                  total_generated_tokens=sum(t["generated_tokens"] for r in results for t in r["token_counts"]),
                  mean_latency_seconds=sum(latencies)/len(latencies) if latencies else None,
-                 trajectories_sha256=sha256(path), evidence_level="exploratory_automatic_data_single_seed")
+                 trajectories_sha256=sha256(path), evidence_level="exploratory_automatic_data_single_seed",
+                 **prompt_meta)
     write_json(Path(record["run_dir"])/"metrics.json", stats)
 
 
@@ -147,6 +154,8 @@ def prepare_bundles(record, config, tokenizer):
 
 
 def train_model(record, config, model, tokenizer, probe=False):
+    if record.get("prompt_profile", "standard") != "standard":
+        raise ValueError("Prompt-profile interventions are evaluation-only")
     import random
     import torch
     from peft import LoraConfig, get_peft_model, PeftModel
@@ -233,8 +242,13 @@ def main():
         write_json(Path(record["run_dir"])/"metrics.json", {"kernel_witness": True, "shape": list(y.shape)})
         return
     model, tokenizer = load_model(config, record["adapter"])
-    if record["kind"] == "eval": eval_model(record, config, model, tokenizer)
-    else: train_model(record, config, model, tokenizer, probe=record["kind"] == "probe")
+    if record["kind"] == "eval":
+        eval_model(record, config, model, tokenizer)
+    elif record["kind"] == "external_eval":
+        from .external_worker import eval_external
+        eval_external(record, config, model, tokenizer)
+    else:
+        train_model(record, config, model, tokenizer, probe=record["kind"] == "probe")
 
 
 if __name__ == "__main__":

@@ -12653,6 +12653,1641 @@
       "Post-tool diagnostics use observed model trajectories, not a causal arithmetic intervention or repaired output score."
     ]
   },
+  "prompt_comparison": {
+    "specification": "configs/prompt_campaign.json",
+    "manifest": "data/manifests/prompt.json",
+    "planned_runs": 48,
+    "completed_runs": 0,
+    "complete": false,
+    "planned_new_training_runs": 0,
+    "completed_new_training_runs": 0,
+    "planned_evaluation_runs": 48,
+    "completed_evaluation_runs": 0,
+    "missing_or_incomplete_runs": [
+      {
+        "run_id": "R5-base-legacy-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-legacy-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-native-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-native-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train42-legacy-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train42-legacy-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train43-legacy-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train43-legacy-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train44-legacy-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train44-legacy-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train42-legacy-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train42-legacy-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train43-legacy-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train43-legacy-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train44-legacy-standard-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train44-legacy-retry_explicit-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-legacy-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-legacy-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-native-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-native-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train42-legacy-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train42-legacy-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train43-legacy-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train43-legacy-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train44-legacy-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train44-legacy-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train42-legacy-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train42-legacy-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train43-legacy-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train43-legacy-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train44-legacy-standard-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train44-legacy-retry_explicit-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-legacy-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-legacy-retry_explicit-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-native-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-base-native-retry_explicit-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train42-legacy-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train42-legacy-retry_explicit-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train43-legacy-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train43-legacy-retry_explicit-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train44-legacy-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r3_random-train44-legacy-retry_explicit-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train42-legacy-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train42-legacy-retry_explicit-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train43-legacy-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train43-legacy-retry_explicit-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train44-legacy-standard-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R5-r4_retry-train44-legacy-retry_explicit-recovery_test",
+        "status": "not_started"
+      }
+    ],
+    "systems": [
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "prompt_profile": "standard",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "prompt_profile": "standard",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "prompt_profile": "standard",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "prompt_profile": "retry_explicit",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "prompt_profile": "retry_explicit",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "prompt_profile": "retry_explicit",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "prompt_profile": "standard",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "dev",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "prompt_profile": "retry_explicit",
+        "split": "recovery_test",
+        "complete": false,
+        "seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "tasks_per_seed": null,
+        "successes": [],
+        "mean_success_rate": null,
+        "training_seed_sd": null,
+        "by_condition": {
+          "clean": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          },
+          "fault": {
+            "complete": false,
+            "seeds": [],
+            "missing_seeds": [
+              42,
+              43,
+              44
+            ],
+            "tasks_per_seed": null,
+            "successes": [],
+            "mean_success_rate": null,
+            "training_seed_sd": null
+          }
+        }
+      }
+    ],
+    "paired_comparisons": [
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "contrast": "retry_explicit-standard",
+        "split": "test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "base",
+        "protocol": "native",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42
+        ],
+        "complete": false,
+        "primary": true,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r3_random",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "dev",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "all",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "clean",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "method": "r4_retry",
+        "protocol": "legacy",
+        "contrast": "retry_explicit-standard",
+        "split": "recovery_test",
+        "condition": "fault",
+        "metric": "task_success_rate",
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "complete": false,
+        "primary": false,
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      }
+    ],
+    "success_assessment": {
+      "status": "incomplete",
+      "supported": null,
+      "complete_matrix_required": true,
+      "rule": {
+        "conditional_group_interval_lower_gt": 0,
+        "max_normal_test_drop_percentage_points": 5
+      },
+      "primary_interval_pass": null,
+      "normal_test_guardrail_pass": null
+    },
+    "historical_training": [],
+    "inference_costs": [],
+    "post_tool_diagnostics": [],
+    "controlled_recovery": {
+      "runs": [],
+      "paired_fault_minus_clean": [],
+      "denominators": {
+        "primary": "Success / all fault-assigned tasks, including failures without injected exposure; base native retry_explicit-standard only.",
+        "recovery_given_exposure": "Successful observed later-turn recovery / actually exposed tasks; zero exposure is null.",
+        "mixed": "Combined clean/fault success is not a recovery rate."
+      }
+    },
+    "limitations": [
+      "Synthetic data remain pending actual human review; finite template checks do not prove semantic independence.",
+      "Base uses fixed greedy decoding, not three trained replicas; adapter effects are conditional on three historical training seeds.",
+      "Within-model, within-protocol prompt contrasts only. Secondary comparisons do not isolate a training effect or claim multiple-testing significance.",
+      "Task-group intervals condition on these fixed models and tasks; no uncertainty estimate over prompt designs.",
+      "Known read-only schemas and one explicitly hinted transient error do not establish general fault recovery.",
+      "Explicit instructions increase prompt length; actual input and generated token costs are reported separately, without an equal-compute claim."
+    ]
+  },
+  "external_comparison": {
+    "metric": "strict_static_call_match",
+    "metric_version": "strict-static-call-v1",
+    "completed_runs": 0,
+    "runs": [],
+    "scope": "External scalar-parameter static calls, kept separate from sandbox task execution and official BFCL scores."
+  },
   "failure_analysis": {
     "classification_version": "failure-diagnostics-v1",
     "tool_diagnostics_version": "call-diagnostics-v1",

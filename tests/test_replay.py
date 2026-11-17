@@ -5,7 +5,7 @@ import pytest
 from tool_calling_lab.data import generate, reference_actions
 from tool_calling_lab.evaluation import evaluate, ORDERED_EVALUATOR_VERSION
 from tool_calling_lab.io import read_jsonl, sha256, write_json, write_jsonl
-from tool_calling_lab.protocol import encode_json, parse_model_action
+from tool_calling_lab.protocol import encode_json, parse_model_action, prompt_profile_metadata
 from tool_calling_lab.replay import replay, validate_raw_actions
 
 
@@ -137,3 +137,52 @@ def test_replay_does_not_refresh_a_previously_tampered_output_hash(tmp_path, mon
     with pytest.raises(ValueError, match="Recorded output checksum mismatch: metrics.json"):
         replay(run_dir)
     assert before == {path.name: path.read_bytes() for path in run_dir.iterdir()}
+
+
+def _add_prompt_evidence(run_dir, row, record):
+    metadata = prompt_profile_metadata("retry_explicit")
+    record.update(metadata)
+    row.update(metadata)
+    write_json(run_dir / "run.json", record)
+    write_jsonl(run_dir / "trajectories.jsonl", [row])
+    metrics = json.loads((run_dir / "metrics.json").read_text())
+    metrics.update(metadata, trajectories_sha256=sha256(run_dir / "trajectories.jsonl"))
+    write_json(run_dir / "metrics.json", metrics)
+    return metadata
+
+
+def test_replay_preserves_prompt_profile_evidence(tmp_path, monkeypatch):
+    run_dir, row, record = make_run(tmp_path, monkeypatch)
+    metadata = _add_prompt_evidence(run_dir, row, record)
+    metrics = replay(run_dir)
+    updated = read_jsonl(run_dir / "trajectories.jsonl")[0]
+    for key, value in metadata.items():
+        assert metrics[key] == updated[key] == value
+
+
+@pytest.mark.parametrize("location,key,value", [
+    ("run.json", "prompt_profile", "unknown"),
+    ("run.json", "prompt_profile_sha256", "changed"),
+    ("metrics.json", "prompt_profile_version", "different"),
+    ("trajectories.jsonl", "prompt_profile", "standard"),
+    ("trajectories.jsonl", "prompt_profile_sha256", None),
+])
+def test_replay_rejects_changed_or_incomplete_prompt_evidence_before_writing(
+        tmp_path, monkeypatch, location, key, value):
+    run_dir, row, record = make_run(tmp_path, monkeypatch)
+    _add_prompt_evidence(run_dir, row, record)
+    path = run_dir / location
+    data = json.loads(path.read_text())
+    if value is None:
+        del data[key]
+    else:
+        data[key] = value
+    write_json(path, data) if location != "trajectories.jsonl" else write_jsonl(path, [data])
+    if location == "trajectories.jsonl":
+        metrics = json.loads((run_dir / "metrics.json").read_text())
+        metrics["trajectories_sha256"] = sha256(path)
+        write_json(run_dir / "metrics.json", metrics)
+    before = {p.name: p.read_bytes() for p in run_dir.iterdir()}
+    with pytest.raises(ValueError, match="[Pp]rompt"):
+        replay(run_dir)
+    assert before == {p.name: p.read_bytes() for p in run_dir.iterdir()}

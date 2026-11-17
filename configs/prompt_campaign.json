@@ -1,0 +1,84 @@
+{
+  "campaign": "prompt-retry-v1",
+  "model_config": "configs/model.json",
+  "evaluation_manifest": "data/manifests/prompt.json",
+  "historical_training_manifests": {
+    "r3_random": "data/manifests/remediation.json",
+    "r4_retry": "data/manifests/retry.json"
+  },
+  "historical_checkpoint_commit": "7dd2ca100f4816565c42af3c67a5fcb8e055dbb4",
+  "methods": [
+    "base",
+    "r3_random",
+    "r4_retry"
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection_seed": 42,
+  "profiles": [
+    "standard",
+    "retry_explicit"
+  ],
+  "base_protocols": [
+    "legacy",
+    "native"
+  ],
+  "adapter_protocol": "legacy",
+  "splits": [
+    "dev",
+    "test",
+    "recovery_test"
+  ],
+  "planned_new_runs": 48,
+  "planned_new_training_runs": 0,
+  "planned_evaluation_runs": 48,
+  "max_additional_gpu_hours": 1.5,
+  "max_hours_per_run": 0.25,
+  "budget_baseline": {
+    "run_count": 192,
+    "gpu_hours": 3.59841977271769,
+    "ledger_prefix_sha256": "c434f4ca741ae41e8bf8047b95a4ca49149b9f023f41c60aa94459fbe6377d6b"
+  },
+  "frozen_inputs": {
+    "configs/model.json": "767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "data/manifests/remediation.json": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
+    "data/manifests/retry.json": "2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
+    "data/manifests/prompt.json": "b3c7878bbb6e1f7f19a01dd142bcf8cefc1dd8fb587c28bc1fb871dcbaa21c99"
+  },
+  "prompt_profiles": {
+    "standard": {
+      "prompt_profile": "standard",
+      "prompt_profile_version": "tool-prompt-profiles-v1",
+      "prompt_profile_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retry_explicit": {
+      "prompt_profile": "retry_explicit",
+      "prompt_profile_version": "tool-prompt-profiles-v1",
+      "prompt_profile_sha256": "085015a413622323d0130e8e1bfbca6a84becc7097f307855c65a21f19c2eddd"
+    }
+  },
+  "primary_comparison": {
+    "method": "base",
+    "protocol": "native",
+    "left": "standard",
+    "right": "retry_explicit",
+    "split": "recovery_test",
+    "condition": "fault",
+    "metric": "task_success_rate"
+  },
+  "success_rule": {
+    "conditional_group_interval_lower_gt": 0,
+    "max_normal_test_drop_percentage_points": 5
+  },
+  "decoding": {
+    "sampling": false,
+    "max_actions": 4,
+    "max_new_tokens": 160,
+    "max_length": 2048
+  },
+  "test_policy": "Freeze new evaluation data and both task-independent prompts before model inference. Execute all dev, then all normal test, then all recovery test. No test-informed prompt revision, automatic retry, output repair or selective rerun. Complete all48 runs before success assessment.",
+  "interpretation": "Within-model and within-protocol prompt contrasts only. Base greedy decoding uses one evaluation seed; adapted models use three existing training seeds. Secondary adapter effects and legacy effect are descriptive. All fault assignments remain in the primary denominator; conditional recovery excludes zero-exposure rates with null. More input tokens from explicit instructions and changed trajectory length are reported, not equal-compute claims. Known read-only tools, one explicitly signaled transient error and synthetic pending-human-review tasks do not establish general recovery."
+}

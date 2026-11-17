@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 import re
@@ -8,6 +9,26 @@ from .sandbox import Sandbox
 PROTOCOLS = ("legacy", "explicit_json", "native", "native_multi")
 PROTOCOL_VERSION = "tool-protocols-v1"
 MULTI_PROTOCOL_VERSION = "tool-protocols-v2-multi"
+PROMPT_PROFILES = ("standard", "retry_explicit")
+PROMPT_PROFILE_VERSION = "tool-prompt-profiles-v1"
+
+# A separate intervention from the call serialization protocol. No task state,
+# expected answer, or example is used to construct these instructions.
+RETRY_RULES = '''
+工具错误后的处理规则：
+只有实际收到的工具返回同时明确包含 error、retryable=true 和 retry_same_arguments=true 时，才重试。
+此时不要把错误当作业务结果或最终答案，也不要更换工具或猜测新参数；在下一生成轮使用同一工具和完全相同的参数调用一次，然后等待真实工具返回。
+收到成功返回后继续完成原任务，不要再次重复已成功的调用。其他错误不按此规则盲目重试。
+每个工具调用和最终答复都计入同一个任务动作上限；重试没有额外动作额度。'''
+
+
+def prompt_profile_metadata(prompt_profile="standard"):
+    if prompt_profile not in PROMPT_PROFILES:
+        raise ValueError(f"Unknown prompt profile: {prompt_profile}")
+    rules = RETRY_RULES if prompt_profile == "retry_explicit" else ""
+    return {"prompt_profile": prompt_profile,
+            "prompt_profile_version": PROMPT_PROFILE_VERSION,
+            "prompt_profile_sha256": hashlib.sha256(rules.encode("utf-8")).hexdigest()}
 
 SYSTEM = '''你是电商工具助手。每次只输出一个 JSON 对象，不要 Markdown，不要解释。
 允许动作：{"type":"call","tool":"工具名","arguments":{"参数名":"参数值"}}；
@@ -53,8 +74,9 @@ def _check_protocol(protocol):
         raise ValueError(f"Unknown protocol: {protocol}")
 
 
-def initial_messages(task, protocol="legacy"):
+def initial_messages(task, protocol="legacy", prompt_profile="standard"):
     _check_protocol(protocol)
+    prompt_profile_metadata(prompt_profile)
     if protocol == "native_multi":
         system = NATIVE_MULTI_SYSTEM + MULTI_RULES
     elif protocol == "native":
@@ -64,6 +86,8 @@ def initial_messages(task, protocol="legacy"):
         if protocol == "explicit_json":
             system += EXPLICIT_RULES
         system += "\n可用工具：" + encode_json(list(task["tools"].values()))
+    if prompt_profile == "retry_explicit":
+        system += RETRY_RULES
     return [{"role": "system", "content": system},
             {"role": "user", "content": task["user"]}]
 

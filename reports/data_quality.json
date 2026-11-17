@@ -20,6 +20,26 @@
       }
     },
     {
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/prompt.json",
+      "manifest_sha256": "b3c7878bbb6e1f7f19a01dd142bcf8cefc1dd8fb587c28bc1fb871dcbaa21c99",
+      "version": "prompt-suite-v1",
+      "tasks": 128,
+      "files": {
+        "dev": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/dev.jsonl",
+          "sha256": "27c64a37ffe413272e945f6609c8bbd86d4e71e5abd88960195a863aebd18900"
+        },
+        "test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/test.jsonl",
+          "sha256": "194b9c14aabb7b553f53356f82622fb8bb354b36b0c8a813bb5524551ffba665"
+        },
+        "recovery_test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/recovery_test.jsonl",
+          "sha256": "50e079cfcd6fe2063f501fde7cc35b45714026a40e4f457d2f13a7858b6be66c"
+        }
+      }
+    },
+    {
       "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/remediation.json",
       "manifest_sha256": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
       "version": "remediation-suite-v1",
@@ -116,9 +136,9 @@
       }
     }
   ],
-  "tasks_checked": 1864,
-  "explicit_output_contract_tasks": 1000,
-  "valid_recovery_request_pairs": 244,
+  "tasks_checked": 1992,
+  "explicit_output_contract_tasks": 1128,
+  "valid_recovery_request_pairs": 284,
   "finding_counts": {
     "warning": 320
   },
@@ -3455,10 +3475,10 @@
     "No automated finding sets human approval or authenticates reviewer identity."
   ],
   "review_queue": {
-    "tasks": 170,
-    "manifests": 3,
+    "tasks": 206,
+    "manifests": 4,
     "status_counts": {
-      "pending": 170
+      "pending": 206
     },
     "human_review_complete": false,
     "scope": "Reference and annotation validation only; reviewer identity and judgment are not authenticated."

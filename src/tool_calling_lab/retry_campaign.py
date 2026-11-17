@@ -3,7 +3,6 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 from .evaluation import evaluator_version
 from .io import read_jsonl, sha256
@@ -141,18 +140,7 @@ def main():
                           "adapters": len(models), "remaining_campaign_gpu_hours": remaining,
                           "run_order": [r["run_id"] for r in runs]}, indent=2))
         return
-    for run in runs:
-        directory = root / "runs" / run["run_id"]
-        if directory.exists():
-            verify_completed(directory, run, spec)
-            print("reuse", run["run_id"], flush=True)
-            continue
-        command = [sys.executable, "-m", "tool_calling_lab.cli", "run", "--config", spec["model_config"],
-                   "--campaign", str(SPEC_PATH), "--hours", str(spec["max_hours_per_run"])]
-        for key in ("run_id", "kind", "protocol", "split", "selection_seed", "seed", "strategy", "manifest"):
-            command += ["--" + key.replace("_", "-"), str(run[key])]
-        if run["adapter"]:
-            command += ["--adapter", run["adapter"]]
-        subprocess.run(command, check=True)
+    from .campaign_runner import run_plan
+    run_plan(runs, spec, SPEC_PATH, root, verify_completed)
     from .reporting import collect
     collect(root)

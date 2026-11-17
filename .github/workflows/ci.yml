@@ -1,0 +1,33 @@
+name: CPU validation
+
+# Runs only on an explicitly configured self-hosted runner: no hosted billing
+# and no automatic execution of untrusted pull-request code on the server.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 15
+    env:
+      UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/tool-lab-ci-env
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: "0.13.8"
+          python-version: "3.11"
+          enable-cache: false
+      - name: Install CPU test dependencies
+        run: uv sync --locked --no-default-groups --group dev
+      - name: Run the test suite
+        run: uv run --no-sync pytest -q
+      - name: Portable reference smoke
+        run: uv run --no-sync tool-lab smoke
+      - name: Build and validate isolated wheel install
+        run: uv run --no-sync python scripts/check_install.py

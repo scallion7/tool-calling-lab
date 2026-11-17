@@ -7,6 +7,35 @@ from .io import write_json
 def main():
     parser = argparse.ArgumentParser(description="Tool-calling lab")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("smoke", help="Portable CPU reference checks; no model inference")
+    demo = commands.add_parser("demo", help="Reference execution, saved real outputs, or supervised live inference")
+    demo.add_argument("--mode", choices=["reference", "saved", "live"], default="reference")
+    demo.add_argument("--scenario", choices=["lookup", "dependency", "retry"], default="retry")
+    demo.add_argument("--variant", choices=["reference", "omit_retry", "wrong_answer"], default="reference")
+    demo.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    demo.add_argument("--run-id")
+    demo.add_argument("--task-id")
+    demo.add_argument("--budget", default="configs/budget.json")
+    demo.add_argument("--config", default="configs/model.json")
+    demo.add_argument("--protocol", choices=["legacy", "native"], default="native")
+    demo.add_argument("--prompt-profile", choices=["standard", "retry_explicit"], default="standard")
+    demo.add_argument("--adapter")
+    demo.add_argument("--hours", type=float, default=.1)
+    serve = commands.add_parser("serve-demo", help="Loopback-only read-only evidence viewer; never starts a model")
+    serve.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    serve.add_argument("--report", default="reports/experiments.json")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8765)
+    external = commands.add_parser("external-fetch", help="Verify public benchmark cache; downloading is opt-in")
+    external.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    external.add_argument("--manifest", default="data/manifests/external.json")
+    external.add_argument("--config", default="configs/external.json")
+    external.add_argument("--download", action="store_true")
+    score = commands.add_parser("external-score", help="Strict static call matching, not tool execution or official BFCL score")
+    score.add_argument("--manifest", default="data/manifests/external.json")
+    score.add_argument("--predictions", required=True)
+    score.add_argument("--protocol", choices=["legacy", "native"], default="native")
+    score.add_argument("--output")
     inspect = commands.add_parser("inspect")
     inspect.add_argument("--output", default="reports/environment.json")
     data = commands.add_parser("build-data")
@@ -24,13 +53,20 @@ def main():
     retry = commands.add_parser("build-retry-data")
     retry.add_argument("--root", default="~/artifacts/tool-calling-lab")
     retry.add_argument("--manifest", default="data/manifests/retry.json")
+    prompt = commands.add_parser("build-prompt-data")
+    prompt.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    prompt.add_argument("--manifest", default="data/manifests/prompt.json")
+    prompt_check = commands.add_parser("check-prompt-inputs", help="CPU-only reference and cached tokenizer preflight")
+    prompt_check.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    prompt_check.add_argument("--manifest", default="data/manifests/prompt.json")
+    prompt_check.add_argument("--config", default="configs/model.json")
     review = commands.add_parser("review-task")
     review.add_argument("--manifest", default="data/manifests/research.json")
     review.add_argument("--task-id", required=True)
     quality = commands.add_parser("audit-data")
     quality.add_argument("--manifests", nargs="+", default=["data/manifests/synthetic.json", "data/manifests/holdout.json",
                                                            "data/manifests/research.json", "data/manifests/remediation.json",
-                                                           "data/manifests/retry.json"])
+                                                           "data/manifests/retry.json", "data/manifests/prompt.json"])
     quality.add_argument("--queue", default="data/review_queue.json")
     quality.add_argument("--output", default="reports/data_quality.json")
     queue = commands.add_parser("review-queue")
@@ -50,7 +86,7 @@ def main():
     case.add_argument("--task-id", required=True)
     run = commands.add_parser("run")
     run.add_argument("--run-id", required=True)
-    run.add_argument("--kind", choices=["witness", "probe", "eval", "train"], required=True)
+    run.add_argument("--kind", choices=["witness", "probe", "eval", "external_eval", "train"], required=True)
     run.add_argument("--budget", default="configs/budget.json")
     run.add_argument("--config", default="configs/model.json")
     run.add_argument("--manifest", default="data/manifests/synthetic.json")
@@ -66,12 +102,40 @@ def main():
     run.add_argument("--pool-errors")
     run.add_argument("--limit-tasks", type=int)
     run.add_argument("--protocol", choices=["legacy", "explicit_json", "native", "native_multi"], default="legacy")
+    run.add_argument("--prompt-profile", choices=["standard", "retry_explicit"], default="standard")
     report = commands.add_parser("report")
     report.add_argument("--root", default="~/artifacts/tool-calling-lab")
     replay = commands.add_parser("replay-eval")
     replay.add_argument("--run-dir", required=True)
     args = parser.parse_args()
-    if args.command == "inspect":
+    if args.command == "smoke":
+        from .smoke import run_smoke
+        print(json.dumps(run_smoke(), ensure_ascii=False, indent=2))
+    elif args.command == "demo":
+        from .demo import reference_demo, saved_demo, live_demo
+        if args.mode == "reference":
+            result = reference_demo(args.scenario, args.variant)
+        elif args.mode == "saved":
+            if not args.run_id or not args.task_id:
+                parser.error("saved demo requires --run-id and --task-id")
+            result = saved_demo(args.root, args.run_id, args.task_id)
+        else:
+            if not args.run_id:
+                parser.error("live demo requires a unique --run-id")
+            result = live_demo(args.scenario, args.run_id, budget=args.budget, config=args.config,
+                               protocol=args.protocol, prompt_profile=args.prompt_profile,
+                               adapter=args.adapter, hours=args.hours)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.command == "serve-demo":
+        from .demo_server import serve_demo
+        serve_demo(args.root, args.report, args.host, args.port)
+    elif args.command == "external-fetch":
+        from .external import fetch_external
+        print(json.dumps(fetch_external(args.root, args.manifest, args.config, download=args.download), ensure_ascii=False, indent=2))
+    elif args.command == "external-score":
+        from .external import score_predictions
+        print(json.dumps(score_predictions(args.manifest, args.predictions, args.protocol, args.output), ensure_ascii=False, indent=2))
+    elif args.command == "inspect":
         from .environment import inspect_environment
         result = inspect_environment()
         write_json(args.output, result)
@@ -105,6 +169,16 @@ def main():
         result = build_retry_dataset(args.root, args.manifest)
         merge_review_queue(Path(args.manifest).parent.parent / "review_queue.json", sample_review_references(args.manifest))
         print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.command == "build-prompt-data":
+        from .prompt_data import build_prompt_data
+        from .review import merge_review_queue, sample_review_references
+        from pathlib import Path
+        result = build_prompt_data(args.root, args.manifest)
+        merge_review_queue(Path(args.manifest).parent.parent / "review_queue.json", sample_review_references(args.manifest))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.command == "check-prompt-inputs":
+        from .prompt_preflight import check_prompt_inputs
+        print(json.dumps(check_prompt_inputs(args.root, args.manifest, args.config), ensure_ascii=False, indent=2))
     elif args.command == "audit-data":
         from .review import quality_audit
         result = quality_audit(args.manifests, args.queue)

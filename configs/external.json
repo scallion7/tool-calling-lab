@@ -1,0 +1,29 @@
+{
+  "version": "bfcl-simple-scalar-v1",
+  "repository": "ShishirPatil/gorilla",
+  "commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "license": "Apache-2.0",
+  "subset_limit": 40,
+  "selection": "First 40 eligible simple_python IDs in numeric order; eligibility uses schemas and reference representation only, never model outputs.",
+  "metric": "strict_static_call_match",
+  "metric_version": "strict-static-call-v1",
+  "sources": {
+    "questions": {
+      "repository_path": "berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+      "filename": "questions.jsonl",
+      "sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991"
+    },
+    "answers": {
+      "repository_path": "berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json",
+      "filename": "answers.jsonl",
+      "sha256": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc"
+    },
+    "license": {
+      "repository_path": "LICENSE",
+      "filename": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  "checker_source": "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/ast_eval/ast_checker.py#L505-L513",
+  "scope": "A narrow external static-call subset. No execution of benchmark functions, no official BFCL score, no causal training claim. Strings match exactly without the official checker's normalization. Public examples may have been in model pretraining."
+}
