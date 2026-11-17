@@ -2,7 +2,7 @@
 
 本项目采用本地与服务器各持有一份 Git 克隆、通过 GitHub 交换提交的方式。Git 同步已提交的文件；运行中的训练进程、环境和服务器硬件状态需要另外记录。
 
-私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。服务器已接续，开发分支为 `codex/baseline`；实际阶段以实验记录和下方运行入口为准。首次克隆命令仅供新机器使用。
+私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。服务器已接续，当前按用户要求直接在主分支 `main` 更新并推送；历史实验分支 `codex/baseline` 的已验证内容已同步到 `main`。实际阶段以实验记录和下方运行入口为准。首次克隆命令仅供新机器使用。
 
 ## 文件如何存放
 
@@ -20,7 +20,7 @@ GitHub 普通 Git 存储会阻止大于 100 MiB 的单文件；大产物适合�
 
 ## 仓库与分支
 
-仓库所有者为 `scallion7`，可见性为私有。主分支为 `main`，首轮开发和实验使用 `codex/baseline`。后续按任务创建分支，稳定的规划、代码和结果合并回 `main`。
+仓库所有者为 `scallion7`，可见性为私有。主分支为 `main`，首轮开发和实验使用 `codex/baseline`。按用户最新要求，后续默认直接在 `main` 开发，验证后提交并推送，让仓库首页直接显示更新；不再要求用户切换开发分支。保留 `codex/baseline` 作为历史实验分支。
 
 本地 Mac 项目目录为 `/Users/mxc/Documents/实习，简历，项目/tool-calling-lab`。它是独立仓库，其他项目不属于本次同步范围。服务器直接克隆远端，无需重新初始化仓库。
 
@@ -33,7 +33,7 @@ mkdir -p ~/projects
 cd ~/projects
 git clone git@github.com:scallion7/tool-calling-lab.git
 cd tool-calling-lab
-git switch -c codex/baseline
+git switch main
 ```
 
 如果服务器尚未配置 SSH，但已安装 GitHub CLI，可以通过 HTTPS 登录和克隆。两种克隆方式选择一种即可；登录时使用有仓库访问权限的账号，通过交互式浏览器认证，不把令牌写入 URL：
@@ -45,7 +45,7 @@ mkdir -p ~/projects
 cd ~/projects
 gh repo clone scallion7/tool-calling-lab
 cd tool-calling-lab
-git switch -c codex/baseline
+git switch main
 ```
 
 GitHub CLI 的浏览器认证流程见[官方登录说明](https://cli.github.com/manual/gh_auth_login)。服务器上没有 GitHub CLI 且没有 SSH 认证时，先依据实际系统配置其中一种方式，无需复制本机私钥。
@@ -68,20 +68,21 @@ df -h .
 
 每次开始工作时，在要使用的那台机器上检查当前分支和未提交修改。工作区干净且分支已关联上游时，可运行 `git pull --ff-only` 获取更新。出现分歧时先检查双方提交并处理冲突。
 
-完成一项工作后，使用明确的文件列表进行 `git add`，检查 `git diff --cached`，提交并 push 当前分支。服务器首次推送实验分支使用：
+完成一项工作后，使用明确的文件列表进行 `git add`，检查 `git diff --cached`，提交并 push 当前分支。当前默认推送主分支：
 
 ```bash
-git push -u origin codex/baseline
+git push origin main
 ```
 
-本地首次查看该分支时，在工作区干净的情况下执行：
+另一台机器首次查看更新时，在工作区干净的情况下执行：
 
 ```bash
 git fetch origin
-git switch --track origin/codex/baseline
+git switch main
+git pull --ff-only
 ```
 
-若本地已有同名分支，改用 `git switch codex/baseline`，随后检查是否需要更新。后续双端在同一分支上依次工作、提交、推送和拉取；并行修改则各开分支后合并。
+后续双端都以 `main` 为默认工作分支，依次工作、提交、推送和拉取；先保留各自未提交修改，出现分歧时检查双方提交，不强制覆盖远端。
 
 启动长训练前固定代码提交、配置和数据版本，运行过程中使用独立 checkout（不自动创建重复源码快照）。每个结果记录启动时的代码版本；避免运行中拉取更新导致版本记录与实际执行不一致。
 

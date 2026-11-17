@@ -246,8 +246,7 @@
     "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "sha256:d898c8470694bf195abef95b64810c8f971eb4001d7acfaa4fab79ce0c7f6732",
     "README.md": "sha256:a219cb9c2833d94d73bd6e3428426745fcddee7b4d927c71446d73059a1009a2",
     "docs/PROJECT_PLAN.md": "sha256:8579992399b8f580c24728a2d5e51cc2119038febd28171ddcf1d0973be5309e",
-    "docs/EXPERIMENT_LOG.md": "sha256:f3c7a4f880299eea823aeb6d6ee83a01f31e5149bda752f29bf3029a37a3916e",
-    "docs/SERVER_HANDOFF.md": "sha256:69735349cb81424b09d7d9524a9db6188dbbe0606a5e45ce71abe4841dbd1623"
+    "docs/EXPERIMENT_LOG.md": "sha256:f3c7a4f880299eea823aeb6d6ee83a01f31e5149bda752f29bf3029a37a3916e"
   },
   "review_limitations": [
     "本审查没有修改文件、创建审计副本或运行GPU任务；CPU检查在内存进行。",
@@ -255,5 +254,21 @@
     "历史E0评测修正前的轨迹字节未保留，无法再次逐字节比较修正前后动作；本次确认的是a027cf1之后全部历史产物未变。",
     "生成token总数与解码文本及终止token相符，但完整生成token-ID序列未单独保存。",
     "本审查不能替代待完成的独立人工任务审核，也不是对所有潜在缺陷的正确性担保。"
+  ],
+  "audited_historical_inputs": [
+    {
+      "path": "docs/SERVER_HANDOFF.md",
+      "git_commit": "8f7d2e74fa2e4fe2f2ad9251a78a502f558a819f",
+      "sha256": "sha256:69735349cb81424b09d7d9524a9db6188dbbe0606a5e45ce71abe4841dbd1623"
+    }
+  ],
+  "post_review_updates": [
+    {
+      "kind": "workflow_documentation",
+      "path": "docs/SERVER_HANDOFF.md",
+      "reason": "用户要求后续直接更新主分支 main；仅变更分支和同步说明，实验代码、数据、结果及账本未变。",
+      "sha256": "sha256:2f41bdfdc3d929f762c1f47c68484e5b2072fdadf52f7c063a77304db109d4c4",
+      "audit_scope": "原审查对应上述历史版本；此工作流说明更新不声明为重新执行实验审计。"
+    }
   ]
 }
