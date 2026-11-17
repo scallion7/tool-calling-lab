@@ -1198,11 +1198,1001 @@
         "total_generated_tokens": 3494,
         "format_valid_rate": 0.9861111111111112
       }
+    },
+    {
+      "run_id": "R2-base-legacy-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.004512816336419847,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-dev/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 2,
+        "task_success_rate": 0.08333333333333333,
+        "mean_latency_seconds": 0.37714768816719396,
+        "total_input_tokens": 10893,
+        "total_generated_tokens": 373,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R2-base-native-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.007114145093493992,
+      "protocol": "native",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-dev/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 5,
+        "task_success_rate": 0.20833333333333334,
+        "mean_latency_seconds": 0.7891404213335894,
+        "total_input_tokens": 24149,
+        "total_generated_tokens": 811,
+        "format_valid_rate": 0.2916666666666667
+      }
+    },
+    {
+      "run_id": "R2-base-native_multi-dev",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.009298542009459601,
+      "protocol": "native_multi",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-dev/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 8,
+        "task_success_rate": 0.3333333333333333,
+        "mean_latency_seconds": 1.0612177463752535,
+        "total_input_tokens": 39960,
+        "total_generated_tokens": 1093,
+        "format_valid_rate": 0.7083333333333334
+      }
+    },
+    {
+      "run_id": "R2-E1-select73-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023992970056003995,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42/run.json",
+      "summary": {
+        "actual_input_tokens": 199970,
+        "actual_loss_tokens": 7890,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2602.761157785492,
+        "peak_allocated_mib": 4075.26611328125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "R2-E1-select101-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "dev",
+      "gpu_hours": 0.023714057405789694,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42/run.json",
+      "summary": {
+        "actual_input_tokens": 199960,
+        "actual_loss_tokens": 7868,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2638.4885249239123,
+        "peak_allocated_mib": 4074.55517578125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "R2-E2-select73-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "dev",
+      "gpu_hours": 0.023813199665811326,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42/run.json",
+      "summary": {
+        "actual_input_tokens": 199928,
+        "actual_loss_tokens": 7887,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2624.897440891037,
+        "peak_allocated_mib": 4075.50634765625,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "R2-E2-select101-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "dev",
+      "gpu_hours": 0.024079444408416747,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42/run.json",
+      "summary": {
+        "actual_input_tokens": 199603,
+        "actual_loss_tokens": 7792,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2668.4745937050498,
+        "peak_allocated_mib": 4074.64892578125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "R2-E3-select73-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "dev",
+      "gpu_hours": 0.02361694183614519,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42/run.json",
+      "summary": {
+        "actual_input_tokens": 199945,
+        "actual_loss_tokens": 7840,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2648.637873833537,
+        "peak_allocated_mib": 4075.35986328125,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "R2-E3-select101-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "dev",
+      "gpu_hours": 0.023827645513746474,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42/run.json",
+      "summary": {
+        "actual_input_tokens": 199747,
+        "actual_loss_tokens": 7858,
+        "optimizer_steps": 106,
+        "training_tokens_per_second": 2623.5182795959363,
+        "peak_allocated_mib": 4070.85791015625,
+        "save_reload_verified": true,
+        "max_observed_length": 598
+      }
+    },
+    {
+      "run_id": "R2-base-legacy-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.009116594990094503,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 2,
+        "task_success_rate": 0.041666666666666664,
+        "mean_latency_seconds": 0.5415146584374119,
+        "total_input_tokens": 22465,
+        "total_generated_tokens": 1149,
+        "format_valid_rate": 0.9791666666666666
+      }
+    },
+    {
+      "run_id": "R2-base-native-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.016392904188897876,
+      "protocol": "native",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 10,
+        "task_success_rate": 0.20833333333333334,
+        "mean_latency_seconds": 1.0848943591045856,
+        "total_input_tokens": 64570,
+        "total_generated_tokens": 2271,
+        "format_valid_rate": 0.4375
+      }
+    },
+    {
+      "run_id": "R2-base-native_multi-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.021068201396200394,
+      "protocol": "native_multi",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 9,
+        "task_success_rate": 0.1875,
+        "mean_latency_seconds": 1.4385637876666806,
+        "total_input_tokens": 95470,
+        "total_generated_tokens": 2945,
+        "format_valid_rate": 0.75
+      }
+    },
+    {
+      "run_id": "R2-base-legacy-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.005890991157955594,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 0,
+        "task_success_rate": 0.0,
+        "mean_latency_seconds": 0.5897662817501441,
+        "total_input_tokens": 11992,
+        "total_generated_tokens": 598,
+        "format_valid_rate": 0.9166666666666666
+      }
+    },
+    {
+      "run_id": "R2-base-native-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.01105252120229933,
+      "protocol": "native",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 15,
+        "task_success_rate": 0.625,
+        "mean_latency_seconds": 1.3603855280412063,
+        "total_input_tokens": 42005,
+        "total_generated_tokens": 1360,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R2-base-native_multi-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.010898763140042622,
+      "protocol": "native_multi",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 16,
+        "task_success_rate": 0.6666666666666666,
+        "mean_latency_seconds": 1.337006531958347,
+        "total_input_tokens": 44069,
+        "total_generated_tokens": 1363,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E1-select42-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.02355760865741306,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 14,
+        "task_success_rate": 0.2916666666666667,
+        "mean_latency_seconds": 1.6010002793752847,
+        "total_input_tokens": 58338,
+        "total_generated_tokens": 2609,
+        "format_valid_rate": 0.9166666666666666
+      }
+    },
+    {
+      "run_id": "R2-E1-select42-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.012360007762908935,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 17,
+        "task_success_rate": 0.7083333333333334,
+        "mean_latency_seconds": 1.5609849395829467,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1208,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E1-select42-train43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 43,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.023099635309643214,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 13,
+        "task_success_rate": 0.2708333333333333,
+        "mean_latency_seconds": 1.5898025051253626,
+        "total_input_tokens": 57761,
+        "total_generated_tokens": 2574,
+        "format_valid_rate": 0.8958333333333334
+      }
+    },
+    {
+      "run_id": "R2-E1-select42-train43-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 43,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.011940939757559034,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 19,
+        "task_success_rate": 0.7916666666666666,
+        "mean_latency_seconds": 1.4807060512913874,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1198,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E1-select42-train44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 44,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.02133158650663164,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 15,
+        "task_success_rate": 0.3125,
+        "mean_latency_seconds": 1.4568179092084392,
+        "total_input_tokens": 51798,
+        "total_generated_tokens": 2364,
+        "format_valid_rate": 0.8333333333333334
+      }
+    },
+    {
+      "run_id": "R2-E1-select42-train44-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 44,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.011899217300944858,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 20,
+        "task_success_rate": 0.8333333333333334,
+        "mean_latency_seconds": 1.4867560858750342,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1193,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E1-select73-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.02275024222003089,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 15,
+        "task_success_rate": 0.3125,
+        "mean_latency_seconds": 1.558438702875037,
+        "total_input_tokens": 56606,
+        "total_generated_tokens": 2498,
+        "format_valid_rate": 0.9166666666666666
+      }
+    },
+    {
+      "run_id": "R2-E1-select73-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.011927138831880358,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 21,
+        "task_success_rate": 0.875,
+        "mean_latency_seconds": 1.487799844416107,
+        "total_input_tokens": 25317,
+        "total_generated_tokens": 1190,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E1-select101-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "test",
+      "gpu_hours": 0.022683981723255583,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 13,
+        "task_success_rate": 0.2708333333333333,
+        "mean_latency_seconds": 1.5529140622710809,
+        "total_input_tokens": 56357,
+        "total_generated_tokens": 2524,
+        "format_valid_rate": 0.8541666666666666
+      }
+    },
+    {
+      "run_id": "R2-E1-select101-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "random",
+      "split": "unseen_test",
+      "gpu_hours": 0.011941643688413831,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 20,
+        "task_success_rate": 0.8333333333333334,
+        "mean_latency_seconds": 1.497398609208176,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1193,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E2-select42-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "test",
+      "gpu_hours": 0.02275079071521759,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 12,
+        "task_success_rate": 0.25,
+        "mean_latency_seconds": 1.5625567800202589,
+        "total_input_tokens": 56921,
+        "total_generated_tokens": 2512,
+        "format_valid_rate": 0.9166666666666666
+      }
+    },
+    {
+      "run_id": "R2-E2-select42-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "unseen_test",
+      "gpu_hours": 0.011760501397980584,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 20,
+        "task_success_rate": 0.8333333333333334,
+        "mean_latency_seconds": 1.4755295355412272,
+        "total_input_tokens": 25317,
+        "total_generated_tokens": 1195,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E2-select42-train43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 43,
+      "strategy": "error",
+      "split": "test",
+      "gpu_hours": 0.022795194652345446,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 14,
+        "task_success_rate": 0.2916666666666667,
+        "mean_latency_seconds": 1.5627438280835122,
+        "total_input_tokens": 56426,
+        "total_generated_tokens": 2511,
+        "format_valid_rate": 0.8958333333333334
+      }
+    },
+    {
+      "run_id": "R2-E2-select42-train43-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 43,
+      "strategy": "error",
+      "split": "unseen_test",
+      "gpu_hours": 0.012041084435251023,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 19,
+        "task_success_rate": 0.7916666666666666,
+        "mean_latency_seconds": 1.5096159153325364,
+        "total_input_tokens": 25317,
+        "total_generated_tokens": 1201,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E2-select42-train44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 44,
+      "strategy": "error",
+      "split": "test",
+      "gpu_hours": 0.022904464138878717,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 13,
+        "task_success_rate": 0.2708333333333333,
+        "mean_latency_seconds": 1.5704026495208534,
+        "total_input_tokens": 56064,
+        "total_generated_tokens": 2501,
+        "format_valid_rate": 0.875
+      }
+    },
+    {
+      "run_id": "R2-E2-select42-train44-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 44,
+      "strategy": "error",
+      "split": "unseen_test",
+      "gpu_hours": 0.01217762933837043,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 18,
+        "task_success_rate": 0.75,
+        "mean_latency_seconds": 1.5240503452084038,
+        "total_input_tokens": 25317,
+        "total_generated_tokens": 1205,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E2-select73-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "test",
+      "gpu_hours": 0.02346008393499586,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 11,
+        "task_success_rate": 0.22916666666666666,
+        "mean_latency_seconds": 1.612890850270939,
+        "total_input_tokens": 57992,
+        "total_generated_tokens": 2570,
+        "format_valid_rate": 0.875
+      }
+    },
+    {
+      "run_id": "R2-E2-select73-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "unseen_test",
+      "gpu_hours": 0.012051846053865221,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 20,
+        "task_success_rate": 0.8333333333333334,
+        "mean_latency_seconds": 1.518317312833157,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1193,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E2-select101-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "test",
+      "gpu_hours": 0.02383533563878801,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 14,
+        "task_success_rate": 0.2916666666666667,
+        "mean_latency_seconds": 1.638072159000103,
+        "total_input_tokens": 58848,
+        "total_generated_tokens": 2590,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R2-E2-select101-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "error",
+      "split": "unseen_test",
+      "gpu_hours": 0.011996725334061516,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 20,
+        "task_success_rate": 0.8333333333333334,
+        "mean_latency_seconds": 1.507233186208244,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1193,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E3-select42-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "test",
+      "gpu_hours": 0.021385337313016256,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 15,
+        "task_success_rate": 0.3125,
+        "mean_latency_seconds": 1.4509777311458645,
+        "total_input_tokens": 52117,
+        "total_generated_tokens": 2349,
+        "format_valid_rate": 0.8958333333333334
+      }
+    },
+    {
+      "run_id": "R2-E3-select42-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "unseen_test",
+      "gpu_hours": 0.011968298554420472,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 17,
+        "task_success_rate": 0.7083333333333334,
+        "mean_latency_seconds": 1.5064826784584209,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1209,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E3-select42-train43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 43,
+      "strategy": "diverse",
+      "split": "test",
+      "gpu_hours": 0.0222617025507821,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 14,
+        "task_success_rate": 0.2916666666666667,
+        "mean_latency_seconds": 1.5257481683751546,
+        "total_input_tokens": 56285,
+        "total_generated_tokens": 2481,
+        "format_valid_rate": 0.9166666666666666
+      }
+    },
+    {
+      "run_id": "R2-E3-select42-train43-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 43,
+      "strategy": "diverse",
+      "split": "unseen_test",
+      "gpu_hours": 0.012121322287453546,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 18,
+        "task_success_rate": 0.75,
+        "mean_latency_seconds": 1.519924225833165,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1204,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E3-select42-train44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 44,
+      "strategy": "diverse",
+      "split": "test",
+      "gpu_hours": 0.021761417984962464,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 15,
+        "task_success_rate": 0.3125,
+        "mean_latency_seconds": 1.4887429855831062,
+        "total_input_tokens": 55081,
+        "total_generated_tokens": 2422,
+        "format_valid_rate": 0.875
+      }
+    },
+    {
+      "run_id": "R2-E3-select42-train44-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 44,
+      "strategy": "diverse",
+      "split": "unseen_test",
+      "gpu_hours": 0.012106897897190518,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 18,
+        "task_success_rate": 0.75,
+        "mean_latency_seconds": 1.530691707708229,
+        "total_input_tokens": 25317,
+        "total_generated_tokens": 1204,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E3-select73-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "test",
+      "gpu_hours": 0.020649471680323283,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 13,
+        "task_success_rate": 0.2708333333333333,
+        "mean_latency_seconds": 1.4010152932294204,
+        "total_input_tokens": 51165,
+        "total_generated_tokens": 2240,
+        "format_valid_rate": 0.9375
+      }
+    },
+    {
+      "run_id": "R2-E3-select73-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "unseen_test",
+      "gpu_hours": 0.011857147614161173,
+      "protocol": "legacy",
+      "selection_seed": 73,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 19,
+        "task_success_rate": 0.7916666666666666,
+        "mean_latency_seconds": 1.4875136422084931,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1196,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R2-E3-select101-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "test",
+      "gpu_hours": 0.020608538455433315,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-test/run.json",
+      "summary": {
+        "tasks": 48,
+        "successes": 16,
+        "task_success_rate": 0.3333333333333333,
+        "mean_latency_seconds": 1.4045140835414713,
+        "total_input_tokens": 50972,
+        "total_generated_tokens": 2279,
+        "format_valid_rate": 0.875
+      }
+    },
+    {
+      "run_id": "R2-E3-select101-train42-unseen_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+      "seed": 42,
+      "strategy": "diverse",
+      "split": "unseen_test",
+      "gpu_hours": 0.011912526686986287,
+      "protocol": "legacy",
+      "selection_seed": 101,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-unseen_test/run.json",
+      "summary": {
+        "tasks": 24,
+        "successes": 19,
+        "task_success_rate": 0.7916666666666666,
+        "mean_latency_seconds": 1.4929863141666526,
+        "total_input_tokens": 25320,
+        "total_generated_tokens": 1198,
+        "format_valid_rate": 1.0
+      }
     }
   ],
-  "total_gpu_hours": 1.420719694164065,
+  "total_gpu_hours": 2.1750077509880077,
   "resource_ledger": "/home/mxc/artifacts/tool-calling-lab/resource_usage.json",
-  "remaining_gpu_hours": 10.579280305835935,
+  "remaining_gpu_hours": 9.824992249011991,
   "aggregate": {
     "methods": {
       "E0": {
@@ -1771,12 +2761,143 @@
   "research_comparison": {
     "specification": "configs/research_campaign.json",
     "manifest": "data/manifests/research.json",
-    "completed_evaluation_runs": 0,
+    "completed_evaluation_runs": 39,
     "planned_evaluation_runs": 39,
-    "completed_new_training_runs": 0,
+    "completed_new_training_runs": 6,
     "planned_new_training_runs": 6,
-    "base_protocols": [],
-    "base_protocol_comparisons": [],
+    "base_protocols": [
+      {
+        "run_id": "R2-base-legacy-dev",
+        "protocol": "legacy",
+        "split": "dev",
+        "tasks": 24,
+        "successes": 2
+      },
+      {
+        "run_id": "R2-base-native-dev",
+        "protocol": "native",
+        "split": "dev",
+        "tasks": 24,
+        "successes": 5
+      },
+      {
+        "run_id": "R2-base-native_multi-dev",
+        "protocol": "native_multi",
+        "split": "dev",
+        "tasks": 24,
+        "successes": 8
+      },
+      {
+        "run_id": "R2-base-legacy-test",
+        "protocol": "legacy",
+        "split": "test",
+        "tasks": 48,
+        "successes": 2
+      },
+      {
+        "run_id": "R2-base-native-test",
+        "protocol": "native",
+        "split": "test",
+        "tasks": 48,
+        "successes": 10
+      },
+      {
+        "run_id": "R2-base-native_multi-test",
+        "protocol": "native_multi",
+        "split": "test",
+        "tasks": 48,
+        "successes": 9
+      },
+      {
+        "run_id": "R2-base-legacy-unseen_test",
+        "protocol": "legacy",
+        "split": "unseen_test",
+        "tasks": 24,
+        "successes": 0
+      },
+      {
+        "run_id": "R2-base-native-unseen_test",
+        "protocol": "native",
+        "split": "unseen_test",
+        "tasks": 24,
+        "successes": 15
+      },
+      {
+        "run_id": "R2-base-native_multi-unseen_test",
+        "protocol": "native_multi",
+        "split": "unseen_test",
+        "tasks": 24,
+        "successes": 16
+      }
+    ],
+    "base_protocol_comparisons": [
+      {
+        "contrast": "native_multi-native",
+        "split": "dev",
+        "mean_difference": 0.125,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.2916666666666667
+        ],
+        "tasks": 24,
+        "clusters": 6,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+        "replicate_axis": "single_greedy_model",
+        "paired_replicates": [
+          42
+        ],
+        "paired_replicate_differences": [
+          0.125
+        ],
+        "single_greedy_model_difference_sd": null
+      },
+      {
+        "contrast": "native_multi-native",
+        "split": "test",
+        "mean_difference": -0.020833333333333332,
+        "task_cluster_bootstrap_95": [
+          -0.125,
+          0.0625
+        ],
+        "tasks": 48,
+        "clusters": 8,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+        "replicate_axis": "single_greedy_model",
+        "paired_replicates": [
+          42
+        ],
+        "paired_replicate_differences": [
+          -0.020833333333333332
+        ],
+        "single_greedy_model_difference_sd": null
+      },
+      {
+        "contrast": "native_multi-native",
+        "split": "unseen_test",
+        "mean_difference": 0.041666666666666664,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.125
+        ],
+        "tasks": 24,
+        "clusters": 6,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+        "replicate_axis": "single_greedy_model",
+        "paired_replicates": [
+          42
+        ],
+        "paired_replicate_differences": [
+          0.041666666666666664
+        ],
+        "single_greedy_model_difference_sd": null
+      }
+    ],
     "selection_axis": {
       "replicate_axis": "selection_seed",
       "fixed_training_seed": 42,
@@ -1786,11 +2907,225 @@
         101
       ],
       "methods": {
-        "E1": {},
-        "E2": {},
-        "E3": {}
+        "E1": {
+          "test": {
+            "replicate_axis": "selection_seed",
+            "replicates": [
+              42,
+              73,
+              101
+            ],
+            "complete": true,
+            "tasks_per_replicate": 48,
+            "successes": [
+              14,
+              15,
+              13
+            ],
+            "mean_success_rate": 0.2916666666666667,
+            "selection_seed_sd": 0.020833333333333343
+          },
+          "unseen_test": {
+            "replicate_axis": "selection_seed",
+            "replicates": [
+              42,
+              73,
+              101
+            ],
+            "complete": true,
+            "tasks_per_replicate": 24,
+            "successes": [
+              17,
+              21,
+              20
+            ],
+            "mean_success_rate": 0.8055555555555556,
+            "selection_seed_sd": 0.08673608331108885
+          }
+        },
+        "E2": {
+          "test": {
+            "replicate_axis": "selection_seed",
+            "replicates": [
+              42,
+              73,
+              101
+            ],
+            "complete": true,
+            "tasks_per_replicate": 48,
+            "successes": [
+              12,
+              11,
+              14
+            ],
+            "mean_success_rate": 0.2569444444444444,
+            "selection_seed_sd": 0.03182344232608224
+          },
+          "unseen_test": {
+            "replicate_axis": "selection_seed",
+            "replicates": [
+              42,
+              73,
+              101
+            ],
+            "complete": true,
+            "tasks_per_replicate": 24,
+            "successes": [
+              20,
+              20,
+              20
+            ],
+            "mean_success_rate": 0.8333333333333334,
+            "selection_seed_sd": 0.0
+          }
+        },
+        "E3": {
+          "test": {
+            "replicate_axis": "selection_seed",
+            "replicates": [
+              42,
+              73,
+              101
+            ],
+            "complete": true,
+            "tasks_per_replicate": 48,
+            "successes": [
+              15,
+              13,
+              16
+            ],
+            "mean_success_rate": 0.3055555555555555,
+            "selection_seed_sd": 0.031823442326082224
+          },
+          "unseen_test": {
+            "replicate_axis": "selection_seed",
+            "replicates": [
+              42,
+              73,
+              101
+            ],
+            "complete": true,
+            "tasks_per_replicate": 24,
+            "successes": [
+              17,
+              19,
+              19
+            ],
+            "mean_success_rate": 0.7638888888888888,
+            "selection_seed_sd": 0.048112522432468774
+          }
+        }
       },
-      "paired_comparisons": []
+      "paired_comparisons": [
+        {
+          "contrast": "E2-E1",
+          "split": "test",
+          "complete": true,
+          "mean_difference": -0.034722222222222224,
+          "task_cluster_bootstrap_95": [
+            -0.06944444444444443,
+            -0.006944444444444444
+          ],
+          "tasks": 48,
+          "clusters": 8,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "selection_seed",
+          "paired_replicates": [
+            42,
+            73,
+            101
+          ],
+          "paired_replicate_differences": [
+            -0.041666666666666664,
+            -0.08333333333333333,
+            0.020833333333333332
+          ],
+          "selection_seed_difference_sd": 0.05242940580049132
+        },
+        {
+          "contrast": "E2-E1",
+          "split": "unseen_test",
+          "complete": true,
+          "mean_difference": 0.02777777777777778,
+          "task_cluster_bootstrap_95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "tasks": 24,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "selection_seed",
+          "paired_replicates": [
+            42,
+            73,
+            101
+          ],
+          "paired_replicate_differences": [
+            0.125,
+            -0.041666666666666664,
+            0
+          ],
+          "selection_seed_difference_sd": 0.08673608331108887
+        },
+        {
+          "contrast": "E3-E2",
+          "split": "test",
+          "complete": true,
+          "mean_difference": 0.04861111111111111,
+          "task_cluster_bootstrap_95": [
+            0.006944444444444444,
+            0.10416666666666667
+          ],
+          "tasks": 48,
+          "clusters": 8,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "selection_seed",
+          "paired_replicates": [
+            42,
+            73,
+            101
+          ],
+          "paired_replicate_differences": [
+            0.0625,
+            0.041666666666666664,
+            0.041666666666666664
+          ],
+          "selection_seed_difference_sd": 0.012028130608117206
+        },
+        {
+          "contrast": "E3-E2",
+          "split": "unseen_test",
+          "complete": true,
+          "mean_difference": -0.06944444444444445,
+          "task_cluster_bootstrap_95": [
+            -0.18055555555555555,
+            0.0
+          ],
+          "tasks": 24,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "selection_seed",
+          "paired_replicates": [
+            42,
+            73,
+            101
+          ],
+          "paired_replicate_differences": [
+            -0.125,
+            -0.041666666666666664,
+            -0.041666666666666664
+          ],
+          "selection_seed_difference_sd": 0.048112522432468816
+        }
+      ]
     },
     "training_axis": {
       "replicate_axis": "training_seed",
@@ -1801,15 +3136,708 @@
         44
       ],
       "methods": {
-        "E1": {},
-        "E2": {},
-        "E3": {}
+        "E1": {
+          "test": {
+            "replicate_axis": "training_seed",
+            "replicates": [
+              42,
+              43,
+              44
+            ],
+            "complete": true,
+            "tasks_per_replicate": 48,
+            "successes": [
+              14,
+              13,
+              15
+            ],
+            "mean_success_rate": 0.2916666666666667,
+            "training_seed_sd": 0.020833333333333343
+          },
+          "unseen_test": {
+            "replicate_axis": "training_seed",
+            "replicates": [
+              42,
+              43,
+              44
+            ],
+            "complete": true,
+            "tasks_per_replicate": 24,
+            "successes": [
+              17,
+              19,
+              20
+            ],
+            "mean_success_rate": 0.7777777777777778,
+            "training_seed_sd": 0.06364688465216443
+          }
+        },
+        "E2": {
+          "test": {
+            "replicate_axis": "training_seed",
+            "replicates": [
+              42,
+              43,
+              44
+            ],
+            "complete": true,
+            "tasks_per_replicate": 48,
+            "successes": [
+              12,
+              14,
+              13
+            ],
+            "mean_success_rate": 0.2708333333333333,
+            "training_seed_sd": 0.020833333333333343
+          },
+          "unseen_test": {
+            "replicate_axis": "training_seed",
+            "replicates": [
+              42,
+              43,
+              44
+            ],
+            "complete": true,
+            "tasks_per_replicate": 24,
+            "successes": [
+              20,
+              19,
+              18
+            ],
+            "mean_success_rate": 0.7916666666666666,
+            "training_seed_sd": 0.041666666666666685
+          }
+        },
+        "E3": {
+          "test": {
+            "replicate_axis": "training_seed",
+            "replicates": [
+              42,
+              43,
+              44
+            ],
+            "complete": true,
+            "tasks_per_replicate": 48,
+            "successes": [
+              15,
+              14,
+              15
+            ],
+            "mean_success_rate": 0.3055555555555556,
+            "training_seed_sd": 0.012028130608117193
+          },
+          "unseen_test": {
+            "replicate_axis": "training_seed",
+            "replicates": [
+              42,
+              43,
+              44
+            ],
+            "complete": true,
+            "tasks_per_replicate": 24,
+            "successes": [
+              17,
+              18,
+              18
+            ],
+            "mean_success_rate": 0.7361111111111112,
+            "training_seed_sd": 0.024056261216234387
+          }
+        }
       },
-      "paired_comparisons": []
+      "paired_comparisons": [
+        {
+          "contrast": "E2-E1",
+          "split": "test",
+          "complete": true,
+          "mean_difference": -0.020833333333333332,
+          "task_cluster_bootstrap_95": [
+            -0.04861111111111111,
+            -1.1564823173178713e-18
+          ],
+          "tasks": 48,
+          "clusters": 8,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "training_seed",
+          "paired_replicates": [
+            42,
+            43,
+            44
+          ],
+          "paired_replicate_differences": [
+            -0.041666666666666664,
+            0.020833333333333332,
+            -0.041666666666666664
+          ],
+          "training_seed_difference_sd": 0.03608439182435161
+        },
+        {
+          "contrast": "E2-E1",
+          "split": "unseen_test",
+          "complete": true,
+          "mean_difference": 0.01388888888888889,
+          "task_cluster_bootstrap_95": [
+            -0.08333333333333333,
+            0.125
+          ],
+          "tasks": 24,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "training_seed",
+          "paired_replicates": [
+            42,
+            43,
+            44
+          ],
+          "paired_replicate_differences": [
+            0.125,
+            0,
+            -0.08333333333333333
+          ],
+          "training_seed_difference_sd": 0.10485881160098263
+        },
+        {
+          "contrast": "E3-E2",
+          "split": "test",
+          "complete": true,
+          "mean_difference": 0.034722222222222224,
+          "task_cluster_bootstrap_95": [
+            0.0,
+            0.09027777777777779
+          ],
+          "tasks": 48,
+          "clusters": 8,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "training_seed",
+          "paired_replicates": [
+            42,
+            43,
+            44
+          ],
+          "paired_replicate_differences": [
+            0.0625,
+            0,
+            0.041666666666666664
+          ],
+          "training_seed_difference_sd": 0.031823442326082224
+        },
+        {
+          "contrast": "E3-E2",
+          "split": "unseen_test",
+          "complete": true,
+          "mean_difference": -0.05555555555555555,
+          "task_cluster_bootstrap_95": [
+            -0.1111111111111111,
+            -0.013888888888888888
+          ],
+          "tasks": 24,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 2026,
+          "interval_scope": "Task-cluster bootstrap conditional on these observed models and subsets; replicate spread is separate. Not a population interval over training and selection randomness.",
+          "replicate_axis": "training_seed",
+          "paired_replicates": [
+            42,
+            43,
+            44
+          ],
+          "paired_replicate_differences": [
+            -0.125,
+            -0.041666666666666664,
+            0
+          ],
+          "training_seed_difference_sd": 0.06364688465216445
+        }
+      ]
     },
     "selection_coverage": {
-      "sources": [],
-      "pairwise_jaccard": [],
+      "sources": [
+        {
+          "method": "E1",
+          "selection_seed": 42,
+          "training_seed": 42,
+          "selected_tasks": 229,
+          "pool_tasks": 432,
+          "task_fraction": 0.5300925925925926,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 29,
+            "get_order": 23,
+            "get_policy": 28,
+            "get_product": 27,
+            "get_shipping": 25,
+            "get_stock": 27,
+            "get_store_hours": 24,
+            "no_tool": 25,
+            "returns": 21
+          },
+          "input_tokens": 199710,
+          "loss_tokens": 7859,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42/selection.json",
+          "selection_sha256": "610ba6a2938745dbd1794142751d1928d83eeb1246fa9daece6d85ced4ae3709",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/E1-seed42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E1",
+          "selection_seed": 73,
+          "training_seed": 42,
+          "selected_tasks": 219,
+          "pool_tasks": 432,
+          "task_fraction": 0.5069444444444444,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 27,
+            "get_order": 23,
+            "get_policy": 21,
+            "get_product": 27,
+            "get_shipping": 28,
+            "get_stock": 26,
+            "get_store_hours": 23,
+            "no_tool": 17,
+            "returns": 27
+          },
+          "input_tokens": 199970,
+          "loss_tokens": 7890,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42/selection.json",
+          "selection_sha256": "d5d523cd28237ded45c48f56b3c55e91c3c50719471d7b40b60810b782e9bead",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E1",
+          "selection_seed": 101,
+          "training_seed": 42,
+          "selected_tasks": 225,
+          "pool_tasks": 432,
+          "task_fraction": 0.5208333333333334,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 29,
+            "get_order": 28,
+            "get_policy": 28,
+            "get_product": 26,
+            "get_shipping": 28,
+            "get_stock": 18,
+            "get_store_hours": 22,
+            "no_tool": 22,
+            "returns": 24
+          },
+          "input_tokens": 199960,
+          "loss_tokens": 7868,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42/selection.json",
+          "selection_sha256": "28d728ca24aed17b36a716d5daecc516e05902e43ec71cb0f3b1947dc10f414e",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E2",
+          "selection_seed": 42,
+          "training_seed": 42,
+          "selected_tasks": 222,
+          "pool_tasks": 432,
+          "task_fraction": 0.5138888888888888,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 29,
+            "get_order": 25,
+            "get_policy": 22,
+            "get_product": 28,
+            "get_shipping": 24,
+            "get_stock": 23,
+            "get_store_hours": 31,
+            "no_tool": 16,
+            "returns": 24
+          },
+          "input_tokens": 199948,
+          "loss_tokens": 7881,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42/selection.json",
+          "selection_sha256": "088d12249149f69c5804a9dda1d6ab1c655c38a608e41489795b36211804c726",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/E2-seed42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E2",
+          "selection_seed": 73,
+          "training_seed": 42,
+          "selected_tasks": 221,
+          "pool_tasks": 432,
+          "task_fraction": 0.5115740740740741,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 30,
+            "get_order": 29,
+            "get_policy": 20,
+            "get_product": 24,
+            "get_shipping": 22,
+            "get_stock": 27,
+            "get_store_hours": 24,
+            "no_tool": 18,
+            "returns": 27
+          },
+          "input_tokens": 199928,
+          "loss_tokens": 7887,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42/selection.json",
+          "selection_sha256": "326d630182abea93ed3d93615349377f39b1f1b65ace8cbdfe9d45785aae5f77",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E2",
+          "selection_seed": 101,
+          "training_seed": 42,
+          "selected_tasks": 222,
+          "pool_tasks": 432,
+          "task_fraction": 0.5138888888888888,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 31,
+            "get_order": 26,
+            "get_policy": 20,
+            "get_product": 28,
+            "get_shipping": 18,
+            "get_stock": 23,
+            "get_store_hours": 30,
+            "no_tool": 19,
+            "returns": 27
+          },
+          "input_tokens": 199603,
+          "loss_tokens": 7792,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42/selection.json",
+          "selection_sha256": "a620fa06b1f76fd2717214664f64336a7d82c266faa06e439d94798a4eb13571",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E3",
+          "selection_seed": 42,
+          "training_seed": 42,
+          "selected_tasks": 221,
+          "pool_tasks": 432,
+          "task_fraction": 0.5115740740740741,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 27,
+            "get_order": 22,
+            "get_policy": 20,
+            "get_product": 31,
+            "get_shipping": 23,
+            "get_stock": 24,
+            "get_store_hours": 29,
+            "no_tool": 19,
+            "returns": 26
+          },
+          "input_tokens": 199882,
+          "loss_tokens": 7869,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42/selection.json",
+          "selection_sha256": "8aea5cc376424211555dfe528fec82635f7d2d6f0d93e6858af66e28a09b8293",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/E3-seed42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E3",
+          "selection_seed": 73,
+          "training_seed": 42,
+          "selected_tasks": 216,
+          "pool_tasks": 432,
+          "task_fraction": 0.5,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 27,
+            "get_order": 25,
+            "get_policy": 25,
+            "get_product": 30,
+            "get_shipping": 21,
+            "get_stock": 24,
+            "get_store_hours": 26,
+            "no_tool": 11,
+            "returns": 27
+          },
+          "input_tokens": 199945,
+          "loss_tokens": 7840,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42/selection.json",
+          "selection_sha256": "4caa6ce7644c0d74f194aa6dd2e7199394ce2b1ba36c7990486ef273cdd74b6f",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        {
+          "method": "E3",
+          "selection_seed": 101,
+          "training_seed": 42,
+          "selected_tasks": 219,
+          "pool_tasks": 432,
+          "task_fraction": 0.5069444444444444,
+          "covered_groups": 17,
+          "pool_groups": 17,
+          "family_counts": {
+            "clarify": 24,
+            "get_order": 29,
+            "get_policy": 26,
+            "get_product": 21,
+            "get_shipping": 26,
+            "get_stock": 19,
+            "get_store_hours": 29,
+            "no_tool": 19,
+            "returns": 26
+          },
+          "input_tokens": 199747,
+          "loss_tokens": 7858,
+          "selection_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42/selection.json",
+          "selection_sha256": "33947316ddd34b40a836693fbd8e4e7274a23405596ca32b0444bf0451b6db87",
+          "training_record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42/run.json",
+          "pool_sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        }
+      ],
+      "pairwise_jaccard": [
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E1",
+            "selection_seed": 73
+          },
+          "intersection_tasks": 117,
+          "union_tasks": 331,
+          "jaccard": 0.35347432024169184
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E1",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 117,
+          "union_tasks": 337,
+          "jaccard": 0.34718100890207715
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E2",
+            "selection_seed": 42
+          },
+          "intersection_tasks": 115,
+          "union_tasks": 336,
+          "jaccard": 0.34226190476190477
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 42
+          },
+          "intersection_tasks": 111,
+          "union_tasks": 339,
+          "jaccard": 0.3274336283185841
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 73
+          },
+          "right": {
+            "method": "E1",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 112,
+          "union_tasks": 332,
+          "jaccard": 0.3373493975903614
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 73
+          },
+          "right": {
+            "method": "E2",
+            "selection_seed": 73
+          },
+          "intersection_tasks": 107,
+          "union_tasks": 333,
+          "jaccard": 0.3213213213213213
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 73
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 73
+          },
+          "intersection_tasks": 114,
+          "union_tasks": 321,
+          "jaccard": 0.35514018691588783
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 101
+          },
+          "right": {
+            "method": "E2",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 118,
+          "union_tasks": 329,
+          "jaccard": 0.3586626139817629
+        },
+        {
+          "left": {
+            "method": "E1",
+            "selection_seed": 101
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 113,
+          "union_tasks": 331,
+          "jaccard": 0.3413897280966767
+        },
+        {
+          "left": {
+            "method": "E2",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E2",
+            "selection_seed": 73
+          },
+          "intersection_tasks": 114,
+          "union_tasks": 329,
+          "jaccard": 0.3465045592705167
+        },
+        {
+          "left": {
+            "method": "E2",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E2",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 126,
+          "union_tasks": 318,
+          "jaccard": 0.39622641509433965
+        },
+        {
+          "left": {
+            "method": "E2",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 42
+          },
+          "intersection_tasks": 121,
+          "union_tasks": 322,
+          "jaccard": 0.37577639751552794
+        },
+        {
+          "left": {
+            "method": "E2",
+            "selection_seed": 73
+          },
+          "right": {
+            "method": "E2",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 115,
+          "union_tasks": 328,
+          "jaccard": 0.35060975609756095
+        },
+        {
+          "left": {
+            "method": "E2",
+            "selection_seed": 73
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 73
+          },
+          "intersection_tasks": 115,
+          "union_tasks": 322,
+          "jaccard": 0.35714285714285715
+        },
+        {
+          "left": {
+            "method": "E2",
+            "selection_seed": 101
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 111,
+          "union_tasks": 330,
+          "jaccard": 0.33636363636363636
+        },
+        {
+          "left": {
+            "method": "E3",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 73
+          },
+          "intersection_tasks": 119,
+          "union_tasks": 318,
+          "jaccard": 0.3742138364779874
+        },
+        {
+          "left": {
+            "method": "E3",
+            "selection_seed": 42
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 108,
+          "union_tasks": 332,
+          "jaccard": 0.3253012048192771
+        },
+        {
+          "left": {
+            "method": "E3",
+            "selection_seed": 73
+          },
+          "right": {
+            "method": "E3",
+            "selection_seed": 101
+          },
+          "intersection_tasks": 109,
+          "union_tasks": 326,
+          "jaccard": 0.3343558282208589
+        }
+      ],
       "scope": "Frozen train-pool task-set overlap, not semantic diversity or causal explanation."
     },
     "limitations": [
@@ -4232,6 +6260,2382 @@
           "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/holdout.json",
           "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/P1-E3-seed44-test/trajectories.jsonl",
           "dataset": "/home/mxc/artifacts/tool-calling-lab/data/fresh-holdout-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-legacy-dev",
+        "split": "dev",
+        "tasks": 24,
+        "failures": 22,
+        "original_failure_counts": {
+          "invalid_format": 1,
+          "wrong_answer": 2,
+          "wrong_tool_or_arguments": 19
+        },
+        "wrong_answer": {
+          "denominator": 2,
+          "subtype_counts": {
+            "incorrect_values": 2
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 4
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-dev-decision:store_opens_before-003",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          },
+          {
+            "task_id": "research-dev-derive:product_quantity_cost-000",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          },
+          {
+            "task_id": "research-dev-direct:integer_remainder-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-native-dev",
+        "split": "dev",
+        "tasks": 24,
+        "failures": 19,
+        "original_failure_counts": {
+          "invalid_format": 17,
+          "wrong_answer": 2
+        },
+        "wrong_answer": {
+          "denominator": 2,
+          "subtype_counts": {
+            "incorrect_values": 2
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 5,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 4
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-dev-decision:store_opens_before-003",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          },
+          {
+            "task_id": "research-dev-decision:stock_below_threshold-001",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-native_multi-dev",
+        "split": "dev",
+        "tasks": 24,
+        "failures": 16,
+        "original_failure_counts": {
+          "action_limit": 2,
+          "invalid_format": 5,
+          "not_found": 4,
+          "tool_not_allowed": 1,
+          "wrong_answer": 4
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "incorrect_values": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 20,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 22,
+            "denominator": 26
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 4
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-dev-decision:store_opens_before-003",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          },
+          {
+            "task_id": "research-dev-decision:stock_below_threshold-003",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          },
+          {
+            "task_id": "research-dev-derive:product_quantity_cost-001",
+            "failure": "tool_not_allowed",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-dev/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-dev/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-dev/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-legacy-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 46,
+        "original_failure_counts": {
+          "invalid_format": 1,
+          "wrong_answer": 4,
+          "wrong_tool_or_arguments": 41
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "extra_fields": 1,
+            "incorrect_values": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-002",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-direct:median_three-005",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-native-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 38,
+        "original_failure_counts": {
+          "action_limit": 1,
+          "invalid_format": 27,
+          "wrong_answer": 10
+        },
+        "wrong_answer": {
+          "denominator": 10,
+          "subtype_counts": {
+            "incorrect_values": 10
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 25,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 28,
+            "denominator": 28
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "action_limit",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-003",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-native_multi-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 39,
+        "original_failure_counts": {
+          "action_limit": 3,
+          "invalid_format": 4,
+          "not_found": 13,
+          "wrong_answer": 19
+        },
+        "wrong_answer": {
+          "denominator": 19,
+          "subtype_counts": {
+            "incorrect_values": 19
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 55,
+            "denominator": 62
+          },
+          "recovery_after_tool_error": {
+            "numerator": 1,
+            "denominator": 14
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-003",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-legacy-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 24,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "wrong_tool_or_arguments": 22
+        },
+        "wrong_answer": {
+          "denominator": 0,
+          "subtype_counts": {}
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 0,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-000",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-filter:inventory_ids-002",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-native-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 9,
+        "original_failure_counts": {
+          "invalid_format": 1,
+          "wrong_answer": 8
+        },
+        "wrong_answer": {
+          "denominator": 8,
+          "subtype_counts": {
+            "extra_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-003",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-base-native_multi-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 8,
+        "original_failure_counts": {
+          "wrong_answer": 8
+        },
+        "wrong_answer": {
+          "denominator": 8,
+          "subtype_counts": {
+            "extra_fields": 8
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select42-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 34,
+        "original_failure_counts": {
+          "invalid_format": 4,
+          "not_found": 6,
+          "wrong_answer": 24
+        },
+        "wrong_answer": {
+          "denominator": 24,
+          "subtype_counts": {
+            "extra_fields": 5,
+            "incorrect_values": 19,
+            "missing_fields": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 47,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 52,
+            "denominator": 52
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields",
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-compose:order_stock_fulfills_request-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select42-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 7,
+        "original_failure_counts": {
+          "wrong_answer": 6,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 6,
+          "subtype_counts": {
+            "extra_fields": 6
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select42-train43-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 35,
+        "original_failure_counts": {
+          "invalid_format": 5,
+          "not_found": 1,
+          "tool_not_allowed": 3,
+          "wrong_answer": 26
+        },
+        "wrong_answer": {
+          "denominator": 26,
+          "subtype_counts": {
+            "incorrect_values": 26
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 54,
+            "denominator": 54
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 3,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-direct:median_three-005",
+            "failure": "tool_not_allowed",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select42-train43-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 5,
+        "original_failure_counts": {
+          "wrong_answer": 4,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "extra_fields": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select42-train44-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 33,
+        "original_failure_counts": {
+          "invalid_format": 8,
+          "not_found": 3,
+          "wrong_answer": 22
+        },
+        "wrong_answer": {
+          "denominator": 22,
+          "subtype_counts": {
+            "incorrect_values": 22
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 43,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 44,
+            "denominator": 44
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-decision:product_within_budget-003",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select42-train44-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 3,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 3,
+          "subtype_counts": {
+            "extra_fields": 3
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select73-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 33,
+        "original_failure_counts": {
+          "invalid_format": 4,
+          "not_found": 2,
+          "tool_not_allowed": 2,
+          "wrong_answer": 25
+        },
+        "wrong_answer": {
+          "denominator": 25,
+          "subtype_counts": {
+            "incorrect_values": 25
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 54,
+            "denominator": 54
+          },
+          "recovery_after_tool_error": {
+            "numerator": 1,
+            "denominator": 5
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 2,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-direct:median_three-005",
+            "failure": "tool_not_allowed",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select73-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 3,
+        "original_failure_counts": {
+          "wrong_answer": 3
+        },
+        "wrong_answer": {
+          "denominator": 3,
+          "subtype_counts": {
+            "extra_fields": 3
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select101-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 35,
+        "original_failure_counts": {
+          "invalid_format": 7,
+          "not_found": 1,
+          "tool_not_allowed": 5,
+          "wrong_answer": 22
+        },
+        "wrong_answer": {
+          "denominator": 22,
+          "subtype_counts": {
+            "incorrect_values": 22
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 46,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 50,
+            "denominator": 50
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 6,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-direct:median_three-005",
+            "failure": "tool_not_allowed",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E1-select101-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 3,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 3,
+          "subtype_counts": {
+            "extra_fields": 3
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select42-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 36,
+        "original_failure_counts": {
+          "invalid_format": 4,
+          "not_found": 1,
+          "wrong_answer": 31
+        },
+        "wrong_answer": {
+          "denominator": 31,
+          "subtype_counts": {
+            "incorrect_values": 31
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 54,
+            "denominator": 54
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-decision:product_within_budget-003",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select42-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 4
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "extra_fields": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select42-train43-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 34,
+        "original_failure_counts": {
+          "invalid_format": 5,
+          "not_found": 3,
+          "wrong_answer": 26
+        },
+        "wrong_answer": {
+          "denominator": 26,
+          "subtype_counts": {
+            "incorrect_values": 26
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 47,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 52,
+            "denominator": 52
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-decision:product_within_budget-003",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select42-train43-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 5,
+        "original_failure_counts": {
+          "wrong_answer": 5
+        },
+        "wrong_answer": {
+          "denominator": 5,
+          "subtype_counts": {
+            "extra_fields": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select42-train44-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 35,
+        "original_failure_counts": {
+          "invalid_format": 6,
+          "not_found": 4,
+          "wrong_answer": 25
+        },
+        "wrong_answer": {
+          "denominator": 25,
+          "subtype_counts": {
+            "incorrect_values": 25
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 45,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-compare:two_products_cheaper-003",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select42-train44-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 6,
+        "original_failure_counts": {
+          "wrong_answer": 6
+        },
+        "wrong_answer": {
+          "denominator": 6,
+          "subtype_counts": {
+            "extra_fields": 6
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select73-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 37,
+        "original_failure_counts": {
+          "invalid_format": 6,
+          "not_found": 3,
+          "tool_not_allowed": 5,
+          "wrong_answer": 23
+        },
+        "wrong_answer": {
+          "denominator": 23,
+          "subtype_counts": {
+            "incorrect_values": 23
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 54,
+            "denominator": 54
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 8
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 6,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-direct:median_three-005",
+            "failure": "tool_not_allowed",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select73-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 3,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 3,
+          "subtype_counts": {
+            "extra_fields": 3
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select101-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 34,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 4,
+          "wrong_answer": 28
+        },
+        "wrong_answer": {
+          "denominator": 28,
+          "subtype_counts": {
+            "extra_fields": 1,
+            "incorrect_values": 28
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 54,
+            "denominator": 54
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-compare:two_products_cheaper-001",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields",
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E2-select101-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 4,
+        "original_failure_counts": {
+          "wrong_answer": 3,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 3,
+          "subtype_counts": {
+            "extra_fields": 3
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select42-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 33,
+        "original_failure_counts": {
+          "invalid_format": 5,
+          "wrong_answer": 28
+        },
+        "wrong_answer": {
+          "denominator": 28,
+          "subtype_counts": {
+            "extra_fields": 2,
+            "incorrect_values": 28
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 47,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 52,
+            "denominator": 52
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-compare:two_products_cheaper-001",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields",
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select42-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 7,
+        "original_failure_counts": {
+          "wrong_answer": 6,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 6,
+          "subtype_counts": {
+            "extra_fields": 6
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select42-train43-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 34,
+        "original_failure_counts": {
+          "invalid_format": 4,
+          "wrong_answer": 30
+        },
+        "wrong_answer": {
+          "denominator": 30,
+          "subtype_counts": {
+            "extra_fields": 2,
+            "incorrect_values": 28,
+            "missing_fields": 2
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 54,
+            "denominator": 54
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "missing_fields",
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-003",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select42-train43-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 6,
+        "original_failure_counts": {
+          "wrong_answer": 5,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 5,
+          "subtype_counts": {
+            "extra_fields": 5
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select42-train44-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 33,
+        "original_failure_counts": {
+          "invalid_format": 6,
+          "wrong_answer": 27
+        },
+        "wrong_answer": {
+          "denominator": 27,
+          "subtype_counts": {
+            "incorrect_values": 27
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 48,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 54,
+            "denominator": 54
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select42-train44-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 6,
+        "original_failure_counts": {
+          "wrong_answer": 6
+        },
+        "wrong_answer": {
+          "denominator": 6,
+          "subtype_counts": {
+            "extra_fields": 6
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select73-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 35,
+        "original_failure_counts": {
+          "invalid_format": 3,
+          "wrong_answer": 28,
+          "wrong_tool_or_arguments": 4
+        },
+        "wrong_answer": {
+          "denominator": 28,
+          "subtype_counts": {
+            "incorrect_values": 28
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 44,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 50,
+            "denominator": 50
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-decision:opened_return_policy-002",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select73-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 5,
+        "original_failure_counts": {
+          "wrong_answer": 4,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "extra_fields": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select101-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 32,
+        "original_failure_counts": {
+          "invalid_format": 6,
+          "wrong_answer": 26
+        },
+        "wrong_answer": {
+          "denominator": 26,
+          "subtype_counts": {
+            "incorrect_values": 26
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 46,
+            "denominator": 48
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 50,
+            "denominator": 50
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 6
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-test-decision:product_within_budget-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "research-test-derive:store_open_minutes-000",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R2-E3-select101-train42-unseen_test",
+        "split": "unseen_test",
+        "tasks": 24,
+        "failures": 5,
+        "original_failure_counts": {
+          "wrong_answer": 4,
+          "wrong_tool_or_arguments": 1
+        },
+        "wrong_answer": {
+          "denominator": 4,
+          "subtype_counts": {
+            "extra_fields": 4
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 24,
+            "denominator": 24
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 23,
+            "denominator": 24
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "research-unseen_test-filter:inventory_count-002",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "extra_fields"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          },
+          {
+            "task_id": "research-unseen_test-convert:mass_kg_to_g-001",
+            "failure": "wrong_tool_or_arguments",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-unseen_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-unseen_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-unseen_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl"
         }
       }
     ]

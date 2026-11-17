@@ -137,7 +137,7 @@ uv run --locked --extra train python scripts/run_baselines.py
 
 为保留已运行配置的原始校验值，`configs/model.json` 中最初的 `evaluation_scope` 描述保留不动，但该字段已弃用、不控制评测；实际范围始终由 `run.json.split` 和预定脚本显式决定。它不能作为“仅评测 dev”的证据。
 
-评测区间为固定三个训练模型下的模板簇抽样区间，训练种子波动单列；原始 `mean_loss` 是动作样本均值。源码和原始动作复核见项目根目录唯一的 `EXPERIMENT_AUDIT.json`（同模型家族审查，provisional，不是正确性担保）。不导出重复 Markdown/PDF 审计副本。
+评测区间为固定三个训练模型下的模板簇抽样区间，训练种子波动单列；原始 `mean_loss` 是动作样本均值。历史源码和原始动作审查保留在 `a4bb447:EXPERIMENT_AUDIT.json`（同模型家族审查，provisional，不是正确性担保）；项目根目录唯一 `EXPERIMENT_AUDIT.json` 记录当前R2审查状态。不导出重复 Markdown/PDF 审计副本。
 
 ### 收尾时的 GPU 可见性变化
 
@@ -191,3 +191,7 @@ uv run --locked --extra train tool-lab show-case --run-id P1-E1-seed42-test --ta
 ```
 
 `native_multi`接纳同轮多个工具调用，但每个调用及终止均计入同一4动作上限；依赖前一步返回的任务必须有不同生成轮的观测证据。工具批次按确定性顺序执行，原始输出、token和action_turns均保存，可完整重放。
+
+R2已完成45/45项：6次新训练、39次评测。运行源码固定提交为 `93259befa3d4be821f3990b7a326b31c35fe29cf`；累计103次completed，无失败/超时。新增0.7542880568239427 GPU小时，累计2.1750077509880077，剩余9.824992249011991；GPU1已空闲。原样重跑R2入口45项全复用，账本与两个规范报告字节不变，零额外GPU。后续源码变化仍需遵守复用哈希检查，不能改旧运行记录绕过。
+
+本轮测试已进入分析，不再用于后续改进的独立验证。完整独立审计因服务usage limit未完成，当前为REVIEW_UNAVAILABLE；确定性工程校验已完成但不作为替代。40条人工审核引用仍pending，优先检查inventory_count的冗余product_ids排序提示；冻结数据和评分未改，详细案例引用见EXPERIMENT_LOG。

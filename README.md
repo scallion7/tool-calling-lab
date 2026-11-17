@@ -1,71 +1,53 @@
 # 小模型工具调用训练与评测
 
-面向大模型、NLP 和 Agent 算法工程师岗位的项目规划草案。通过可执行工具环境、训练数据选择、参数高效微调和受控评测，展示从问题分析到模型改进的完整过程。
+在可执行工具沙箱中研究：**相同训练输入 token 预算下，按开发集错误分层选样，能否比随机选样提高任务执行成功率？**
 
-核心问题：**在相同训练 token 预算下，根据开发集错误分布选择训练样本，能否比随机选择提高工具调用任务成功率，并保持未见工具上的表现？**
-
-例如，用户要求查询物流，模型需要识别缺失的订单号、选择正确工具、生成参数，并根据工具返回决定下一步。评测同时检查调用和最终任务状态。
+项目实现了数据划分、严格输出协议、工具执行评测、LoRA 训练、累计资源账本及可追溯的结果分析。模型来自 [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)（Apache-2.0），固定 revision 见 [model.json](configs/model.json)；上游模型和框架能力不作为项目原创贡献。
 
 ## 当前状态
 
-- 阶段：单卡原型、三种子 E0/E1/E2/E3 探索及新任务协议活动均已完成；157 项测试通过，全部 9 组历史训练保存重载成功。数据人工审核尚未完成。
-- 实验时核验 3 × RTX 3090 24GB，本轮绑定一张空闲卡的 UUID。2026-11-17 收尾时仅两卡可见、原训练卡不可见，当前状态见环境记录与服务器接续。总额度 12 GPU 小时，单次最多 2 小时，外部费用 0。
-- 使用固定 revision 的 Qwen2.5-1.5B-Instruct；BF16 LoRA 已经前反向、保存重载试跑及本轮训练验证，最长实测 teacher prefix 为 598 token。
-- GitHub 私有仓库：[scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)。规划文档纳入 Git 版本管理，服务器接续按下方说明进行。
+- 已完成首轮三训练种子对照、P1 提示词/原生协议比较和 R2 新任务、额外选样种子及同轮多调用实验。累计 103 次运行均完成；R2 为 6 次新训练、39 次评测，复用 9 个历史适配器。
+- 157 项 CPU 测试通过；15 个训练适配器均在训练时通过保存重载校验。R2 的 1,368 条评测轨迹已在 CPU 重算，与原记录一致。
+- R2 使用 GPU 1，现已结束。累计 2.17501 / 12 GPU 小时，余 9.82499 小时；本轮新增 0.75429 小时，外部费用 0。
+- 数据人工审核未完成，40 条审核引用仍为 pending。R2 完整独立审计因审查服务额度限制未完成，状态为 `REVIEW_UNAVAILABLE`；工程重算检查不替代独立审计。
+- 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，按用户要求直接更新 `main`。
 
-## 阅读顺序
+## 研究结果
 
-1. [项目方案](docs/PROJECT_PLAN.md)：任务范围、个人贡献、对照实验与阶段验收。
-2. [服务器接续与 GitHub 同步](docs/SERVER_HANDOFF.md)：接续步骤、资源探测、双端工作方式。
-3. [实验记录模板](docs/EXPERIMENT_LOG.md)：每次运行需要保留的版本、配置、资源和结论。
+完整数值仅维护在 [reports/experiments.json](reports/experiments.json)，包括逐种子成绩、两个随机轴、配对任务簇区间、训练预算、协议 token/延迟及失败案例引用。原始产物由 [runs.json](artifacts/manifests/runs.json) 索引，过程与限制见 [实验记录](docs/EXPERIMENT_LOG.md)。
 
-## 最终展示内容
+R2 在另行冻结的 24 dev／48 test／24 unseen_test 上完成预定比较。固定训练种子42，改变选样种子42/73/101，随机（E1）、错误分层（E2）、分层加多样性（E3）的已知任务平均成功率分别为 **29.17%、25.69%、30.56%**；未见工具分别为 **80.56%、83.33%、76.39%**。结果不支持错误分层具有整体优势；多样性相对 E2 改善已知任务，但在未见工具上较低。三个选样种子仍不足以说明普遍稳健性。
 
-| 能力 | 对应证据 |
-|---|---|
-| 问题建模 | 工具 schema、任务定义、确定性的成功判定 |
-| 数据工程 | 候选训练池、审核记录、去重与分组划分清单 |
-| 模型训练 | 可复现的微调配置、训练记录、模型版本 |
-| 算法分析 | 等预算基线、选样策略消融、失败类型和泛化结果 |
-| 工程交付 | 可重置沙箱、一条命令运行的小规模评测、简短演示 |
+原始模型在 R2 test 上 legacy／native／native_multi 成功数为 **2／10／9（各48题）**，unseen_test 为 **0／15／16（各24题）**。native_multi 相对 native 的 test 差值区间覆盖零，未见工具仅多成功一题，且该集合没有实际多调用；不能宣称放宽协议带来稳定的多工具能力提升。已知任务包含计算、决策和依赖查询，未见工具任务均只需一次调用，两类分数不能直接比较难度。
 
-基础模型和训练框架的能力须注明来源。项目贡献以实际完成的代码、实验和分析为准；训练后的提升幅度由实测填写。
+首轮与 P1 同样未支持错误分层优于随机；P1 三方法平均成绩相同不代表逐任务/种子等价。旧测试及 R2 测试均已用于结果分析，后续据此改进必须另冻独立测试，不能把本轮测试重新用作未见验证。
 
-## 快速运行
+## 设计与解释边界
 
-使用 [uv](https://docs.astral.sh/uv/getting-started/installation/) 建立独立环境：
+训练匹配约20万非 padding 输入 token、容差1%；assistant completion 的 loss token、优化步数和耗时另记。E2 使用原始模型开发集错误权重与候选池错误分层，E3 额外鼓励任务组多样性。R2 分别改变选样种子和训练种子，共用一个交点，是两个单因素比较，不是完整交叉设计。任务簇 bootstrap 条件于已有模型与子集，不涵盖全部随机性，也不作多重显著性宣称。
+
+历史训练统一使用 legacy JSON 动作；native 使用固定 [Qwen 工具模板](https://qwen.readthedocs.io/en/v2.5/framework/function_call.html)，native_multi 接纳同轮多个调用。所有协议最多4个动作（含最终回答）、每轮最多160个生成 token；终止仍用项目 JSON。同轮工具在沙箱内按确定性顺序执行，依赖任务要求跨生成轮观察返回，不代表实际并行性能。提示词、模板与调用表示共同变化，不将跨协议差异解释为纯训练收益或单一语法作用。
+
+评测仅为自动合成、只读工具的模拟探索。R2 新增筛选、聚合、单位换算三类工具，每类仅两组；“未见”只针对本项目训练和开发数据。结果分析发现 inventory_count 题要求只输出 count，却同时给出 product_ids 排序提示，存在输出合同干扰；已列入人工审核事项，保留冻结数据和原分母。P1 的 count_even 组答案恒定问题也保留在记录中。没有真实业务效果、官方 BFCL 分数或广泛泛化结论。
+
+工具名召回、正确工具条件下参数匹配、错误后的观察性恢复率和不必要调用率均记录明确分母；零分母不能当作0%。尚无受控错误注入恢复基准、训练中途恢复或业务写操作评测。
+
+## 复现与查看
 
 ```bash
-uv sync --locked
-uv run --locked pytest
-uv run --locked tool-lab inspect
-uv run --locked tool-lab build-data
+uv sync --locked --extra train
+uv run --locked --extra train pytest -q
+uv run --locked --extra train python scripts/run_research.py --dry-run
 ```
 
-完整数据只生成在 `~/artifacts/tool-calling-lab/data/synthetic-v1`；仓库的 [数据清单](data/manifests/synthetic.json) 记录版本、划分和校验值。默认生成 432 train / 72 dev / 72 test / 96 unseen_test。自动验证不代替人工审核；已知工具测试隔离请求字段组合，未见工具还隔离工具 schema 与实现数据。数据生成不会覆盖不同内容的已冻结文件。
+已有服务器上执行下列命令会校验并复用全部45项 R2 运行，重建同一规范报告；已验证不新增 GPU 消耗，账本及报告字节不变。首次执行前需按[服务器接续](docs/SERVER_HANDOFF.md#r2-当前入口)检查环境、数据、GPU UUID、预算和干净 Git 状态。
 
-训练环境和真实运行命令见 [服务器接续](docs/SERVER_HANDOFF.md#当前服务器运行入口)。原始轨迹、训练日志和适配器不进入 Git；小型结果见 [实验记录](docs/EXPERIMENT_LOG.md)。
+```bash
+uv run --locked --extra train python scripts/run_research.py
+uv run --locked --extra train tool-lab review-task --task-id research-dev-compose:order_product_price_difference-000
+uv run --locked --extra train tool-lab show-case --run-id R2-E2-select73-train42-unseen_test --task-id research-unseen_test-filter:inventory_count-002
+```
 
-## 输出协议与限制
+完整数据、模型缓存、权重和原始日志仅在 `~/artifacts/tool-calling-lab`，不提交 Git；[数据清单](data/manifests/research.json)与[人工审核队列](data/review_queue.json)保存版本、校验值和任务引用，不复制完整数据。资源始终沿用同一累计账本，每次启动重新检查 UUID 和占用，不操作其他项目进程。
 
-历史 E0/E1/E2/E3 活动统一采用 legacy 协议，每次输出一个 JSON 动作：`call`、`clarify` 或 `answer`，最多 4 步。工具返回真实执行结果；终止答案按请求字段检查，要求成功调用证据。缺参和无需工具任务不允许多余调用。工具目前只读，任务时钟固定，尚无写操作状态变更评测。历史活动的 chat template 与无约束贪心解码一致；新增 P1 活动比较三种提示词/工具协议，均使用相同动作数、上下文及生成长度上限，具体差异见下文。
-
-样本以完整参考轨迹选取；所有 teacher prefix 都计入非 padding 输入 token，只有 assistant completion 参与 loss，分别记录两种 token 数。不 packing、不截断，1% 预算容差不足即拒绝运行。E2 使用固定 E0 开发集错误类型权重和同一 E0 对候选池的错误分层，E3 额外鼓励模板簇多样性。数据生成和池诊断成本另计。
-
-模型来自 [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)（Apache-2.0）；训练依赖 PyTorch、Transformers 和 PEFT，上游能力不作为本项目原创贡献。当前使用自动合成数据、三个训练种子和预定冻结测试，仍只用于模拟环境探索。每方法只固定一次选样；正式结论仍需人工核验及更丰富任务。首版适配器可保存并重新加载，但不支持中途恢复训练。
-
-## 本轮结果与下一步
-
-唯一数值报告为 [reports/experiments.json](reports/experiments.json)，含逐种子结果、输入/loss token、资源用量、训练种子标准差和配对模板簇 bootstrap 区间。原始产物通过 [runs.json](artifacts/manifests/runs.json) 索引，过程说明见 [实验记录](docs/EXPERIMENT_LOG.md)。
-
-本轮未支持“错误分层优于随机”：随机与错误分层加多样性在已知工具测试上相同，单纯错误分层较低。此结论仅描述当前固定选样、模型和合成任务；未见工具只有两个同类查表 schema，不代表复杂真实工具泛化。E0 与 SFT 的大幅差异也包含本项目 JSON 协议适配，不能写成基础模型通用工具能力提升。
-
-后续优先人工审核任务和业务状态、补充更强提示词/原生工具协议基线、扩大未见工具类型，并测试不同选样种子。当前测试已参与本轮报告，后续若据此改进，需要新的独立测试任务。中途训练恢复、独立工具选择/参数/错误恢复指标和 BFCL 尚未完成。
-
-接续开发已完成新的独立任务组（24 dev／72 test）、有序调用约束、失败细分和三种原始模型协议的 15 次预定评测。活动规格见 [protocol_campaign.json](configs/protocol_campaign.json)，运行入口见 [服务器接续](docs/SERVER_HANDOFF.md#新任务上的协议基线)。`native` 按 [Qwen2.5 官方工具协议](https://qwen.readthedocs.io/en/v2.5/framework/function_call.html) 使用原生工具模板，终止答案仍为项目 JSON；不将它称为无约束原生端到端能力。GPU 1 按 UUID 绑定，沿用累计账本。唯一数值报告的 protocol_comparison、runs 和 failure_analysis 分别记录比较、用量与失败案例引用。
-
-新测试上 legacy／explicit_json／native 原始模型成功数为 10／10／26（各 72 题）；native 相对明确 JSON 的差值区间较宽并覆盖零，不能声称稳定优势。提示词、模板和调用表示共同变化，不能把差异归因于单一语法。已有 E1/E2/E3 三种子平均成功率均为 75.46%，仍不支持选样策略优于随机。新集合仍是同域自动任务；其中六道偶数计数题答案恒为 3，不支持一般计数能力结论。人工审核、不同工具类型和额外选样种子仍待完成；本轮新测试也已进入结果分析，未来据此优化需另建独立测试。
-
-P1 是“每轮单调用＋JSON 终止”的受限原生基线：native 的 35 次 test 格式失败中，22 次是同轮生成多个工具调用，违反本轮合同，但不等于违反 Qwen 一般原生工具语法。此处格式失败率不能直接解释为模型原生工具语法错误率。
-
-后续R2实现与预定计划已加入：第三代24 dev／48 test／24 unseen_test、新增三类未见工具、native_multi同轮多调用、独立选样种子及40条待人工审核引用。执行与复用入口见[服务器接续](docs/SERVER_HANDOFF.md#r2-当前入口)，研究问题和45项预定比较见[项目计划](docs/PROJECT_PLAN.md#r2协议放宽与选样随机性)。实际完成数以reports/experiments.json的research_comparison为准；当前代码与数据准备不等同于GPU实验完成。
+接续工作优先完成人工审核与独立审计，再针对算术/决策、输出字段和跨工具依赖瓶颈设计训练数据，并设置同预算随机新增数据对照；具体计划见[项目方案](docs/PROJECT_PLAN.md)。

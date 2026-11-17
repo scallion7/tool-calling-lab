@@ -1643,6 +1643,1266 @@
           "bytes": 80851
         }
       ]
+    },
+    {
+      "run_id": "R2-base-legacy-dev",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-dev/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "410a023612dfd5a9bd7978abab0d4e4822108051562cfb36f3521b58911aeb20",
+          "bytes": 1368
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "4c3f25d0a5bdec36feca3af4fee9a4a0e80e8f69bd46544476dbb845458d44b5",
+          "bytes": 2636
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "3224cdaf639b5ead73a5d77bdc700adcf2acaf98d1a9ecd2a1fe7ebe88ded007",
+          "bytes": 102
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "a2ca8f193bb478cb3f9b9fccb207d9fc78db86a176db31b386712297067e771b",
+          "bytes": 16806
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-native-dev",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-dev/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "fa2bc52dabeb93d729296db0b46ca1926642238ab73a14c2147abd265a6b9a75",
+          "bytes": 1349
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "fbb1cd991df51cf8b58266cbb2e26f25b9a44445eda19f1a92408715ab029b44",
+          "bytes": 2636
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "0a791f18ca41d71bc8545354a7cfc5d6fcbc5a946defe86cd879037f873cd7bc",
+          "bytes": 102
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "070325a282bef86c38891fa0f4a6b9d2aa6a91fc6b0c7849c7df4ab448640c03",
+          "bytes": 18449
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-native_multi-dev",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-dev/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "d57ff5db47fc08ca7d369027a472cacdfc6dcd90ce005c52f61cd6ee047cda58",
+          "bytes": 1419
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "188aa464ee990ed9a15bf80613f820a64eede933ff5e9c26085e4645d255ebac",
+          "bytes": 2655
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "675bbeaa5e70c1978cf7bc5de2df0b424d171abcb87f234dcffca134c051e73b",
+          "bytes": 102
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "a6d2ef9298ef0867c4dd2e32c8f6f19966e22a8425b7ce3a327eb9270ffb5527",
+          "bytes": 25986
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select73-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "2a214a6ae379584a767fceb9ac6dce2e673822cd9a19e1d057a6999818b48edf",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "3d251dda53790d1d3ab9482f5446e632294ede762f14d79fb4c5a5075b7bf57e",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "a50c420a111e8d39cf13a193b20f340d485d555480508d48ca4f1141ab805497",
+          "bytes": 1056
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "6d6c6b722354f3a09fd1afc4e482eb85cd2e465e0dcc9c5a54237beaaa25d4df",
+          "bytes": 2945
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "d5d523cd28237ded45c48f56b3c55e91c3c50719471d7b40b60810b782e9bead",
+          "bytes": 8865
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "fd9b6d9b3cc5ddbff3d7dc2d8dd69803b58c783b6c8030689d73ccc23caf466f",
+          "bytes": 2755
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "e2156e1adaad8f797302cf71aca3b3b7cb1eae4e5b2bf85eafef944b2f0cca7b",
+          "bytes": 48420
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select101-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "fc31dacc0c0bcb56478eae8e81ee35281fabcc1eb5d8c1066993fa42003ef094",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "07df65c47c795d314a46ef1ca7c7cd67031e735197e6ba839c8b3dcff6fe5af1",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "262603db3139ba61014851f9bb362de49c2cec79e6ecafcdde591d11d4629aad",
+          "bytes": 1060
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "655c496ab0218b5ee55ae5d925b9147a8831377448a6197c6e66fa40628ff5a9",
+          "bytes": 2947
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "28d728ca24aed17b36a716d5daecc516e05902e43ec71cb0f3b1947dc10f414e",
+          "bytes": 9105
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "931819ca007fc7a249725f56b13a88acc06f2c31d181b73c33ed00ce598221af",
+          "bytes": 2751
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "72f2e77059828f41add43c41fcceba62cf6d5d24de120efda1cd41dc4d5105ef",
+          "bytes": 48653
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select73-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "fc31dacc0c0bcb56478eae8e81ee35281fabcc1eb5d8c1066993fa42003ef094",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "8c1ce062d03bc948ad959b47a9a120386ade5cfe230447ecaa0e30fdd55ee776",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "98e8f044c0c395651264a2941d56c35c0cf9415e94dab698cbc024ce0782c229",
+          "bytes": 1789
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "64a5424f521c1a068dc09a8fa652436f1c2feb36108ced035a8143d3b3758589",
+          "bytes": 3075
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "326d630182abea93ed3d93615349377f39b1f1b65ace8cbdfe9d45785aae5f77",
+          "bytes": 9653
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "0cfa3c243293dae264deca10b11938aec651619ede82bb6a4cc542f5cf4f5ee0",
+          "bytes": 2754
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "ca09c5ac80ef51aba0b811a92f6c87306d11de0e4171f7d6f66f58eefba91f73",
+          "bytes": 48423
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select101-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "2a214a6ae379584a767fceb9ac6dce2e673822cd9a19e1d057a6999818b48edf",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "597c3e3b8f2af67f654747d17d0f6ed1e5e92baa9038f81c583f7d60ac77026e",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "e8d2c5f32b4f856a452b8fd96cf3f0960dfe0d938eabb2b2f4feb3aa4457dd40",
+          "bytes": 1790
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "458a00a94663b8bcd9b0be0434c083f062714eb562e5e07fdf40c3975c763bc7",
+          "bytes": 3077
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "a620fa06b1f76fd2717214664f64336a7d82c266faa06e439d94798a4eb13571",
+          "bytes": 9702
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "6bb8cd088b96c0b5754777692445c2543afee35fdc86fa68d76ed8833e27ed47",
+          "bytes": 2755
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "fe406ee570fc9e6b2c30456e67c478ff525292e8cea8847facd581062810c132",
+          "bytes": 48391
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select73-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "fc31dacc0c0bcb56478eae8e81ee35281fabcc1eb5d8c1066993fa42003ef094",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "3686870d1393c148b46bee7b853228e21e6277a44ba814fe137271c34e3daa97",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "1238e96c500e74326df69cf71cd921a6697a847258d14e3b465412f73089ee4b",
+          "bytes": 1789
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "71010ba1191d49ecf7c2d9c45c7dc87a2c10a214920a931b44fed6ed71d953e6",
+          "bytes": 3075
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "4caa6ce7644c0d74f194aa6dd2e7199394ce2b1ba36c7990486ef273cdd74b6f",
+          "bytes": 9477
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "9a9902a66165c634f2dcb2621cba04e35b832a8612fa0ac4776733cb2bd3cc51",
+          "bytes": 2758
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "9ed2da0c1d5e3ce6c848f85ac86c0090a19f374f6e649065e7f453b8a0920e9a",
+          "bytes": 48424
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select101-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "fc31dacc0c0bcb56478eae8e81ee35281fabcc1eb5d8c1066993fa42003ef094",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "427f8f106b18a784900aa7725f594bec95b19189b655c9f9203ae11e021334c8",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "5e9d0eb6a8b408108877b4f1fe0c5085d8ecbcf09a5ec5a94c75ee1beb36ff25",
+          "bytes": 1795
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "e1bee86430fe7f16eeb822dac46fefe09785f84bf3c4545a9a654861d3974dfe",
+          "bytes": 3080
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "33947316ddd34b40a836693fbd8e4e7274a23405596ca32b0444bf0451b6db87",
+          "bytes": 9596
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "d102116cfd8d49de420eff2cdfe7357f76d476b3dfcf75b60199d485e61fa32c",
+          "bytes": 2754
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "446fe4b7d2874c82827ad2a6378ed57073d78c91064bffbda81d9fb8fa0fff58",
+          "bytes": 48401
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-legacy-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "167706f1493c09a9408e87bee013c101d352eb406b30ee4551f098b9417019b7",
+          "bytes": 1520
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "99a6582f3c4209fbc3a0d8ce1c0fac67491f8f5455a1ad83d6177dbbc7678c55",
+          "bytes": 2640
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "98ad1bb431c6218f556e63774eae00fe6f726521192d63d7a5a7fc1d81f3ea44",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "5882cde27f9a5d3529d70747b55327c885ec7892da81bfbcac12b9388df488d8",
+          "bytes": 35764
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-native-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "e37543c3793994d7cde8b07360f530099e45521d5b77b24cfb40adb10cf1d1ef",
+          "bytes": 1515
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "fff9793996d9cba185081c693f3639601f99304a8765270567c7e85c3cfabaa7",
+          "bytes": 2637
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "67ec993a52be82a4d8280416f7be5402c3cb5b4f04efedcf7ce1ebd02ada8124",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "76ad3f9c53d7a21ee3f93a2181fe4818cb3e9a8d3b6d3c0ea36507a4a18a8d90",
+          "bytes": 45006
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-native_multi-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "92047839f3a030b4a11e70ee2e9074643cd1dfe4e2533c81a6868f01b1b61a12",
+          "bytes": 1519
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "011854108340939abd8029436b2907d45fc2e8ea1e92474e1097e2866e74e2c0",
+          "bytes": 2658
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "24fd7aefefa3fa2d1089ce4aff4423c717395704efda68e7cb9fd73724b020f0",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "f3a781b699283f2df9df7469d9e67422d6673a7f72e0fed75d6fdce5843cf3be",
+          "bytes": 61356
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-legacy-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-legacy-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "7251b231d00249e0c84e98b5bda29a6fedb1a82151e41f4140c06f87e2afdb3f",
+          "bytes": 1291
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "23a8e73ef0f1afb8c4a27079375190ee1388cc9f216a535e44a3a4ae9eff6011",
+          "bytes": 2661
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "76fc97716afd12855fff767e9269cc98ce9a92dd3a59dea028de51b00c6e202c",
+          "bytes": 102
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "733cfc311f3ec39d4ee13658ee6314c1e8d3778d51133bfb5aa864df0e9fe006",
+          "bytes": 17672
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-native-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "c7d997c0d15e7deb9de9c323324ada5053453567f7fab197775cdf54e4488262",
+          "bytes": 1285
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "8b35aa0c1fe3fae7662ce499f5cc5cfe69dcce02bf805dc2bddc6a7158a06fcd",
+          "bytes": 2659
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "571009514e9ac15fc745dd9e513fa3a386c53db0b261513035c979f52938b7f5",
+          "bytes": 103
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "8a22b31c1c124fee68a83119a3aad7861314fc6a972c61f990883870c3971b39",
+          "bytes": 27200
+        }
+      ]
+    },
+    {
+      "run_id": "R2-base-native_multi-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-base-native_multi-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "2315ab4b4b6bcd1f849a9ae668d566f333a1f2131f2defe9781ac2a194059105",
+          "bytes": 1269
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "1d73dc8fa2a4060a8bf9cd9e1c24bfb4c8320b758efe5685288961fb03849708",
+          "bytes": 2678
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "bc7a4ff490bd1c38b5b7164a81e5f07b34e56daf2142dab81f7d1d081eb8b3aa",
+          "bytes": 103
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "7a6d2004c97ed275dfd156f6dd30fbd6429d72246605c387ee7c72d5f780d12d",
+          "bytes": 27378
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select42-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "8eca64ab5029de4c989755b7bb9f3934dbef73d0ab8412ab5a59d9a803a9948f",
+          "bytes": 1523
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "0587efcc05c20dc2629568326a9bd9594dc6eb05840aaad0252ba190651ec761",
+          "bytes": 2934
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "696dbb23afa058f9144ceb96091680a0efcd741e3026b4f9c24fb6d069fe4706",
+          "bytes": 156
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "16f7c1d0be6dc0704282764e78522f6da8e6cb6f949bea92380f2b36d3a21df5",
+          "bytes": 59086
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select42-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "77c0d5e7c66c93e888e08118ce22fd2b9086a542ae49da917cbdfa6ec8c0a736",
+          "bytes": 1292
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "9859a2d25327492f175b8ce562fe53d4f5eefeb00426aee475218f44d314c693",
+          "bytes": 2955
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "cc1774162f8d183c72a8c9c327b839b90d6f680c5eb4738edb1c4382afc66bfe",
+          "bytes": 103
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "5dc79f3721c15eaaba09531b5c823e18b50ec3c6c1bc64c1a58a3dda229cc113",
+          "bytes": 26824
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select42-train43-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "bd03283ca862acb62d4b72fa43e8066fc2fae4b415acea7b276feedb2f226e62",
+          "bytes": 1550
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "0e8b1fe722f33c154692e3fb4144999c58edbb290d01576397bc58c9f26f6269",
+          "bytes": 2935
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "35c075495d61407f4cfe0d86c69e33d90e6e7e2b19f199ca965da3e40a7d22aa",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "c490f1b181bf2943ff922fb1e4f9eb81ff97dcfe4522f3dc02327a3407d4cda2",
+          "bytes": 57785
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select42-train43-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train43-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "9a6ee48996772dad9c345ffce5d778633a891cb4e04668e6eee3d17191bf5578",
+          "bytes": 1292
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "dacfbf542d62ab32994debf136b2adf6df007831ca10ea77b0b9f61931438bde",
+          "bytes": 2955
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "a0672b8c98b1d7fc786986f3965eced5b9c9f930ecdbebe6a374a3817c7d1aff",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "65107bd7df01805fd85a8445e801672b6cddf25006c06c0d6b7a777c78570536",
+          "bytes": 26719
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select42-train44-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "0065914f8d30b01160a812774f17d0504d3110151693545563b9c48243d95c5d",
+          "bytes": 1510
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "7f67de7cfbfd4d94af86160c8de0b8ab9b5e80d3f69e5e2564995ef1a61a8e25",
+          "bytes": 2934
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "8f9534c9016eb95efbcea2e8fd59a41f0ecbc711e7d185bdd7cb6caad4865ddb",
+          "bytes": 156
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "e06d97a5b716e1a1cf8614f8eea5ad46d91f968ed745ed628f9db2c9dc5772e9",
+          "bytes": 54431
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select42-train44-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select42-train44-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "de26ac286a72886056af59c79713b899e89114f46e0b9187bc48c418fc018c6f",
+          "bytes": 1292
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "86940f8ffb88bd25b82d63690311ee42c75b5b2582399ea50b759345920307b7",
+          "bytes": 2956
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7c96994854e8243f6514338c9798ad5a746e988c33ae5385bcde0c8dba406443",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "807bf7547fa14d16bb867a7928d95afe5d9c7b9dcfa02d1e4d99a5a25a023632",
+          "bytes": 26665
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select73-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "01f2d86fe371ddee389f98ae4bc0f85520fb4815ad9c3dc148bd38d9e0368ed1",
+          "bytes": 1536
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "20cf9cb99413b73e0e71016495f4b92c458fdc7b804002b001b3b399075defab",
+          "bytes": 2945
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "62a6a3ae015a016bb08a1600d6d894feaafe47f77773deafa063b3b798695463",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "19bb5791de21348befcd59c77f1e7a0cec6c97c2750bed28f87131df99bbf54c",
+          "bytes": 56894
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select73-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select73-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "a03819ff67106ff9c6d2b43de0a2508237f73ec18ed1ee25a56ef1ed372e286f",
+          "bytes": 1244
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "2b95dc4a1ed98ea7c36037957fc8f07b207fc6bd149b031ce2fb253f39a20844",
+          "bytes": 2968
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "0a5a137fa5c032294eda9f8b60bc1593e0a0519e8ed54787a636136c4f9c89f7",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "0d0be151db4c5ef6dc5427058e1ddb5126dfdeada30da16befa851ef75446868",
+          "bytes": 26611
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select101-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "a7aa1b154bef0559603128016aaacd9e1a328588c2d993d7c8e337ac28c201df",
+          "bytes": 1550
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "d663b65fdb5f939c58404076e58be2fb7b34aeaf079594c57ba83bb052a78ae9",
+          "bytes": 2952
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "8909992155a682f87cc626f8bf85511ce2dc57906b95a131171a2f769af6b969",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "cec85afb06bba3ea0b7f0454c6462e0a07a53b8421b713ec9f1787dcc640a6ab",
+          "bytes": 57323
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E1-select101-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E1-select101-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "2424374e434d86d7d9a07685c085deacb1d139b249087490d5c6af7a79bffd56",
+          "bytes": 1291
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "5ef3ad91c0db71f50f254817d07e285013a1cb9a86f7110ea654c079f80fa6e3",
+          "bytes": 2972
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7c96994854e8243f6514338c9798ad5a746e988c33ae5385bcde0c8dba406443",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "8abde9e82ab76f4083baf377626e26224f890333b1b511e8a028785516af8d75",
+          "bytes": 26668
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select42-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "4030fdbee2da5818754e7d922e9e592559ec834a61ae2fb2cd6260b58a66f562",
+          "bytes": 1496
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "c507e547f66b358b91f5224f7fe920c67658137c710ccbbaf7361fd53ff56679",
+          "bytes": 2933
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "48223f6df7e72ced1ca14f8303fe3540d621ae6137688992d7bd3b4f06ed79fa",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "fc114e49acf71b1443a953c19871e3b0433aa9824b23ee278c7b1fcf0efb300d",
+          "bytes": 57337
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select42-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "4368bb6e401bd80a804474d97c3e668b2b2ac070899d49213bf88e6641bfc6ac",
+          "bytes": 1258
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "fddf74e7f701d2fc9c51096ab62a034841977672de677555bdb1e4ebabeb458f",
+          "bytes": 2955
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7c96994854e8243f6514338c9798ad5a746e988c33ae5385bcde0c8dba406443",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "cbe0c2e46c5f6ccb3ad0d10eae525a7f35fef52c7e47289bdfd39da66a7412bf",
+          "bytes": 26667
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select42-train43-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "fdad9772fae50db2e4c9b76a460aab3a766123d293e6f40d0458eeb1f97c2061",
+          "bytes": 1522
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "c04dcbec82e8cc539760a8c9d6beac841135e4abe7ba8f9234cc7e7ba610fbb6",
+          "bytes": 2933
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "d36eca6004159bcd0a15e50a53fdbff485140e131ff49be4b028693206e66cbf",
+          "bytes": 156
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "63c01b789dbc91a7d282ed2176be2fbb4dd87fb7dbeff0da044b0207156aaa2c",
+          "bytes": 56796
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select42-train43-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train43-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "9dcc0502b1f15bb7cadab633c763f86f05a0272d59c606f27e6eafeca7f1e7d5",
+          "bytes": 1258
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "5fc713a33ea3fe7f4de258a55dd42e555f570b9c37d4524ae153d91224ddeb1b",
+          "bytes": 2955
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "a0672b8c98b1d7fc786986f3965eced5b9c9f930ecdbebe6a374a3817c7d1aff",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "8f46d4fd498f73bff200f1fe9affec01edc7c635071bc7bf0697037fa74d57fe",
+          "bytes": 26715
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select42-train44-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "76de729f924d14575ec0b2fd3de4f3a902c7f9393ce0cb540510b8066aaf3425",
+          "bytes": 1498
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "6efcaeb59f54246320e56245bced70268ef7dd89dbc6db0e0e945fc8ce762834",
+          "bytes": 2933
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "a44eda2a6cb908026591c2752d9b657a92d0d81400b271c8008a017feb59a3fd",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "6c76bf03b5e72321f1ff1c42581be8e71594748b59bc2d32c03a7f108ebbe5ce",
+          "bytes": 57195
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select42-train44-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select42-train44-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "33af987a8677771223f857c1b70280e446158c12e233e1e0378e86b098dcd1a6",
+          "bytes": 1244
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "bfaaf47e4db18ca33188d2fe806f1c45d3b51c68aad06eea0007e74a5d3a5e66",
+          "bytes": 2954
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "ac0f0e9b8ed5d933d8c1948a74a834cab7a32ea95763b948ea5ab3ac4911df7c",
+          "bytes": 103
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "fc87db59d0b53606acead65f146a4b5fa597d89f9b92b418676f7302d2211551",
+          "bytes": 26767
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select73-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "2196da0d9c76f43d1e08069fe13c93619467b5d79dc4b3ac5a2b4e9c9638e597",
+          "bytes": 1537
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "9935c41d92427ce659932d72da8b654ac9094c2ba7ba0d1cce5ac6226168381b",
+          "bytes": 2946
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "4ef542158f1454949f511024e8efae3bb5634c2648b7c323d9651c166ae40075",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "50e79dd7c9710fbcb591fb7e2902fbecb56d5f4de6d5517c9c6ba7db74840770",
+          "bytes": 58048
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select73-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select73-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "0e89a712a017673d7aedee8a98be6347257a67e539815f9a9f24481bfb3731d0",
+          "bytes": 1291
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "5f9aab3684e7c9edd3ec7ff2149bb6da8b134237f1e75fa2b047d220e742170c",
+          "bytes": 2967
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7c96994854e8243f6514338c9798ad5a746e988c33ae5385bcde0c8dba406443",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "bd8471117d8a2806b92ad9f4293f393e4d6b8716b5b20591630848b4a2f4d585",
+          "bytes": 26671
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select101-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "c9d80c95f76a167a7be551e8c78daa51284c3b634b3c6629c0432d3fd14b359f",
+          "bytes": 1522
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "a3f361c130f3d523ec34e1fb19bf0e7fbf401b8b06a173897f0612b6cdd9597f",
+          "bytes": 2950
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "f64a9133d568518e03d055de69757b91cf7336d5b13ab12e4ceeb2f690216618",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "c8d3005718db463ca38cbaa3f0632bd5cefbb47e217edb9647230ec20353b337",
+          "bytes": 58454
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E2-select101-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E2-select101-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "ca5576d813e7ef77baa565d28125b2b9ae3328abf915659b5a7304e2161ab928",
+          "bytes": 1291
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "2a5b21ecfdcdbd204883955cb72157f088c5e5cc649dcf509e77f465bd099bc5",
+          "bytes": 2972
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7c96994854e8243f6514338c9798ad5a746e988c33ae5385bcde0c8dba406443",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "29abf4b771b25e3a117faa768a0e93dcedf35b67e0fe4106ca785827f1ed6552",
+          "bytes": 26669
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select42-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "cce0f739ad27e5a5e9639884951d0bbd9487c3ae899acb0c85848fa222ba2140",
+          "bytes": 1477
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "1a72c2cb17d35f60821ad69ea1f7a6cd5f29934cca1610045dce773c2d37dbf8",
+          "bytes": 2936
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "bfc43dd2f2930227dc6b240df7b3231e23f856d2d4515bf995064c0e8ea3d056",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "81cb03a83abaa8bb1d8fb9ca50672fe961095ab943f39e571cfc9de134541945",
+          "bytes": 54460
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select42-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "a49adf842e804b9a7ea6906613719ddfb81fa5d6e51457ab2adce57bc6162927",
+          "bytes": 1292
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "ddb4ae633572d2100446e4574bee4843962d4f2972aec1e33fc653f38b33d9bc",
+          "bytes": 2956
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "cc1774162f8d183c72a8c9c327b839b90d6f680c5eb4738edb1c4382afc66bfe",
+          "bytes": 103
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "174e826357a0a845a8ed1f76caa73a50b74d5b974ca8387bb364e98867b99c8c",
+          "bytes": 26825
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select42-train43-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "e13782b21760295dd49552c6ad4f5ecfc0bfc0ef06eb43ac68d83c97e5fc9674",
+          "bytes": 1502
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "2039f10bd418e770d5abd2b4c31935289a6cbf1fde9c74d5bf45d171fde2b724",
+          "bytes": 2934
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "696dbb23afa058f9144ceb96091680a0efcd741e3026b4f9c24fb6d069fe4706",
+          "bytes": 156
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "1cb1831b4c3348b6905938927a0551bcdda24db9d912f50ccac3879023353d37",
+          "bytes": 56800
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select42-train43-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train43-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "fa88f15e8617dd1eb92bb8aaca5fae03ad73546b934d439f9e2ee11476f09127",
+          "bytes": 1277
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "05572b9a391e2fbdddfd0ced0e1b4198b1db8cf0071f2ebe959277f3dba444f8",
+          "bytes": 2956
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "4939529be184f85b5dea505f680505d673478ee8afdb20ba628e66dfc65e03dd",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "db398bd2589f2d7bbeb6cc4fb23c834179795d0804ad29561f24f6c8224202e7",
+          "bytes": 26777
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select42-train44-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "024dc0288e58adcbfb24551db8acca106f0a0ecc6bd3a4f7d744f622a783ebd1",
+          "bytes": 1477
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "5b9f67f99be00d7c13b6fc07c281ebfe55c1915e751bd6c72c5a7ddbaaf3c7b8",
+          "bytes": 2936
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "8f9534c9016eb95efbcea2e8fd59a41f0ecbc711e7d185bdd7cb6caad4865ddb",
+          "bytes": 156
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "42f0a6a5c22921d539310cfae696af93f3d840de101cab83588b924132a2d8c9",
+          "bytes": 55974
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select42-train44-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select42-train44-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "aabc143e5920fb57a362544ffd48303d5f3db0fa2d2ed1022ae1c2dbc6a7e89f",
+          "bytes": 1243
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "6db843503b7d3d9b0c396cab375ac1ef0de822638d9d55309deb42ab522b502f",
+          "bytes": 2957
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "ac0f0e9b8ed5d933d8c1948a74a834cab7a32ea95763b948ea5ab3ac4911df7c",
+          "bytes": 103
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "399876a6ba9aa4cb11859d025fbf295a6765b07320436ee618cded057670f8f4",
+          "bytes": 26779
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select73-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "8fe7b9f95fa3334500e72dedb09c9bb5563db9772f750e2c91af865e372c7b8b",
+          "bytes": 1524
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "7028e8162b458766e034cc506a8d670abce0702291cb407f774e9824d6c6c807",
+          "bytes": 2946
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7f54f44324ff86233d4dc2666664c6b6e4b4a91f415016fd65fe3c87a4a3ff74",
+          "bytes": 155
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "8697a6ed30848f42a447422eeacdf0856253ad6dd6e4cd0c64b1866bdeab3df9",
+          "bytes": 53356
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select73-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select73-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "d3e4976e1c0514e25da12b10f874c2cc3bc3abcc9b19e5a17b31218eaca04d7e",
+          "bytes": 1292
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "568d3687725e4e5ccdefa95788f84a176e6f79c42d9384b1cbded0d99c7fa41f",
+          "bytes": 2970
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "a0672b8c98b1d7fc786986f3965eced5b9c9f930ecdbebe6a374a3817c7d1aff",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "d2d4a7f3c3aea4fe235b0095c66f592208adace31ec97e0764f6d20ca4767495",
+          "bytes": 26723
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select101-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "f0d75cd130c212a144ee2e7fffbf1ade27663239d68c7ed02d6b0dd6d774c7d3",
+          "bytes": 1489
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "d98e299d622b172f052031b0048ac791f74e12edb1be63f90a5661ac1d481745",
+          "bytes": 2952
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7a49750dc4fcd3004a4ec11d994e48523dc69d50551231cec1404d5e21dddc94",
+          "bytes": 156
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "71b9dc2cd34eb66a92a898a427056e6e2086b964bb4eccbf8a4fbc71b2ce93d8",
+          "bytes": 53633
+        }
+      ]
+    },
+    {
+      "run_id": "R2-E3-select101-train42-unseen_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R2-E3-select101-train42-unseen_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "1d6ae687ef7811d3ca2e7f5c211cc1de95300a52a45c66d3f9967f1afa9787c0",
+          "bytes": 1292
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "53ba87081dcd7344db4bf4ee3c07162f4ce0c66373743a088b649fe31716c05a",
+          "bytes": 2974
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "a0672b8c98b1d7fc786986f3965eced5b9c9f930ecdbebe6a374a3817c7d1aff",
+          "bytes": 104
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "12b585eade3bc9ab0d750494e665b85d73accb26dd5d4b5cae4a805882aeb430",
+          "bytes": 26720
+        }
+      ]
     }
   ]
 }

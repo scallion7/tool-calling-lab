@@ -4,7 +4,7 @@
   "integrity_status": "unreviewed",
   "reason_code": "reviewer_usage_limit",
   "evaluation_type": "simulation_only",
-  "scope": "R2 selection-protocol-research-v1 implementation and predeclared campaign; no R2 GPU results yet",
+  "scope": "Completed R2 selection-protocol-research-v1: 45 planned runs (6 training, 39 evaluation), plus unchanged historical evidence; independent review remains unavailable",
   "previous_audit": {
     "git_commit": "a4bb44749231f2a4556e0d68b4c553ad8a4879a2",
     "path": "EXPERIMENT_AUDIT.json",
@@ -47,7 +47,64 @@
       "unique_adapters": 15,
       "remaining_campaign_gpu_hours": 2.0,
       "scope": "Read-only verbatim documentation command check; not an independent integrity audit."
-    }
+    },
+    "historical_files_unchanged": 259,
+    "historical_runs_unchanged": 58,
+    "historical_rescored_rows": 3768,
+    "historical_rows_with_raw_outputs_checked": 936,
+    "completed_campaign_runs": 45,
+    "completed_new_training_runs": 6,
+    "completed_evaluation_runs": 39,
+    "failed_or_timeout_runs": 0,
+    "r2_rescored_rows": 1368,
+    "r2_model_output_turns": 2778,
+    "r2_evaluation_fields_recomputed": 19152,
+    "r2_metric_fields_recomputed": 702,
+    "current_index_runs": 103,
+    "current_index_files": 457,
+    "r2_input_hash_checks": 585,
+    "r2_output_hash_checks": 153,
+    "r2_data_hash_checks": 141,
+    "r2_adapter_hash_checks": 60,
+    "training_adapters_checked": 15,
+    "training_artifact_hashes_checked": 99,
+    "training_log_rows_checked": 6338,
+    "unique_selections_reproduced": 9,
+    "input_token_range": [
+      199603,
+      199970
+    ],
+    "loss_token_range": [
+      7792,
+      7890
+    ],
+    "optimizer_steps_range": [
+      106,
+      107
+    ],
+    "r2_input_tokens_reconstructed": 1568089,
+    "r2_recorded_generated_tokens": 66967,
+    "r2_max_actual_prefix_tokens": 1107,
+    "r2_recorded_generation_length_range": [
+      1,
+      89
+    ],
+    "r2_actions_reconstructed": 2801,
+    "r2_tool_calls_reconstructed": 1454,
+    "r2_trajectories_with_multiple_actions_per_turn": 22,
+    "generated_token_verification_limit": "Generated token IDs were not retained; decoding skipped special tokens. Only range and aggregation were checked, not exact independent recovery of generated token counts.",
+    "reuse_validation": {
+      "exit_code": 0,
+      "reused_runs": 45,
+      "new_runs": 0,
+      "ledger_report_index_byte_identical": true
+    },
+    "evidence_tasks": [
+      "/root/historical_check",
+      "/root/training_evidence",
+      "/root/r2_results",
+      "/root/doc_witness"
+    ]
   },
   "resource_baseline": {
     "completed_runs": 58,
@@ -98,6 +155,46 @@
     {
       "priority": "human_review",
       "action": "The 40 review references are pending; only actual human review may set reviewer and approval fields."
+    },
+    {
+      "priority": "human_review",
+      "action": "Prioritize the four inventory_count prompts with redundant product_ids guidance; retain original R2 data, denominators and scores."
     }
+  ],
+  "implementation_git_commit": "93259befa3d4be821f3990b7a326b31c35fe29cf",
+  "completed_resources": {
+    "completed_runs": 103,
+    "campaign_gpu_hours": 0.7542880568239427,
+    "project_gpu_hours": 2.1750077509880077,
+    "remaining_project_gpu_hours": 9.824992249011991,
+    "external_cost": 0,
+    "gpu_uuid": "GPU-3e47ca47-4da9-3c19-9459-f699b6f9fa7e",
+    "active_project_runs": 0
+  },
+  "result_references": {
+    "numerical_report": "reports/experiments.json#research_comparison",
+    "raw_artifact_index": "artifacts/manifests/runs.json",
+    "interpretation_and_case_references": "docs/EXPERIMENT_LOG.md#r2完成记录与解释",
+    "human_review_queue": "data/review_queue.json"
+  },
+  "result_file_sha256": {
+    "reports/experiments.json": "sha256:1b5bff58e627f2b513e7f0f3eb0ac940f41fd2ee548b47b6ea12d9fa384fe56f",
+    "artifacts/manifests/runs.json": "sha256:68963f8497ac39820e35a9bd242acf7ae5f54ef32bd284ccab514911f866602d",
+    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "sha256:d66d99cdc4b444fb495ad2357c48c650dae7f98964d6513cd69bb49ca0bcda93"
+  },
+  "known_data_issue": {
+    "group": "filter:inventory_count",
+    "tasks": 4,
+    "issue": "Count-only answer instruction includes redundant product_ids sorting guidance, potentially inducing extra fields.",
+    "discovered": "Post-campaign result analysis",
+    "disposition": "Frozen tasks and scores unchanged; prioritize actual human review and resolve on a future independently frozen test.",
+    "split": "unseen_test"
+  },
+  "claim_limits": [
+    "No overall advantage for error stratification over random is established.",
+    "Native multi-call admission does not establish a stable test success improvement; prompts and parser contract vary together.",
+    "Two intersecting one-factor slices, not a full factorial; cluster intervals are conditional and do not cover all random seeds.",
+    "Small synthetic task groups, JSON terminal contract, unreviewed human queue, and known prompt interference restrict claims.",
+    "All three test generations have entered analysis; later improvements require a fresh independently frozen test."
   ]
 }
