@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-- 阶段：单卡原型及三种子 E0/E1/E2/E3 探索已完成；接续代码 83 项测试通过，全部 9 组历史训练保存重载成功。数据人工审核尚未完成。
+- 阶段：单卡原型、三种子 E0/E1/E2/E3 探索及新任务协议活动均已完成；83 项测试通过，全部 9 组历史训练保存重载成功。数据人工审核尚未完成。
 - 实验时核验 3 × RTX 3090 24GB，本轮绑定一张空闲卡的 UUID。2026-11-17 收尾时仅两卡可见、原训练卡不可见，当前状态见环境记录与服务器接续。总额度 12 GPU 小时，单次最多 2 小时，外部费用 0。
 - 使用固定 revision 的 Qwen2.5-1.5B-Instruct；BF16 LoRA 已经前反向、保存重载试跑及本轮训练验证，最长实测 teacher prefix 为 598 token。
 - GitHub 私有仓库：[scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)。规划文档纳入 Git 版本管理，服务器接续按下方说明进行。
@@ -48,7 +48,7 @@ uv run --locked tool-lab build-data
 
 ## 输出协议与限制
 
-每次输出一个 JSON 动作：`call`、`clarify` 或 `answer`，最多 4 步。工具返回真实执行结果；终止答案按请求字段检查，要求成功调用证据。缺参和无需工具任务不允许多余调用。工具目前只读，任务时钟固定，尚无写操作状态变更评测。推理使用原始 chat template、贪心解码且无 JSON 约束，所有方法一致。
+历史 E0/E1/E2/E3 活动统一采用 legacy 协议，每次输出一个 JSON 动作：`call`、`clarify` 或 `answer`，最多 4 步。工具返回真实执行结果；终止答案按请求字段检查，要求成功调用证据。缺参和无需工具任务不允许多余调用。工具目前只读，任务时钟固定，尚无写操作状态变更评测。历史活动的 chat template 与无约束贪心解码一致；新增 P1 活动比较三种提示词/工具协议，均使用相同动作数、上下文及生成长度上限，具体差异见下文。
 
 样本以完整参考轨迹选取；所有 teacher prefix 都计入非 padding 输入 token，只有 assistant completion 参与 loss，分别记录两种 token 数。不 packing、不截断，1% 预算容差不足即拒绝运行。E2 使用固定 E0 开发集错误类型权重和同一 E0 对候选池的错误分层，E3 额外鼓励模板簇多样性。数据生成和池诊断成本另计。
 
@@ -62,4 +62,8 @@ uv run --locked tool-lab build-data
 
 后续优先人工审核任务和业务状态、补充更强提示词/原生工具协议基线、扩大未见工具类型，并测试不同选样种子。当前测试已参与本轮报告，后续若据此改进，需要新的独立测试任务。中途训练恢复、独立工具选择/参数/错误恢复指标和 BFCL 尚未完成。
 
-接续开发已添加新的独立任务组（24 dev／72 test）、有序调用约束、失败细分和三种原始模型协议。活动规格见 [protocol_campaign.json](configs/protocol_campaign.json)，运行入口见 [服务器接续](docs/SERVER_HANDOFF.md#新任务上的协议基线)。`native` 按 [Qwen2.5 官方工具协议](https://qwen.readthedocs.io/en/v2.5/framework/function_call.html) 使用原生工具模板，终止答案仍为项目 JSON；不将它称为无约束原生端到端能力。GPU 1 按 UUID 绑定，沿用累计账本。预定活动的实际完成数、token 用量和结果统一见 reports/experiments.json 的 protocol_comparison 与 runs；人工审核仍未完成。
+接续开发已完成新的独立任务组（24 dev／72 test）、有序调用约束、失败细分和三种原始模型协议的 15 次预定评测。活动规格见 [protocol_campaign.json](configs/protocol_campaign.json)，运行入口见 [服务器接续](docs/SERVER_HANDOFF.md#新任务上的协议基线)。`native` 按 [Qwen2.5 官方工具协议](https://qwen.readthedocs.io/en/v2.5/framework/function_call.html) 使用原生工具模板，终止答案仍为项目 JSON；不将它称为无约束原生端到端能力。GPU 1 按 UUID 绑定，沿用累计账本。唯一数值报告的 protocol_comparison、runs 和 failure_analysis 分别记录比较、用量与失败案例引用。
+
+新测试上 legacy／explicit_json／native 原始模型成功数为 10／10／26（各 72 题）；native 相对明确 JSON 的差值区间较宽并覆盖零，不能声称稳定优势。提示词、模板和调用表示共同变化，不能把差异归因于单一语法。已有 E1/E2/E3 三种子平均成功率均为 75.46%，仍不支持选样策略优于随机。新集合仍是同域自动任务；其中六道偶数计数题答案恒为 3，不支持一般计数能力结论。人工审核、不同工具类型和额外选样种子仍待完成；本轮新测试也已进入结果分析，未来据此优化需另建独立测试。
+
+P1 是“每轮单调用＋JSON 终止”的受限原生基线：native 的 35 次 test 格式失败中，22 次是同轮生成多个工具调用，违反本轮合同，但不等于违反 Qwen 一般原生工具语法。此处格式失败率不能直接解释为模型原生工具语法错误率。

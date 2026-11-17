@@ -42,8 +42,10 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
               "protocol_comparison": protocol_comparison(rows),
               "failure_analysis": failure_analysis(rows),
               "limitations": ["自动数据，人工审核未完成", "有限模板簇和两个同类未见查表工具", "各方法仅一个固定选样种子，三个训练种子",
+                              "新集合仍为已有工具；六道 count_even 测试答案均为3，不支持一般计数推理能力结论",
                               "首轮测试已用于后续开发；协议活动使用另行冻结的新任务，不重新调参", "不支持中途训练恢复；辅助指标尚未全部独立实现",
                               "原生基线仅工具调用协议原生，终止答案仍用项目JSON；不同协议输入长度不同，推理token单列",
+                              "原生基线每轮仅允许一个调用；其格式失败包含本合同拒绝的多调用输出，不等于一般Qwen原生语法失败",
                               "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"]}
     write_json(report_path, result)
     write_json(manifest_path, {"root": str(root), "runs": manifests})
