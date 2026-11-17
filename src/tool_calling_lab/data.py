@@ -2,6 +2,7 @@
 import json
 import random
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 
 from .evaluation import evaluate, summarize
@@ -134,6 +135,12 @@ def generate(seed=42):
 
 
 def reference_actions(task):
+    if "reference_trace" in task:
+        trace = task["reference_trace"]
+        if (not isinstance(trace, list) or not trace or len(trace) > task["max_actions"]
+                or trace[-1] != task["goal"]["terminal"]):
+            raise ValueError("Invalid explicit reference trace")
+        return deepcopy(trace)
     return [{"type": "call", **c} for c in task["goal"]["required_calls"]] + [task["goal"]["terminal"]]
 
 

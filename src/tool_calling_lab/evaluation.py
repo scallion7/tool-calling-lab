@@ -8,9 +8,12 @@ from .sandbox import Sandbox
 EVALUATOR_VERSION = "execution-v1.1-numeric"
 ORDERED_EVALUATOR_VERSION = "execution-v1.2-ordered"
 OBSERVED_EVALUATOR_VERSION = "execution-v1.3-observed"
+RECOVERY_EVALUATOR_VERSION = "execution-v1.4-controlled-recovery"
 
 
 def evaluator_version(tasks):
+    if any("recovery" in t or "fault_plan" in t["state"] for t in tasks):
+        return RECOVERY_EVALUATOR_VERSION
     if any(t["goal"].get("require_observation_between_calls") for t in tasks):
         return OBSERVED_EVALUATOR_VERSION
     return ORDERED_EVALUATOR_VERSION if any(t["goal"].get("enforce_call_order") for t in tasks) else EVALUATOR_VERSION
@@ -129,13 +132,41 @@ def evaluate(task, actions, max_actions=4, action_turns=None):
         failure = errors[0]
     else:
         failure = None
-    return {"task_id": task["id"], "group": task["group"], "family": task["family"],
+    result = {"task_id": task["id"], "group": task["group"], "family": task["family"],
             "success": success, "format_valid": format_valid, "failure": failure,
             "calls": calls, "call_count": len(calls), "unnecessary_calls": extra,
             "required_calls": len(matched), "matched_calls": sum(matched),
             "clarification_task": goal["terminal"]["type"] == "clarify",
             "clarification_correct": success and goal["terminal"]["type"] == "clarify",
             "errors": errors}
+    if "recovery" in task or "fault_plan" in task["state"]:
+        observed_retries = 0
+        events = []
+        for event in sandbox.fault_events:
+            failed_call = event["call_index"]
+            failed_turn = action_turns[call_indices[failed_call]] if action_turns is not None else None
+            retry_index = None
+            for index in range(failed_call + 1, len(calls)):
+                call = calls[index]
+                if (action_turns is not None
+                        and action_turns[call_indices[index]] > failed_turn
+                        and call["tool"] == event["tool"]
+                        and equal(call["arguments"], event["arguments"])
+                        and "error" not in call["result"]):
+                    retry_index = index
+                    observed_retries += 1
+                    break
+            events.append({**event, "action_index": call_indices[failed_call],
+                           "generation_turn": failed_turn, "observed_retry_call_index": retry_index})
+        metadata = task.get("recovery", {})
+        result["controlled_recovery"] = {
+            "pair_id": metadata.get("pair_id"), "condition": metadata.get("condition", "fault"),
+            "planned": len(sandbox.fault_plan), "injected": len(events),
+            "observed_retries": observed_retries,
+            "recovered": bool(success and events and observed_retries == len(events)),
+            "events": events,
+        }
+    return result
 
 
 def summarize(results):
@@ -143,7 +174,7 @@ def summarize(results):
     required = sum(r["required_calls"] for r in results)
     calls = sum(r["call_count"] for r in results)
     clarification = sum(r["clarification_task"] for r in results)
-    return {"tasks": n, "successes": sum(r["success"] for r in results),
+    summary = {"tasks": n, "successes": sum(r["success"] for r in results),
             "task_success_rate": sum(r["success"] for r in results) / n if n else None,
             "format_valid_rate": sum(r["format_valid"] for r in results) / n if n else None,
             "required_call_recall": {"numerator": sum(r["matched_calls"] for r in results), "denominator": required},
@@ -154,3 +185,32 @@ def summarize(results):
             "by_family": {family: {"tasks": sum(r["family"] == family for r in results),
                                     "successes": sum(r["success"] for r in results if r["family"] == family)}
                           for family in sorted({r["family"] for r in results})}}
+    recovery_rows = [r for r in results if "controlled_recovery" in r]
+    if recovery_rows:
+        evidence = [r["controlled_recovery"] for r in recovery_rows]
+        pairs = {}
+        for row in recovery_rows:
+            item = row["controlled_recovery"]
+            if item["pair_id"] is not None:
+                conditions = pairs.setdefault(item["pair_id"], {})
+                if item["condition"] in conditions:
+                    raise ValueError("Duplicate controlled recovery pair condition")
+                conditions[item["condition"]] = row["success"]
+        differences = [int(conditions["fault"]) - int(conditions["clean"])
+                       for conditions in pairs.values() if set(conditions) == {"clean", "fault"}]
+        summary["controlled_recovery"] = {
+            "tasks": len(recovery_rows),
+            "planned_faults": sum(e["planned"] for e in evidence),
+            "injected_faults": sum(e["injected"] for e in evidence),
+            "recovery_given_exposure": {"numerator": sum(e["recovered"] for e in evidence),
+                                       "denominator": sum(e["injected"] > 0 for e in evidence)},
+            "fault_assignment_success": {
+                "numerator": sum(r["success"] for r in recovery_rows if r["controlled_recovery"]["condition"] == "fault"),
+                "denominator": sum(e["condition"] == "fault" for e in evidence)},
+            "clean_assignment_success": {
+                "numerator": sum(r["success"] for r in recovery_rows if r["controlled_recovery"]["condition"] == "clean"),
+                "denominator": sum(e["condition"] == "clean" for e in evidence)},
+            "complete_pairs": len(differences),
+            "mean_paired_success_difference": sum(differences) / len(differences) if differences else None,
+        }
+    return summary

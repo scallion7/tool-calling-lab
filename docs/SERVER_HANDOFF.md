@@ -195,3 +195,34 @@ uv run --locked --extra train tool-lab show-case --run-id P1-E1-seed42-test --ta
 R2已完成45/45项：6次新训练、39次评测。运行源码固定提交为 `93259befa3d4be821f3990b7a326b31c35fe29cf`；累计103次completed，无失败/超时。新增0.7542880568239427 GPU小时，累计2.1750077509880077，剩余9.824992249011991；GPU1已空闲。原样重跑R2入口45项全复用，账本与两个规范报告字节不变，零额外GPU。后续源码变化仍需遵守复用哈希检查，不能改旧运行记录绕过。
 
 本轮测试已进入分析，不再用于后续改进的独立验证。完整独立审计因服务usage limit未完成，当前为REVIEW_UNAVAILABLE；确定性工程校验已完成但不作为替代。40条人工审核引用仍pending，优先检查inventory_count的冗余product_ids排序提示；冻结数据和评分未改，详细案例引用见EXPERIMENT_LOG。
+
+### R3 当前入口
+
+R3沿用同一Python环境、模型缓存、GPU1 UUID和累计账本；总预算起点103项/2.1750077509880077小时。每次启动重新检查占用，本轮准备期间曾有外部进程占用GPU1，进程自行退出后恢复空闲，没有操作其他项目进程。
+
+```bash
+uv run --locked --extra train tool-lab build-remediation-data
+uv run --locked --extra train tool-lab audit-data
+uv run --locked --extra train tool-lab review-queue
+uv run --locked --extra train pytest -q
+uv run --locked --extra train python scripts/run_remediation.py --dry-run
+```
+
+dry-run应显示50项计划、6次新训练、44次评测、9个适配器和本轮剩余额度。数据质量报告唯一保存在`reports/data_quality.json`，机器警告引用原任务而不复制完整数据；历史问题不因此被静默修正。审核队列保留R2的40项并追加R3的78项，当前均pending。
+
+确认工作区已提交且GPU1空闲后执行：
+
+```bash
+uv run --locked --extra train python scripts/run_remediation.py
+```
+
+失败记录不覆盖；只复用完成且输入、源码、适配器、输出哈希一致的结果。旧P1/R2运行的执行源码哈希与当前R3不同，原入口会拒绝复用；历史结果读取用`tool-lab report`，需要其原运行入口时使用原冻结提交，不修改旧记录绕过检查。新轨迹额外保留生成token IDs，支持对原文和生成计数的核验。
+
+人工审核人员可先查看任务，再显式记录结论。以下第二条仅为人工操作模板，由审核人员替换身份及实际判断，不由自动开发流程执行：
+
+```bash
+uv run --locked --extra train tool-lab review-task --manifest data/manifests/remediation.json --task-id remediation-test-crossnight_net_minutes-000
+uv run --locked --extra train tool-lab record-review --manifest data/manifests/remediation.json --task-id remediation-test-crossnight_net_minutes-000 --status needs_changes --reviewer '实际审核人' --notes '填写真实审核发现'
+```
+
+人工结论必须具名且有说明；覆盖已有结论需显式`--replace --replacement-reason`，旧结论保留在同一队列行的历史元数据中。该工具不认证人的身份，也不能让机器检查自动成为人工通过。

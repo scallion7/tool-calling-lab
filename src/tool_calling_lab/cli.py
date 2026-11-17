@@ -18,9 +18,28 @@ def main():
     research = commands.add_parser("build-research-data")
     research.add_argument("--root", default="~/artifacts/tool-calling-lab")
     research.add_argument("--manifest", default="data/manifests/research.json")
+    remediation = commands.add_parser("build-remediation-data")
+    remediation.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    remediation.add_argument("--manifest", default="data/manifests/remediation.json")
     review = commands.add_parser("review-task")
     review.add_argument("--manifest", default="data/manifests/research.json")
     review.add_argument("--task-id", required=True)
+    quality = commands.add_parser("audit-data")
+    quality.add_argument("--manifests", nargs="+", default=["data/manifests/synthetic.json", "data/manifests/holdout.json",
+                                                           "data/manifests/research.json", "data/manifests/remediation.json"])
+    quality.add_argument("--queue", default="data/review_queue.json")
+    quality.add_argument("--output", default="reports/data_quality.json")
+    queue = commands.add_parser("review-queue")
+    queue.add_argument("--queue", default="data/review_queue.json")
+    decision = commands.add_parser("record-review", help="Record a human operator's explicit review; never performs automatic approval")
+    decision.add_argument("--queue", default="data/review_queue.json")
+    decision.add_argument("--task-id", required=True)
+    decision.add_argument("--manifest")
+    decision.add_argument("--status", choices=["approved", "rejected", "needs_changes"], required=True)
+    decision.add_argument("--reviewer", required=True)
+    decision.add_argument("--notes", required=True)
+    decision.add_argument("--replace", action="store_true")
+    decision.add_argument("--replacement-reason")
     case = commands.add_parser("show-case")
     case.add_argument("--root", default="~/artifacts/tool-calling-lab")
     case.add_argument("--run-id", required=True)
@@ -32,8 +51,8 @@ def main():
     run.add_argument("--config", default="configs/model.json")
     run.add_argument("--manifest", default="data/manifests/synthetic.json")
     run.add_argument("--hours", type=float, default=2)
-    run.add_argument("--strategy", choices=["random", "error", "diverse"], default="random")
-    run.add_argument("--split", choices=["train", "dev", "test", "unseen_test"], default="dev")
+    run.add_argument("--strategy", choices=["random", "error", "diverse", "random_added", "targeted_added"], default="random")
+    run.add_argument("--split", choices=["train", "dev", "test", "unseen_test", "recovery_test"], default="dev")
     run.add_argument("--seed", type=int, default=42)
     run.add_argument("--selection-seed", type=int)
     run.add_argument("--campaign")
@@ -65,8 +84,28 @@ def main():
         from .research_data import build_research_dataset
         print(json.dumps(build_research_dataset(args.root, args.manifest), ensure_ascii=False, indent=2))
     elif args.command == "review-task":
-        from .research_data import review_task
-        print(json.dumps(review_task(args.manifest, args.task_id), ensure_ascii=False, indent=2))
+        from .review import inspect_task
+        print(json.dumps(inspect_task(args.manifest, args.task_id), ensure_ascii=False, indent=2))
+    elif args.command == "build-remediation-data":
+        from .remediation_data import build_remediation_dataset
+        from .review import merge_review_queue, sample_review_references
+        result = build_remediation_dataset(args.root, args.manifest)
+        from pathlib import Path
+        merge_review_queue(Path(args.manifest).parent.parent / "review_queue.json", sample_review_references(args.manifest))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.command == "audit-data":
+        from .review import quality_audit
+        result = quality_audit(args.manifests, args.queue)
+        write_json(args.output, result)
+        print(json.dumps({k: result[k] for k in ("status", "tasks_checked", "finding_counts", "review_queue")}, ensure_ascii=False, indent=2))
+    elif args.command == "review-queue":
+        from .review import validate_review_queue
+        print(json.dumps(validate_review_queue(args.queue), ensure_ascii=False, indent=2))
+    elif args.command == "record-review":
+        from .review import record_human_review
+        print(json.dumps(record_human_review(args.queue, args.task_id, args.status, args.reviewer, args.notes,
+                                             manifest=args.manifest, replace=args.replace,
+                                             replacement_reason=args.replacement_reason), ensure_ascii=False, indent=2))
     elif args.command == "show-case":
         from .diagnostics import show_case
         print(json.dumps(show_case(args.root, args.run_id, args.task_id), ensure_ascii=False, indent=2))

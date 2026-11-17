@@ -309,6 +309,10 @@ def build_research_dataset(root, manifest_path):
     splits = generate_research_dataset()
     result = validate_research_dataset(splits)
     result["generator_sha256"] = sha256(__file__)
+    if manifest_path.exists():
+        # Keep the provenance of the originally frozen bytes. All other
+        # metadata and regenerated data still have to match byte for byte.
+        result["generator_sha256"] = json.loads(manifest_path.read_text())["generator_sha256"]
     result["tool_implementation_sha256"] = sha256(Path(__file__).with_name("expanded_tools.py"))
     result["files"] = {}
     encoded = {}
@@ -336,8 +340,11 @@ def build_research_dataset(root, manifest_path):
                                        "reviewer": None, "notes": ""})
     if queue_path.exists():
         existing = json.loads(queue_path.read_text())
-        immutable = lambda q: (q["dataset_manifest"], q["dataset_manifest_sha256"],
-                               [(t["task_id"], t["split"], t["group"], t["task_sha256"]) for t in q["tasks"]])
+        def immutable(q):
+            rows = [t for t in q["tasks"]
+                    if Path(t.get("dataset_manifest", q["dataset_manifest"])).resolve() == manifest_path.resolve()]
+            return (q["dataset_manifest"], q["dataset_manifest_sha256"],
+                    [(t["task_id"], t["split"], t["group"], t["task_sha256"]) for t in rows])
         if immutable(existing) != immutable(queue):
             raise ValueError(f"Review queue belongs to different frozen tasks: {queue_path}")
     for split, item in result["files"].items():

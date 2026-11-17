@@ -1,0 +1,387 @@
+{
+  "version": "remediation-suite-v1",
+  "seed": 9327,
+  "review_status": "automatic_only_pending_human_review",
+  "split_counts": {
+    "train": 384,
+    "dev": 24,
+    "test": 48,
+    "unseen_test": 24,
+    "recovery_test": 24
+  },
+  "group_counts": {
+    "train": 12,
+    "dev": 6,
+    "test": 12,
+    "unseen_test": 6,
+    "recovery_test": 3
+  },
+  "category_counts": {
+    "train": {
+      "arithmetic": 64,
+      "clarification": 64,
+      "decision": 64,
+      "dependency": 64,
+      "fields": 64,
+      "lookup": 64
+    },
+    "dev": {
+      "arithmetic": 8,
+      "decision": 8,
+      "dependency": 4,
+      "fields": 4
+    },
+    "test": {
+      "arithmetic": 20,
+      "decision": 8,
+      "dependency": 12,
+      "fields": 8
+    },
+    "unseen_test": {
+      "heldout_analytic": 24
+    },
+    "recovery_test": {
+      "controlled_recovery": 24
+    }
+  },
+  "reference_validation": {
+    "tasks": 504,
+    "successes": 504,
+    "task_success_rate": 1.0,
+    "format_valid_rate": 1.0,
+    "required_call_recall": {
+      "numerator": 564,
+      "denominator": 564
+    },
+    "clarification": {
+      "numerator": 64,
+      "denominator": 64
+    },
+    "unnecessary_calls": {
+      "numerator": 12,
+      "denominator": 576
+    },
+    "mean_call_count": 1.1428571428571428,
+    "failures": {},
+    "by_family": {
+      "ceil_installments": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "converted_length_batch": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "converted_mass_net": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "crossnight_net_minutes": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "direct_interval_count": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "discounted_quantity": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "elapsed_minus_break": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "hours_complete": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "inventory_contains_id": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "inventory_count_enough": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "order_category_match": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "order_identifiers": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "order_net_missing_id": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "order_product_stock_value": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "order_product_surcharge": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "order_vs_two_products": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "orders_mean_exceeds": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "orders_mean_total": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "policy_complete": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "policy_opened_missing_category": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "policy_wrapped_record": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "price_inside_band": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "price_pair_sum": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "price_square": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "product_nested_identity": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "product_policy_condition": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "product_policy_nested": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "product_public_summary": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "reserve_with_buffer": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "shipping_days_and_carrier": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "shipping_in_window": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "shipping_nested": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "stock_complete": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "stock_none": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "stock_reorder": {
+        "tasks": 32,
+        "successes": 32
+      },
+      "stock_safety_margin": {
+        "tasks": 8,
+        "successes": 8
+      },
+      "two_product_category_match": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "two_product_price_gap": {
+        "tasks": 4,
+        "successes": 4
+      },
+      "two_stores_longer": {
+        "tasks": 4,
+        "successes": 4
+      }
+    },
+    "controlled_recovery": {
+      "tasks": 24,
+      "planned_faults": 12,
+      "injected_faults": 12,
+      "recovery_given_exposure": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "fault_assignment_success": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "clean_assignment_success": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "complete_pairs": 12,
+      "mean_paired_success_difference": 0.0
+    }
+  },
+  "recovery_validation": {
+    "tasks": 24,
+    "pairs": 12,
+    "groups": 3,
+    "reference_validation": {
+      "tasks": 24,
+      "successes": 24,
+      "task_success_rate": 1.0,
+      "format_valid_rate": 1.0,
+      "required_call_recall": {
+        "numerator": 24,
+        "denominator": 24
+      },
+      "clarification": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "unnecessary_calls": {
+        "numerator": 12,
+        "denominator": 36
+      },
+      "mean_call_count": 1.5,
+      "failures": {},
+      "by_family": {
+        "product_public_summary": {
+          "tasks": 8,
+          "successes": 8
+        },
+        "shipping_days_and_carrier": {
+          "tasks": 8,
+          "successes": 8
+        },
+        "stock_safety_margin": {
+          "tasks": 8,
+          "successes": 8
+        }
+      },
+      "controlled_recovery": {
+        "tasks": 24,
+        "planned_faults": 12,
+        "injected_faults": 12,
+        "recovery_given_exposure": {
+          "numerator": 12,
+          "denominator": 12
+        },
+        "fault_assignment_success": {
+          "numerator": 12,
+          "denominator": 12
+        },
+        "clean_assignment_success": {
+          "numerator": 12,
+          "denominator": 12
+        },
+        "complete_pairs": 12,
+        "mean_paired_success_difference": 0.0
+      }
+    },
+    "scope": "One deterministic retryable read error per fault task, with a same-argument retry hint. Prompt duplication is intentional only within a matched clean/fault pair. Recovery requires a successful matching retry in a later generation turn and final task success."
+  },
+  "answer_diversity": {
+    "recovery:product_public_summary": 4,
+    "recovery:shipping_days_and_carrier": 4,
+    "recovery:stock_safety_margin": 4,
+    "remediation:ceil_installments": 4,
+    "remediation:converted_length_batch": 4,
+    "remediation:converted_mass_net": 4,
+    "remediation:crossnight_net_minutes": 3,
+    "remediation:direct_interval_count": 2,
+    "remediation:discounted_quantity": 4,
+    "remediation:elapsed_minus_break": 14,
+    "remediation:hours_complete": 14,
+    "remediation:inventory_contains_id": 2,
+    "remediation:inventory_count_enough": 2,
+    "remediation:order_category_match": 2,
+    "remediation:order_identifiers": 32,
+    "remediation:order_product_stock_value": 4,
+    "remediation:order_product_surcharge": 28,
+    "remediation:order_vs_two_products": 2,
+    "remediation:orders_mean_exceeds": 2,
+    "remediation:orders_mean_total": 4,
+    "remediation:policy_complete": 4,
+    "remediation:policy_wrapped_record": 4,
+    "remediation:price_inside_band": 2,
+    "remediation:price_pair_sum": 29,
+    "remediation:price_square": 4,
+    "remediation:product_nested_identity": 4,
+    "remediation:product_policy_condition": 2,
+    "remediation:product_policy_nested": 32,
+    "remediation:reserve_with_buffer": 2,
+    "remediation:shipping_in_window": 2,
+    "remediation:shipping_nested": 3,
+    "remediation:stock_complete": 22,
+    "remediation:stock_none": 2,
+    "remediation:stock_reorder": 2,
+    "remediation:two_product_category_match": 2,
+    "remediation:two_product_price_gap": 4,
+    "remediation:two_stores_longer": 3
+  },
+  "prior_datasets": [
+    "synthetic-v1",
+    "fresh-holdout-v1",
+    "research-suite-v1"
+  ],
+  "separation_checks": [
+    "globally unique task IDs",
+    "exact and entity/number-normalized historical request exclusion",
+    "declared group and operation-skeleton isolation across current splits"
+  ],
+  "heldout_tool_scope": "Analytic schemas absent from R3 training/development; exposed in prior R2 evaluation and not claimed unseen to pretraining.",
+  "limitations": [
+    "Generated simulation and references await actual human review.",
+    "Declared skeleton and lexical screens are finite checks, not proof of broad semantic independence.",
+    "Nested/wrapped records assess output-contract transfer over known fields, not new business semantics.",
+    "The three-call workflow uses order-derived product_id for both later calls; it enforces an observed sequence, not three successive parameter dependencies.",
+    "product_policy_condition composes a previously exposed eligibility predicate with category lookup, not a new atomic decision rule.",
+    "Clarification training intentionally retains previously exposed basic behavior.",
+    "Recovery clean/fault pairs intentionally share the same user request and business state within one split.",
+    "Historical R2 inventory_count prompts remain unchanged; new analytic tasks use explicit disjoint output contracts."
+  ],
+  "generator_sha256": "9c265fc7b47190da03fcba4632f90e38eab8aff7711e493325ae6751bdb67ddb",
+  "recovery_generator_sha256": "2f3705d281860032cb829d70602da2a8f06423ae3df9759b3794f4b6f1b6a99f",
+  "files": {
+    "train": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/train.jsonl",
+      "sha256": "aeb3031d411e8afe65f6049f8f00f5b8afa3e1397fb0cf61b6055a6b65f7bed6"
+    },
+    "dev": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/dev.jsonl",
+      "sha256": "f2e2bd53cd972cdbc74a73c43c54c0d90b505d64a2110e2827c5830590469510"
+    },
+    "test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/test.jsonl",
+      "sha256": "7cecf08e1fa3b2e0b238afa7e341e909dd320c8aceef3fd7be2db57d07e6ed46"
+    },
+    "unseen_test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/unseen_test.jsonl",
+      "sha256": "6b4211185993d99ea0ac1c7f987782404a413aba0d10b7f5ccf614538445f4e4"
+    },
+    "recovery_test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/recovery_test.jsonl",
+      "sha256": "0830d0cf78fbdc17941b3924b14fc048c1a4c63ca68f1e78fe595438727f9e7f"
+    }
+  }
+}

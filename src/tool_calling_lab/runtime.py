@@ -46,7 +46,7 @@ def campaign_remaining_hours(spec, entries):
 def execution_source_hashes():
     directory = Path(__file__).parent
     names = ("worker.py", "protocol.py", "evaluation.py", "sandbox.py", "unseen_tools.py",
-             "expanded_tools.py", "selection.py", "data.py")
+             "expanded_tools.py", "selection.py", "data.py", "remediation_selection.py", "recovery.py")
     return {name: sha256(directory / name) for name in names if (directory / name).exists()}
 
 

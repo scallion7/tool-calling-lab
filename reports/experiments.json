@@ -3847,6 +3847,539 @@
       "Bootstrap intervals resample task groups conditional on these observed models and subsets."
     ]
   },
+  "remediation_comparison": {
+    "specification": "configs/remediation_campaign.json",
+    "manifest": "data/manifests/remediation.json",
+    "planned_runs": 50,
+    "completed_runs": 0,
+    "complete": false,
+    "planned_evaluation_runs": 44,
+    "completed_evaluation_runs": 0,
+    "planned_new_training_runs": 6,
+    "completed_new_training_runs": 0,
+    "missing_or_incomplete_runs": [
+      {
+        "run_id": "R3-base-legacy-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-base-legacy-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-base-legacy-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-base-legacy-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-base-native-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-base-native-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-base-native-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-base-native-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train42-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train42-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train42-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train42-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train43-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train43-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train43-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train43-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train44-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train44-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train44-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-original-train44-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train42",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train42-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train42-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train42-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train42-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train43",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train43-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train43-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train43-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train43-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train44",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train44-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train44-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train44-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-random_added-train44-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train42",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train42-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train42-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train42-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train42-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train43",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train43-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train43-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train43-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train43-recovery_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train44",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train44-dev",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train44-test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train44-unseen_test",
+        "status": "not_started"
+      },
+      {
+        "run_id": "R3-targeted_added-train44-recovery_test",
+        "status": "not_started"
+      }
+    ],
+    "selection_seed": 42,
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "base_protocols": [],
+    "methods": {
+      "original": {
+        "dev": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "unseen_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "recovery_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        }
+      },
+      "random_added": {
+        "dev": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "unseen_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "recovery_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        }
+      },
+      "targeted_added": {
+        "dev": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "unseen_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        },
+        "recovery_test": {
+          "complete": false,
+          "seeds": [],
+          "missing_seeds": [
+            42,
+            43,
+            44
+          ],
+          "tasks_per_seed": null,
+          "successes": [],
+          "mean_success_rate": null,
+          "training_seed_sd": null,
+          "by_category": {}
+        }
+      }
+    },
+    "paired_comparisons": [
+      {
+        "contrast": "targeted_added-random_added",
+        "split": "dev",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "targeted_added-random_added",
+        "split": "test",
+        "primary": true,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "targeted_added-random_added",
+        "split": "unseen_test",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "targeted_added-random_added",
+        "split": "recovery_test",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "random_added-original",
+        "split": "dev",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "random_added-original",
+        "split": "test",
+        "primary": true,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "random_added-original",
+        "split": "unseen_test",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      },
+      {
+        "contrast": "random_added-original",
+        "split": "recovery_test",
+        "primary": false,
+        "complete": false,
+        "paired_seeds": [],
+        "missing_seeds": [
+          42,
+          43,
+          44
+        ],
+        "mean_difference": null,
+        "task_cluster_bootstrap_95": null
+      }
+    ],
+    "training_budgets": [],
+    "controlled_recovery": {
+      "runs": [],
+      "paired_fault_minus_clean": [],
+      "denominators": {
+        "planned_faults": "All assigned one-time error events, even if the model never reaches the targeted call.",
+        "injected_faults": "Actually triggered error events; invalid or unrelated calls do not consume them.",
+        "recovery_given_exposure": "Successful tasks with an observed later-turn retry / tasks with at least one injected error; zero denominator is null.",
+        "fault_assignment_success": "Successful fault-assigned tasks / all fault-assigned tasks, including unexposed tasks.",
+        "clean_assignment_success": "Successful clean-assigned tasks / all clean-assigned tasks.",
+        "paired_fault_minus_clean": "Fault minus clean success on identical paired requests, grouped by task family for the bootstrap."
+      }
+    },
+    "limitations": [
+      "Fixed selection seed 42 and three training seeds; no claim of robustness over selection randomness.",
+      "Target weights are predeclared heuristic priorities from exposed R2 failures, not learned adaptive selection.",
+      "Added data replaces half the training input-token budget; total optimization input tokens are not increased.",
+      "Input-token matching does not equate assistant loss tokens, steps, training compute or inference tokens.",
+      "Task-cluster intervals are conditional on fitted models and selected subsets; no multiple-testing claim.",
+      "Only test is primary; dev, unseen_test and controlled recovery are secondary descriptive checks.",
+      "Controlled recovery tests a single hinted transient retry and paired clean controls, not general fault recovery.",
+      "Automatic simulation, pending human review and JSON terminal contracts limit external validity."
+    ]
+  },
   "failure_analysis": {
     "classification_version": "failure-diagnostics-v1",
     "tool_diagnostics_version": "call-diagnostics-v1",

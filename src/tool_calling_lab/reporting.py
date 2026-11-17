@@ -6,6 +6,7 @@ from .io import sha256, write_json
 from .analysis import aggregate, protocol_comparison
 from .diagnostics import failure_analysis
 from .research_analysis import research_comparison
+from .remediation_analysis import remediation_comparison
 
 
 def collect(root, report_path="reports/experiments.json", manifest_path="artifacts/manifests/runs.json"):
@@ -30,7 +31,7 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
             row["summary"] = {k: metrics[k] for k in ["tasks", "successes", "task_success_rate", "mean_latency_seconds",
                 "actual_input_tokens", "actual_loss_tokens", "optimizer_steps", "training_tokens_per_second",
                 "peak_allocated_mib", "save_reload_verified", "max_observed_length",
-                "total_input_tokens", "total_generated_tokens", "format_valid_rate"] if k in metrics}
+                "total_input_tokens", "total_generated_tokens", "format_valid_rate", "controlled_recovery"] if k in metrics}
         rows.append(row)
         manifests.append({"run_id": record["run_id"], "record": str(record_path),
                           "files": [{"relative_path": str(p.relative_to(run_dir)), "sha256": sha256(p), "bytes": p.stat().st_size}
@@ -43,6 +44,7 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
               "aggregate": aggregate(rows),
               "protocol_comparison": protocol_comparison(rows),
               "research_comparison": research_comparison(rows),
+              "remediation_comparison": remediation_comparison(rows),
               "failure_analysis": failure_analysis(rows),
               "limitations": ["自动数据，人工审核未完成", "历史未见工具仅两个同类查表工具；R2增加三类未见工具，但每类样本仍有限",
                               "历史活动仅一个固定选样种子；R2分别改变选样与训练种子，未做完整交叉矩阵",

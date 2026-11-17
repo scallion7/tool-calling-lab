@@ -1,0 +1,3442 @@
+{
+  "version": "machine-data-quality-v1",
+  "review_type": "automatic_only_not_human_review",
+  "status": "issues_found",
+  "sources": [
+    {
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/holdout.json",
+      "manifest_sha256": "97a4159aa432b46188775d6f21127281d729d70f7fb1d76cff629a38371cf04a",
+      "version": "fresh-holdout-v1",
+      "tasks": 96,
+      "files": {
+        "dev": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/fresh-holdout-v1/dev.jsonl",
+          "sha256": "756686cd4da2ba5bdb75f6e45653c265d0ffae8f35bd8ed58cb2593dc042ddd0"
+        },
+        "test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/fresh-holdout-v1/test.jsonl",
+          "sha256": "03523bf24f88832494004b1a6b74beb90ca177b12d364dfdc502dc36bbb46f58"
+        }
+      }
+    },
+    {
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/remediation.json",
+      "manifest_sha256": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
+      "version": "remediation-suite-v1",
+      "tasks": 504,
+      "files": {
+        "train": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/train.jsonl",
+          "sha256": "aeb3031d411e8afe65f6049f8f00f5b8afa3e1397fb0cf61b6055a6b65f7bed6"
+        },
+        "dev": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/dev.jsonl",
+          "sha256": "f2e2bd53cd972cdbc74a73c43c54c0d90b505d64a2110e2827c5830590469510"
+        },
+        "test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/test.jsonl",
+          "sha256": "7cecf08e1fa3b2e0b238afa7e341e909dd320c8aceef3fd7be2db57d07e6ed46"
+        },
+        "unseen_test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/unseen_test.jsonl",
+          "sha256": "6b4211185993d99ea0ac1c7f987782404a413aba0d10b7f5ccf614538445f4e4"
+        },
+        "recovery_test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/remediation-suite-v1/recovery_test.jsonl",
+          "sha256": "0830d0cf78fbdc17941b3924b14fc048c1a4c63ca68f1e78fe595438727f9e7f"
+        }
+      }
+    },
+    {
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+      "manifest_sha256": "98a971e1d5533bc645c4856bf1c27f508a959faa0f30f4fe2f3334a4866a212a",
+      "version": "research-suite-v1",
+      "tasks": 96,
+      "files": {
+        "dev": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/dev.jsonl",
+          "sha256": "39e337abaf3f63b0c9c7ae000c1751441fab068f6929037aa3193713ebbae393"
+        },
+        "test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/test.jsonl",
+          "sha256": "5a1544f0a852699e933b8ed2e2e6b8265b675f0574e5593778a459280c521baf"
+        },
+        "unseen_test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/research-suite-v1/unseen_test.jsonl",
+          "sha256": "95b300ffc0042f3912e13201b922906f6330280eddd79d657d73b4c0f31187a5"
+        }
+      }
+    },
+    {
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "manifest_sha256": "5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
+      "version": "synthetic-v1",
+      "tasks": 672,
+      "files": {
+        "train": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/train.jsonl",
+          "sha256": "7368e863de9472748013a9c0d0c7c3f7c644a1a3842a3e85db4703763edb8a63"
+        },
+        "dev": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/dev.jsonl",
+          "sha256": "50efb09d1be2704787ab404b3edcad8c38abb74c98c5fc2d9bd5c88d338a001e"
+        },
+        "test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/test.jsonl",
+          "sha256": "cce52b9c2297365e75441f2a8652a7275d7877cfb34b001d523f7740d7d74716"
+        },
+        "unseen_test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/synthetic-v1/unseen_test.jsonl",
+          "sha256": "6f4694a2cb3d78886bc5a0e003dc98949f42c28b83ae78f275650223ed358310"
+        }
+      }
+    }
+  ],
+  "tasks_checked": 1368,
+  "explicit_output_contract_tasks": 504,
+  "valid_recovery_request_pairs": 12,
+  "finding_counts": {
+    "warning": 320
+  },
+  "findings": [
+    {
+      "code": "sort_field_outside_output_contract",
+      "severity": "warning",
+      "fields": [
+        "product_ids"
+      ],
+      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+      "task_id": "research-unseen_test-filter:inventory_count-000",
+      "split": "unseen_test",
+      "group": "filter:inventory_count"
+    },
+    {
+      "code": "sort_field_outside_output_contract",
+      "severity": "warning",
+      "fields": [
+        "product_ids"
+      ],
+      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+      "task_id": "research-unseen_test-filter:inventory_count-002",
+      "split": "unseen_test",
+      "group": "filter:inventory_count"
+    },
+    {
+      "code": "sort_field_outside_output_contract",
+      "severity": "warning",
+      "fields": [
+        "product_ids"
+      ],
+      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+      "task_id": "research-unseen_test-filter:inventory_count-003",
+      "split": "unseen_test",
+      "group": "filter:inventory_count"
+    },
+    {
+      "code": "sort_field_outside_output_contract",
+      "severity": "warning",
+      "fields": [
+        "product_ids"
+      ],
+      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
+      "task_id": "research-unseen_test-filter:inventory_count-001",
+      "split": "unseen_test",
+      "group": "filter:inventory_count"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-012",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-014",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-020",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-014",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-042",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-000",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-000",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-016",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-020",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-002",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-004",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-004",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-018",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-022",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-000",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-002",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-004",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-012",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-014",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-004",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-022",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-010",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-010",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-018",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-040",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-046",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-004",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-014",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-010",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-004",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-000",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-020",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-010",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-008",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-014",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-002",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-016",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-002",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-020",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-018",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-000",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-000",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-004",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-014",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-000",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-016",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-010",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-006",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-004",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-006",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-010",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-002",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-016",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-006",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-010",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-022",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-004",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-022",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-002",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-020",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-010",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-002",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-028",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-000",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-000",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-002",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-032",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-022",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-006",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-002",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-026",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-012",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-022",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-022",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-012",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-012",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-020",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-000",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-018",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-000",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-018",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-000",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-008",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-016",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-014",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-002",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-014",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-008",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-018",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-012",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-012",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-008",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-006",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-006",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-008",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-012",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-018",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-012",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-018",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-020",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-016",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-022",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-014",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-014",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-038",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-006",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-012",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-018",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-006",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-014",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-020",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-022",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-002",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-018",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-000",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-012",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-004",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-006",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-016",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-004",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-020",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-002",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-008",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-002",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-016",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-010",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-000",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-010",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-008",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-022",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-008",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-008",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-006",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-016",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-044",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-008",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-006",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-034",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-022",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-010",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-008",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-006",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-008",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-008",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-010",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:eta-006",
+      "split": "train",
+      "group": "get_shipping:eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-008",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-000",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-022",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-012",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-020",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-022",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-008",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-012",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-010",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-014",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-006",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-016",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-012",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-018",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-010",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-010",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-014",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-002",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-012",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-004",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-022",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-016",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-018",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-020",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-014",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-018",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-016",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-012",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-016",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-018",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-016",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-006",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-000",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-036",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-004",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-020",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-002",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-024",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-002",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-004",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:days-006",
+      "split": "train",
+      "group": "get_policy:days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-018",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-016",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:close-010",
+      "split": "train",
+      "group": "get_store_hours:close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-022",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-008",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-002",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-014",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-004",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-014",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_policy:category-006",
+      "split": "train",
+      "group": "get_policy:category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-008",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:eligible-004",
+      "split": "train",
+      "group": "returns:eligible"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-022",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-016",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:quantity-022",
+      "split": "train",
+      "group": "get_stock:quantity"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_product-020",
+      "split": "train",
+      "group": "clarify:get_product"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-030",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-020",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_store_hours:open-018",
+      "split": "train",
+      "group": "get_store_hours:open"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-016",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_stock:warehouse-000",
+      "split": "train",
+      "group": "get_stock:warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-clarify:get_order-014",
+      "split": "train",
+      "group": "clarify:get_order"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:total-020",
+      "split": "train",
+      "group": "get_order:total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-returns:window_days-020",
+      "split": "train",
+      "group": "returns:window_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-direct:copy_literal-010",
+      "split": "train",
+      "group": "direct:copy_literal"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_shipping:status-004",
+      "split": "train",
+      "group": "get_shipping:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:name-018",
+      "split": "train",
+      "group": "get_product:name"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_product:price-020",
+      "split": "train",
+      "group": "get_product:price"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "train-get_order:status-012",
+      "split": "train",
+      "group": "get_order:status"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-clarify:get_shipping-004",
+      "split": "dev",
+      "group": "clarify:get_shipping"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-direct:add_integers-002",
+      "split": "dev",
+      "group": "direct:add_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_stock:quantity,warehouse-004",
+      "split": "dev",
+      "group": "get_stock:quantity,warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_order:status,total-004",
+      "split": "dev",
+      "group": "get_order:status,total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-returns:remaining_days-002",
+      "split": "dev",
+      "group": "returns:remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_product:name,category-002",
+      "split": "dev",
+      "group": "get_product:name,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_stock:quantity,warehouse-006",
+      "split": "dev",
+      "group": "get_stock:quantity,warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_stock:quantity,warehouse-000",
+      "split": "dev",
+      "group": "get_stock:quantity,warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-returns:remaining_days-006",
+      "split": "dev",
+      "group": "returns:remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_product:name,category-004",
+      "split": "dev",
+      "group": "get_product:name,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_shipping:status,eta-000",
+      "split": "dev",
+      "group": "get_shipping:status,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_store_hours:open,close-000",
+      "split": "dev",
+      "group": "get_store_hours:open,close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_stock:quantity,warehouse-002",
+      "split": "dev",
+      "group": "get_stock:quantity,warehouse"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-clarify:get_shipping-006",
+      "split": "dev",
+      "group": "clarify:get_shipping"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_order:status,total-000",
+      "split": "dev",
+      "group": "get_order:status,total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_policy:category,days-004",
+      "split": "dev",
+      "group": "get_policy:category,days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_store_hours:open,close-004",
+      "split": "dev",
+      "group": "get_store_hours:open,close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-direct:add_integers-004",
+      "split": "dev",
+      "group": "direct:add_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_shipping:status,eta-004",
+      "split": "dev",
+      "group": "get_shipping:status,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_shipping:status,eta-006",
+      "split": "dev",
+      "group": "get_shipping:status,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_policy:category,days-006",
+      "split": "dev",
+      "group": "get_policy:category,days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_order:status,total-002",
+      "split": "dev",
+      "group": "get_order:status,total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_policy:category,days-000",
+      "split": "dev",
+      "group": "get_policy:category,days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-clarify:get_shipping-002",
+      "split": "dev",
+      "group": "clarify:get_shipping"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-direct:add_integers-006",
+      "split": "dev",
+      "group": "direct:add_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-clarify:get_shipping-000",
+      "split": "dev",
+      "group": "clarify:get_shipping"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_shipping:status,eta-002",
+      "split": "dev",
+      "group": "get_shipping:status,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-returns:remaining_days-004",
+      "split": "dev",
+      "group": "returns:remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-returns:remaining_days-000",
+      "split": "dev",
+      "group": "returns:remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-direct:add_integers-000",
+      "split": "dev",
+      "group": "direct:add_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_product:name,category-006",
+      "split": "dev",
+      "group": "get_product:name,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_order:status,total-006",
+      "split": "dev",
+      "group": "get_order:status,total"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_store_hours:open,close-002",
+      "split": "dev",
+      "group": "get_store_hours:open,close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_policy:category,days-002",
+      "split": "dev",
+      "group": "get_policy:category,days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_store_hours:open,close-006",
+      "split": "dev",
+      "group": "get_store_hours:open,close"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "dev-get_product:name,category-000",
+      "split": "dev",
+      "group": "get_product:name,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-returns:eligible,remaining_days-006",
+      "split": "test",
+      "group": "returns:eligible,remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_policy:days,opened_allowed-006",
+      "split": "test",
+      "group": "get_policy:days,opened_allowed"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_stock:quantity,reserved-004",
+      "split": "test",
+      "group": "get_stock:quantity,reserved"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-returns:eligible,remaining_days-002",
+      "split": "test",
+      "group": "returns:eligible,remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-clarify:get_stock-000",
+      "split": "test",
+      "group": "clarify:get_stock"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_order:status,delivered_days-002",
+      "split": "test",
+      "group": "get_order:status,delivered_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_product:price,category-006",
+      "split": "test",
+      "group": "get_product:price,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_product:price,category-000",
+      "split": "test",
+      "group": "get_product:price,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-direct:compare_integers-000",
+      "split": "test",
+      "group": "direct:compare_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_shipping:carrier,eta-002",
+      "split": "test",
+      "group": "get_shipping:carrier,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_order:status,delivered_days-006",
+      "split": "test",
+      "group": "get_order:status,delivered_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-direct:compare_integers-004",
+      "split": "test",
+      "group": "direct:compare_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-direct:compare_integers-006",
+      "split": "test",
+      "group": "direct:compare_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_policy:days,opened_allowed-004",
+      "split": "test",
+      "group": "get_policy:days,opened_allowed"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-clarify:get_stock-002",
+      "split": "test",
+      "group": "clarify:get_stock"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-returns:eligible,remaining_days-004",
+      "split": "test",
+      "group": "returns:eligible,remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_stock:quantity,reserved-006",
+      "split": "test",
+      "group": "get_stock:quantity,reserved"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-direct:compare_integers-002",
+      "split": "test",
+      "group": "direct:compare_integers"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_shipping:carrier,eta-000",
+      "split": "test",
+      "group": "get_shipping:carrier,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_product:price,category-002",
+      "split": "test",
+      "group": "get_product:price,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_policy:days,opened_allowed-002",
+      "split": "test",
+      "group": "get_policy:days,opened_allowed"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-returns:eligible,remaining_days-000",
+      "split": "test",
+      "group": "returns:eligible,remaining_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_product:price,category-004",
+      "split": "test",
+      "group": "get_product:price,category"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-clarify:get_stock-004",
+      "split": "test",
+      "group": "clarify:get_stock"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_order:status,delivered_days-004",
+      "split": "test",
+      "group": "get_order:status,delivered_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_shipping:carrier,eta-004",
+      "split": "test",
+      "group": "get_shipping:carrier,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_store_hours:close,timezone-002",
+      "split": "test",
+      "group": "get_store_hours:close,timezone"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-clarify:get_stock-006",
+      "split": "test",
+      "group": "clarify:get_stock"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_store_hours:close,timezone-006",
+      "split": "test",
+      "group": "get_store_hours:close,timezone"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_stock:quantity,reserved-002",
+      "split": "test",
+      "group": "get_stock:quantity,reserved"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_order:status,delivered_days-000",
+      "split": "test",
+      "group": "get_order:status,delivered_days"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_stock:quantity,reserved-000",
+      "split": "test",
+      "group": "get_stock:quantity,reserved"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_policy:days,opened_allowed-000",
+      "split": "test",
+      "group": "get_policy:days,opened_allowed"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_shipping:carrier,eta-006",
+      "split": "test",
+      "group": "get_shipping:carrier,eta"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_store_hours:close,timezone-000",
+      "split": "test",
+      "group": "get_store_hours:close,timezone"
+    },
+    {
+      "code": "undelivered_order_has_delivered_days",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "task_id": "test-get_store_hours:close,timezone-004",
+      "split": "test",
+      "group": "get_store_hours:close,timezone"
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-014",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-020",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-002",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-005",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-017",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-008",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-011",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-023",
+          "split": "train",
+          "group": "get_store_hours:close"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-009",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-000",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-018",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-015",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-012",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-003",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-021",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-006",
+          "split": "train",
+          "group": "get_policy:days"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-003",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-000",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-012",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-006",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-021",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-009",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-018",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-015",
+          "split": "train",
+          "group": "get_store_hours:close"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-005",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-014",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-020",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-023",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-002",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-011",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-008",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-017",
+          "split": "train",
+          "group": "get_policy:days"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-001",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-004",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-013",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-016",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-022",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-007",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-019",
+          "split": "train",
+          "group": "get_store_hours:close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:close-010",
+          "split": "train",
+          "group": "get_store_hours:close"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-001",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-022",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-004",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-013",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-007",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-010",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-019",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-016",
+          "split": "train",
+          "group": "get_store_hours:open"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-007",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-001",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-010",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-022",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-016",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-019",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-013",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-004",
+          "split": "train",
+          "group": "get_policy:category"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-003",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-021",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-009",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-000",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-006",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-012",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-015",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-018",
+          "split": "train",
+          "group": "get_store_hours:open"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-020",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-005",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-002",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-011",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-014",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-023",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-017",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-008",
+          "split": "train",
+          "group": "get_policy:category"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-014",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-011",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-017",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-005",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-023",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-008",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-002",
+          "split": "train",
+          "group": "get_store_hours:open"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_store_hours:open-020",
+          "split": "train",
+          "group": "get_store_hours:open"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-007",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-016",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-010",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-019",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-001",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-013",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-022",
+          "split": "train",
+          "group": "get_policy:days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:days-004",
+          "split": "train",
+          "group": "get_policy:days"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-009",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-012",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-003",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-000",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-021",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-018",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-015",
+          "split": "train",
+          "group": "get_policy:category"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "train-get_policy:category-006",
+          "split": "train",
+          "group": "get_policy:category"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-001",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-004",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-007",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-003",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-000",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-006",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-004",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-001",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-007",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-003",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-006",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-000",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-005",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_policy:category,days-002",
+          "split": "dev",
+          "group": "get_policy:category,days"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-002",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "dev-get_store_hours:open,close-005",
+          "split": "dev",
+          "group": "get_store_hours:open,close"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-006",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-003",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-000",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-005",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-002",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-007",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-004",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_policy:days,opened_allowed-001",
+          "split": "test",
+          "group": "get_policy:days,opened_allowed"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-001",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-007",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-004",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-002",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-005",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "duplicate_exact_request",
+      "severity": "warning",
+      "references": [
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-006",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-003",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        },
+        {
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+          "task_id": "test-get_store_hours:close,timezone-000",
+          "split": "test",
+          "group": "get_store_hours:close,timezone"
+        }
+      ],
+      "detail": "Repeated wording within one split; task states can differ, so this alone is not split leakage."
+    },
+    {
+      "code": "constant_answer_target",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/holdout.json",
+      "split": "test",
+      "group": "direct:count_even",
+      "tasks": 6,
+      "detail": "Answer target is constant in this group; this does not establish general computation ability."
+    },
+    {
+      "code": "constant_answer_target",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/holdout.json",
+      "split": "test",
+      "group": "get_store_hours:open,timezone",
+      "tasks": 6,
+      "detail": "Answer target is constant in this group; this does not establish general computation ability."
+    },
+    {
+      "code": "constant_answer_target",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "split": "test",
+      "group": "direct:compare_integers",
+      "tasks": 8,
+      "detail": "Answer target is constant in this group; this does not establish general computation ability."
+    },
+    {
+      "code": "constant_answer_target",
+      "severity": "warning",
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/synthetic.json",
+      "split": "train",
+      "group": "get_store_hours:open",
+      "tasks": 24,
+      "detail": "Answer target is constant in this group; this does not establish general computation ability."
+    }
+  ],
+  "limitations": [
+    "String, state, hash and metadata checks do not prove semantic correctness or independence.",
+    "Historical task groups may legitimately be exposed for development; warnings do not rewrite frozen tasks.",
+    "Recovery duplicate requests are exempt only for matched clean/fault pairs in one split.",
+    "No automated finding sets human approval or authenticates reviewer identity."
+  ],
+  "review_queue": {
+    "tasks": 118,
+    "manifests": 2,
+    "status_counts": {
+      "pending": 118
+    },
+    "human_review_complete": false,
+    "scope": "Reference and annotation validation only; reviewer identity and judgment are not authenticated."
+  }
+}

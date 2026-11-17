@@ -26,8 +26,41 @@ class Sandbox:
     def __init__(self, state, tools):
         self.state = deepcopy(state)
         self.tools = dict(tools)
+        self.fault_plan = deepcopy(state.get("fault_plan", []))
+        if not isinstance(self.fault_plan, list):
+            raise ValueError("fault_plan must be a list")
+        if len(self.fault_plan) > 1:
+            raise ValueError("Only one controlled transient fault is supported per task")
+        for index, fault in enumerate(self.fault_plan):
+            if (not isinstance(fault, dict) or set(fault) != {"tool", "arguments"}
+                    or not isinstance(fault["tool"], str) or fault["tool"] not in self.tools
+                    or not isinstance(fault["arguments"], dict)):
+                raise ValueError("Invalid controlled fault specification")
+            if fault in self.fault_plan[:index]:
+                raise ValueError("Duplicate controlled fault target")
+        self.fault_events = []
+        self._faults_consumed = set()
+        self._call_count = 0
 
     def call(self, name, arguments):
+        call_index = self._call_count
+        self._call_count += 1
+        result = self._execute(name, arguments)
+        # Validate and execute the read-only operation before considering a
+        # fault. Bad tools, arguments and nonexistent records never consume it.
+        if "error" not in result:
+            for index, fault in enumerate(self.fault_plan):
+                if (index not in self._faults_consumed and name == fault["tool"]
+                        and arguments == fault["arguments"]):
+                    self._faults_consumed.add(index)
+                    self.fault_events.append({"plan_index": index, "call_index": call_index,
+                                              "tool": name, "arguments": deepcopy(arguments),
+                                              "error": "transient_error"})
+                    return {"error": "transient_error", "retryable": True,
+                            "retry_same_arguments": True}
+        return result
+
+    def _execute(self, name, arguments):
         if name not in self.tools:
             return {"error": "tool_not_allowed"}
         if name in {"filter_inventory", "aggregate_orders", "convert_measurement"}:

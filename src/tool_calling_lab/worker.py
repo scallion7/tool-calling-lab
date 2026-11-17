@@ -46,7 +46,7 @@ def eval_model(record, config, model, tokenizer):
         for task in tasks:
             messages = initial_messages(task, protocol)
             env = Sandbox(task["state"], task["tools"])
-            actions, raw_outputs, token_counts, action_turns = [], [], [], []
+            actions, raw_outputs, token_counts, action_turns, generated_token_ids = [], [], [], [], []
             started = time.perf_counter()
             for turn in range(config["max_actions"]):
                 if len(actions) >= config["max_actions"]:
@@ -63,6 +63,7 @@ def eval_model(record, config, model, tokenizer):
                                             pad_token_id=tokenizer.eos_token_id, use_cache=True)
                 decoded = tokenizer.decode(output[0, ids.shape[1]:], skip_special_tokens=True)
                 raw_outputs.append(decoded)
+                generated_token_ids.append(output[0, ids.shape[1]:].tolist())
                 raw = decoded.strip()
                 token_counts.append({"input_tokens": int(ids.shape[1]),
                                      "generated_tokens": int(output.shape[1] - ids.shape[1])})
@@ -74,6 +75,7 @@ def eval_model(record, config, model, tokenizer):
             result = apply_generation_failure(
                 evaluate(task, actions, config["max_actions"], action_turns=action_turns), actions)
             result.update(actions=actions, raw_outputs=raw_outputs, token_counts=token_counts,
+                          generated_token_ids=generated_token_ids,
                           protocol=protocol, action_turns=action_turns, latency_seconds=duration)
             out.write(json.dumps(result, ensure_ascii=False)+"\n"); out.flush()
             results.append(result); latencies.append(duration)
@@ -90,6 +92,11 @@ def eval_model(record, config, model, tokenizer):
 
 
 def prepare_bundles(record, config, tokenizer):
+    if record["strategy"] in {"random_added", "targeted_added"}:
+        from .remediation_selection import prepare_mixture
+        examples, report = prepare_mixture(record, config, tokenizer)
+        write_json(Path(record["run_dir"]) / "selection.json", report)
+        return examples, report
     pool = load_split(record, "train")
     assignments = {}
     weights, counts = None, None

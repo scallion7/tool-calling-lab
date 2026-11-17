@@ -67,6 +67,13 @@ def validate_raw_actions(row, protocol, max_actions=4):
         if (not isinstance(counts, dict) or set(counts) != {"input_tokens", "generated_tokens"}
                 or any(type(value) is not int or value < 0 for value in counts.values())):
             raise ValueError("Invalid token counts")
+    if "generated_token_ids" in row:
+        batches = row["generated_token_ids"]
+        if (len(batches) != len(row["raw_outputs"]) or "token_counts" not in row
+                or any(not isinstance(batch, list) or len(batch) != counts["generated_tokens"]
+                       or any(type(token) is not int or token < 0 for token in batch)
+                       for batch, counts in zip(batches, row["token_counts"]))):
+            raise ValueError("Generated token evidence disagrees with counts")
 
 
 def replay(run_dir):

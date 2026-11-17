@@ -1,0 +1,64 @@
+{
+  "campaign": "remediation-controls-v1",
+  "model_config": "configs/model.json",
+  "original_training_manifest": "data/manifests/synthetic.json",
+  "evaluation_manifest": "data/manifests/remediation.json",
+  "historical_checkpoint_commit": "be40e3e",
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection_seed": 42,
+  "methods": [
+    "original",
+    "random_added",
+    "targeted_added"
+  ],
+  "base_protocols": [
+    "legacy",
+    "native"
+  ],
+  "splits": [
+    "dev",
+    "test",
+    "unseen_test",
+    "recovery_test"
+  ],
+  "adapter_protocol": "legacy",
+  "mixture": {
+    "original_input_tokens": 100000,
+    "added_input_tokens": 100000,
+    "token_budget_tolerance": 0.01,
+    "category_weights": {
+      "arithmetic": 3,
+      "decision": 2,
+      "fields": 2,
+      "dependency": 3,
+      "lookup": 1,
+      "clarification": 1
+    }
+  },
+  "max_additional_gpu_hours": 2,
+  "max_hours_per_run": 0.25,
+  "budget_baseline": {
+    "run_count": 103,
+    "gpu_hours": 2.1750077509880077,
+    "ledger_prefix_sha256": "0b6a41a104230a63733fa4783be990db28437e06b3f4d656e882f7d3eef01d9b"
+  },
+  "planned_new_runs": 50,
+  "planned_new_training_runs": 6,
+  "planned_evaluation_runs": 44,
+  "frozen_inputs": {
+    "configs/model.json": "767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "data/manifests/synthetic.json": "5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
+    "data/manifests/remediation.json": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da"
+  },
+  "primary_questions": [
+    "Does targeted selection of new task content outperform a random selection from the same new pool at equal training input tokens?",
+    "How does a controlled one-time tool error affect paired clean/fault success, exposure, and observed retry recovery?"
+  ],
+  "test_policy": "Freeze new data and campaign before inference. Dev is checked first; no test-informed tuning. Analyze all tests only after the full predefined matrix.",
+  "stop_policy": "No automatic retry or overwrite. GPU1 must be idle. Every new ledger entry counts against the fixed additional two-hour allowance.",
+  "interpretation": "Original control reuses three existing E1 models. Random-added and targeted-added replace half of the input-token budget with new data, not extra optimization. Selection seed is fixed; three training seeds do not establish cross-selection-seed robustness. Legacy is common for all adapters. Native baseline includes prompt/template changes and JSON terminals."
+}
