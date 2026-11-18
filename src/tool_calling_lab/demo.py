@@ -1,5 +1,8 @@
 """Portable reference demos and read-only views of real generation evidence."""
 import argparse
+from functools import lru_cache
+import hashlib
+from importlib.resources import files
 from copy import deepcopy
 import json
 import math
@@ -121,6 +124,10 @@ def reference_demo(scenario="retry", variant="reference"):
 
 def saved_demo(root, run_id, task_id):
     """Read and recheck saved evidence without refreshing hashes or scores."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", run_id):
+        raise ValueError("Invalid run ID")
+    if not (Path(root).expanduser() / "runs" / run_id).exists():
+        return _portable_demo(run_id, task_id)
     case = show_case(root, run_id, task_id)
     directory = Path(root).expanduser() / "runs" / run_id
     record = json.loads((directory / "run.json").read_text())
@@ -144,7 +151,13 @@ def saved_demo(root, run_id, task_id):
     profile = record.get("prompt_profile", "standard")
     for evidence in (record, metrics, row):
         validate_prompt_profile(evidence, profile, require_metadata="prompt_profile" in record)
-    validate_raw_actions(row, case["protocol"], task["max_actions"])
+    sources = {"record": str(directory / "run.json"), "trajectory": case["source"],
+               "manifest": record["manifest"], "trajectory_sha256": sha256(directory / "trajectories.jsonl")}
+    return _saved_trace(task, row, run_id, case["protocol"], profile, record["git_commit"], sources)
+
+
+def _saved_trace(task, row, run_id, protocol, profile, commit, sources):
+    validate_raw_actions(row, protocol, task["max_actions"])
     calculated = apply_generation_failure(evaluate(task, row["actions"], task["max_actions"],
                                                    action_turns=row.get("action_turns")), row["actions"])
     for key in ("success", "failure", "calls", "controlled_recovery"):
@@ -155,8 +168,8 @@ def saved_demo(root, run_id, task_id):
         raise ValueError("Invalid saved latency")
     counts = row.get("token_counts")
     return {"evidence_type": "saved_model", "label": "已保存的真实模型轨迹（只读回放）",
-            "run_id": run_id, "task_id": task_id, "user": task["user"], "protocol": case["protocol"],
-            "prompt_profile": profile, "git_commit": record["git_commit"],
+            "run_id": run_id, "task_id": task["id"], "user": task["user"], "protocol": protocol,
+            "prompt_profile": profile, "git_commit": commit,
             "success": row["success"], "failure": row["failure"],
             "timeline": _timeline(task, row["actions"], row["calls"], row.get("action_turns"), row.get("raw_outputs")),
             "controlled_recovery": row.get("controlled_recovery"),
@@ -164,9 +177,48 @@ def saved_demo(root, run_id, task_id):
             "costs": {"input_tokens": sum(c["input_tokens"] for c in counts) if counts is not None else None,
                         "generated_tokens": sum(c["generated_tokens"] for c in counts) if counts is not None else None,
                         "latency_seconds": latency, "tool_calls": len(row["calls"]), "actions": len(row["actions"])},
-            "sources": {"record": str(directory / "run.json"), "trajectory": case["source"],
-                        "manifest": record["manifest"], "trajectory_sha256": sha256(directory / "trajectories.jsonl")},
+            "sources": sources,
             "scope": "One preserved model case; selected examples do not replace aggregate benchmark results."}
+
+
+def _execution_task_digest(task):
+    fields = ("id", "group", "family", "user", "state", "tools", "goal", "max_actions", "recovery")
+    payload = {key: task[key] for key in fields if key in task}
+    encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def _portable_cases():
+    resource = files(__package__).joinpath("static/model_cases.json")
+    return json.loads(resource.read_text(encoding="utf8"))
+
+
+@lru_cache(maxsize=1)
+def _portable_tasks():
+    from .retry_data import generate_retry_dataset
+    selected = {task_id for _, _, _, task_id in SAVED_COMPARISONS}
+    return {task["id"]: task for tasks in generate_retry_dataset().values()
+            for task in tasks if task["id"] in selected}
+
+
+def _portable_demo(run_id, task_id):
+    run = _portable_cases().get(run_id, {})
+    excerpt = run.get("cases", {}).get(task_id)
+    if excerpt is None:
+        raise FileNotFoundError("No archived or packaged trajectory for this case")
+    task = _portable_tasks()[task_id]
+    if _execution_task_digest(task) != excerpt["execution_task_sha256"]:
+        raise ValueError("Packaged task no longer matches the recorded execution inputs")
+    row = excerpt["trajectory"]
+    line = (json.dumps(row, ensure_ascii=False) + "\n").encode()
+    if hashlib.sha256(line).hexdigest() != excerpt["line_sha256"] or row["task_id"] != task_id:
+        raise ValueError("Packaged trajectory checksum mismatch")
+    sources = {"artifact": "packaged_excerpt", "record": f"runs/{run_id}/run.json",
+               "trajectory": f"runs/{run_id}/trajectories.jsonl:{excerpt['line_number']}",
+               "line_sha256": excerpt["line_sha256"], "trajectory_sha256": run["trajectory_sha256"],
+               "dataset_sha256": run["dataset_sha256"]}
+    return _saved_trace(task, row, run_id, run["protocol"], run["prompt_profile"], run["git_commit"], sources)
 
 
 def catalog(root):
@@ -176,16 +228,29 @@ def catalog(root):
         pair = {"id": identifier, "title": title, "task_id": task_id}
         for side, method in (("left", "r3_random"), ("right", "retry_random")):
             run_id = f"R4-{method}-train42-{split}"
-            pair[side] = {"run_id": run_id, "task_id": task_id,
-                          "available": (root / "runs" / run_id / "run.json").is_file()}
+            directory = root / "runs" / run_id
+            available = ((directory / "run.json").is_file() if directory.exists()
+                         else task_id in _portable_cases().get(run_id, {}).get("cases", {}))
+            pair[side] = {"run_id": run_id, "task_id": task_id, "available": available}
         saved.append(pair)
     return {"reference_scenarios": [{"id": name, "title": title} for name, title in SCENARIOS.items()],
             "reference_variants": list(VARIANTS), "saved_comparisons": saved,
             "http_read_only": True, "live_inference": "CLI only; existing source and cumulative GPU budget checks apply"}
 
 
-def project_summary(report_path="reports/experiments.json"):
-    path = Path(report_path).expanduser()
+def report_file(report_path=None):
+    if report_path is not None:
+        return Path(report_path).expanduser()
+    local = Path("reports/experiments.json")
+    if local.is_file():
+        return local.resolve()
+    checkout = Path(__file__).resolve().parents[2] / "reports/experiments.json"
+    installed = Path(__file__).parent / "reports/experiments.json"
+    return installed if installed.is_file() else checkout
+
+
+def project_summary(report_path=None):
+    path = report_file(report_path)
     if not path.exists():
         return {"available": False, "reason": "Canonical experiment report is not installed; reference demos remain available."}
     report = json.loads(path.read_text())
@@ -197,10 +262,12 @@ def project_summary(report_path="reports/experiments.json"):
                         "fault_assignment_success_rate": fault.get("mean_success_rate"),
                         "normal_tasks_per_seed": normal.get("tasks_per_seed"),
                         "fault_tasks_per_seed": fault.get("tasks_per_seed")})
+    reliability = report.get("reliability_comparison", {})
     prompt = report.get("prompt_comparison", {})
     return {"available": True, "source": str(path), "source_sha256": sha256(path),
             "recorded_runs": len(report.get("runs", [])), "total_gpu_hours": report.get("total_gpu_hours"),
             "remaining_gpu_hours": report.get("remaining_gpu_hours"), "r4_methods": methods,
+            "r6": {key: reliability.get(key) for key in ("completed_runs", "planned_runs", "assessment", "comparisons")},
             "r5": {key: prompt.get(key) for key in ("planned_runs", "completed_runs", "complete", "success_assessment")},
             "limitations": ["任务来自合成的只读工具环境。", "故障任务按全部分配计分，不能替换为仅实际暴露的分母。",
                             "恢复收益伴随正常任务退化，不能宣称全面提高。", "本页只读规范报告；历史回放和CPU参考执行不消耗GPU。"]}

@@ -23,7 +23,7 @@ def main():
     demo.add_argument("--hours", type=float, default=.1)
     serve = commands.add_parser("serve-demo", help="Loopback-only read-only evidence viewer; never starts a model")
     serve.add_argument("--root", default="~/artifacts/tool-calling-lab")
-    serve.add_argument("--report", default="reports/experiments.json")
+    serve.add_argument("--report", help="Override the canonical experiment report")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
     external = commands.add_parser("external-fetch", help="Verify public benchmark cache; downloading is opt-in")
@@ -100,6 +100,13 @@ def main():
     run.add_argument("--prompt-profile", choices=["standard", "retry_explicit"], default="standard")
     report = commands.add_parser("report")
     report.add_argument("--root", default="~/artifacts/tool-calling-lab")
+    comparison = commands.add_parser("compare", help="Evaluate two model versions on the same tool tasks")
+    comparison.add_argument("--baseline", required=True, help="Model config JSON, prediction JSONL, run directory, or reference")
+    comparison.add_argument("--candidate", required=True, help="Same formats as baseline; omit-retry demonstrates a regression")
+    comparison.add_argument("--tasks", help="Task JSONL; defaults to the three portable demo scenarios")
+    comparison.add_argument("--fail-on-regression", action="store_true", help="Return 1 if any task regresses")
+    regression = commands.add_parser("replay-regression", help="Replay the first regression offline from a comparison JSON")
+    regression.add_argument("report")
     replay = commands.add_parser("replay-eval")
     replay.add_argument("--run-dir", required=True)
     args = parser.parse_args()
@@ -179,6 +186,16 @@ def main():
     elif args.command == "report":
         from .reporting import collect
         print(json.dumps(collect(args.root), ensure_ascii=False, indent=2))
+    elif args.command in ("compare", "replay-regression"):
+        from .comparison import compare, replay_regression
+        try:
+            result = (compare(args.baseline, args.candidate, args.tasks) if args.command == "compare"
+                      else replay_regression(args.report))
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if args.command == "compare" and args.fail_on_regression and result["regressed_task_ids"]:
+            raise SystemExit(1)
     elif args.command == "replay-eval":
         from .replay import replay
         print(json.dumps(replay(args.run_dir), ensure_ascii=False, indent=2))

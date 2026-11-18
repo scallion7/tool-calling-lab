@@ -14,9 +14,44 @@ UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab smoke
 UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab serve-demo
 ```
 
-打开本机`http://127.0.0.1:8765`。CPU模式展示预设参考动作与失败反例，不代表模型成绩。有历史artifact时，可切换“历史真实模型”对比同一道任务的基线和重试模型，查看真实错误、工具返回、token、耗时与原始输出。网页只读，不会启动模型或改写实验。
+打开本机 `http://127.0.0.1:8765`，默认显示同一物流任务的两次真实模型输出。左侧在可重试错误后结束，右侧用同样参数重试并答对。另两组可查看重试后算错、查对数据但输出格式失败。点开每一轮可看原始模型文本，页面下方可打开 R6 全量结果。仓库和独立安装的 wheel 都能离线回放这六条精选轨迹，完整运行档案仍由服务器维护。“CPU参考执行”可单独演示预设动作。
 
 现有服务器环境直接使用`uv run --frozen --offline tool-lab serve-demo`。远程访问可通过SSH本地端口转发，不开放公网服务；命令与现场GPU入口见[服务器交接](docs/SERVER_HANDOFF.md#演示与外部评测交付入口)。
+
+## 比较自己的模型或提示词
+
+`tool-lab compare` 用同一份任务和动作预算运行两版策略。输出包含逐题新增成功与退化 ID、总成功率差、全部故障分配的成功率差，以及在实际暴露故障后成功恢复的比例差。差值方向是候选减基线，零分母记为 `null`。第一道退化题附带两侧原始输出、工具返回和评分原因，可随报告离线重放。
+
+若使用上方新建的 CPU 环境，先在另一个终端进入仓库，运行 `source .venv-cpu/bin/activate`。用内置三题可以验证一次故意漏重试的变更。退出码为 1 时，命令已经完整输出报告，下一行仍可执行。
+
+```bash
+tool-lab compare --baseline reference --candidate omit-retry --fail-on-regression > comparison.json
+tool-lab replay-regression comparison.json
+```
+
+这个自动反例的基线通过 3/3，候选通过 2/3，退化题为 `demo-retry`。默认仅输出 JSON；加 `--fail-on-regression` 时任何单题退化均返回 1，输入或服务错误返回 2。内置参考策略使用预设答案，仅用于校验评分行为。
+
+**接入自己的模型。** 基线与候选各用一个 JSON 配置，`endpoint` 填已启动服务的完整 chat completions 地址，`model` 填该服务的模型名。可用相同模型并只修改 `system_suffix`，也可使用两个不同模型。配置示意如下。
+
+```json
+{"endpoint":"http://127.0.0.1:8000/v1/chat/completions","model":"your-served-model","system_suffix":"收到可重试的工具错误时，用相同参数重试。"}
+```
+
+```bash
+tool-lab compare --baseline baseline.json --candidate candidate.json --tasks tasks.jsonl > comparison.json
+```
+
+省略 `--tasks` 可直接使用内置三题。自定义 JSONL 使用本项目任务结构，每行包含 `id`、`group`、`family`、`user`、`tools`、`state`、`goal`、`max_actions`，现有数据清单的 `files.<split>.path` 可直接传入。在线适配器使用文本 JSON 动作协议（legacy）；每轮只发送提示词、用户消息及已发生的工具交互。沙箱逐轮提供真实返回，评分目标和故障计划保留在本机。此入口调用使用者指定的推理服务，服务端管理其推理资源。
+
+**比较已有输出。** 两侧也可传完整评测运行目录，或各传一份预测 JSONL。运行目录会核验原始数据和输出哈希。外部预测每题恰好一行，例如 `{"task_id":"demo-lookup","protocol":"legacy","raw_outputs":["模型第一轮原文","第二轮原文"]}`；顺序可不同，每轮原文依对应协议解析后在同一任务状态下重放。静态预测应来自所指定的任务和工具环境。服务器上的真实提示词回归可直接复现：
+
+```bash
+lab_root="$HOME/artifacts/tool-calling-lab"
+tool-lab compare --tasks "$lab_root/data/prompt-suite-v1/test.jsonl" \
+  --baseline "$lab_root/runs/R5-base-native-standard-test" \
+  --candidate "$lab_root/runs/R5-base-native-retry_explicit-test" > comparison.json
+tool-lab replay-regression comparison.json
+```
 
 ## 技术贡献与展示顺序
 
@@ -28,7 +63,7 @@ UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab serve-demo
 | 结果解释 | 保留全部故障分配、区分实际暴露、按任务组估计区间、观察工具返回后的失败 | [retry_analysis.py](src/tool_calling_lab/retry_analysis.py)、[post_tool_diagnostics.py](src/tool_calling_lab/post_tool_diagnostics.py) |
 | 可交付验证 | 交互轨迹、离线CPU检查、独立wheel安装、公开外部数据静态评分 | [demo.py](src/tool_calling_lab/demo.py)、[external.py](src/tool_calling_lab/external.py) |
 
-五分钟展示顺序：先演示“省略必要重试”的参考反例，再查看历史同题恢复对照；随后展示“重试后仍算错”案例和正常任务退化，最后沿运行ID追溯配置与原始证据。案例按展示目的选择，完整结论以下方全量对照为准。简历可描述为“实现小模型工具调用训练与可靠性评测平台，覆盖协议适配、受控故障、LoRA对照、轨迹重放和资源审计”；不将上游模型、自动参考轨迹通过或尚未运行的比较包装为模型提升。
+五分钟展示可以从物流故障的两条真实轨迹开始。切到“重试之后仍然算错”，说明重试和完成任务的区别。再运行上方的提示词对照，用第一道退化题演示定位过程。案例按展示目的选择，完整结论以下方全量对照为准。简历可描述为“实现小模型工具调用训练与可靠性评测平台，覆盖协议适配、受控故障、LoRA对照、轨迹重放和资源审计”；不将上游模型、自动参考轨迹通过或尚未运行的比较包装为模型提升。
 
 ## 当前状态
 
@@ -101,7 +136,7 @@ uv run --locked --extra train tool-lab audit-data
 uv run --locked --extra train tool-lab show-case --run-id R3-targeted_added-train42-test --task-id remediation-test-crossnight_net_minutes-000
 ```
 
-完整数据、模型缓存、权重和原始日志仅在 `~/artifacts/tool-calling-lab`，不提交 Git；[R3 数据清单](data/manifests/remediation.json)记录数据版本与校验值，不复制完整数据。资源始终沿用同一累计账本，每次启动重新检查 UUID 和占用，不操作其他项目进程。
+全套数据、模型缓存、权重和完整运行日志仅在 `~/artifacts/tool-calling-lab`，不提交 Git；[R3 数据清单](data/manifests/remediation.json)记录数据版本与校验值，不复制完整数据。资源始终沿用同一累计账本，每次启动重新检查 UUID 和占用，不操作其他项目进程。
 
 ## R6 运算与严格输出
 

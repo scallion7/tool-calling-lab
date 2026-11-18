@@ -202,9 +202,22 @@ def test_http_has_offline_reference_ui_without_server_artifacts(server):
     with urlopen(server + "/api/catalog") as response:
         result = json.load(response)
         assert result["http_read_only"] is True
-        assert all(not pair["left"]["available"] for pair in result["saved_comparisons"])
+        for pair in result["saved_comparisons"]:
+            for side in ("left", "right"):
+                case = pair[side]
+                assert case["available"]
+                with urlopen(server + f"/api/saved?run_id={case['run_id']}&task_id={case['task_id']}") as reply:
+                    trace = json.load(reply)
+                assert trace["sources"]["artifact"] == "packaged_excerpt"
+                assert trace["timeline"][0]["raw_model_output"]
+                assert trace["timeline"][0]["observation"]
+                if pair["id"] == "recovery":
+                    assert trace["success"] is (side == "right")
     with urlopen(server + "/api/summary") as response:
         assert json.load(response)["available"] is False
+    with pytest.raises(HTTPError) as exc:
+        urlopen(server + "/api/results/r6")
+    assert exc.value.code == 404
 
 
 @pytest.mark.parametrize("path", ["/../../configs/budget.json", "/api/live", "/api/catalog?root=/tmp", "/api/reference?scenario=retry&scenario=lookup"])
@@ -242,3 +255,21 @@ def test_summary_reads_canonical_numbers_and_keeps_incomplete_null(tmp_path):
     assert result["r5"]["success_assessment"]["supported"] is None
     assert result["total_gpu_hours"] == .2
     assert report.read_bytes() == before
+
+
+def test_comparison_binds_archived_run_to_task_state_and_hashes(tmp_path):
+    from tool_calling_lab.comparison import compare
+
+    directory, task, _, _ = saved_fixture(tmp_path)
+    suite = tmp_path / "tasks.jsonl"
+    original = suite.read_bytes()
+    assert compare("reference", str(directory), suite)["regressed_task_ids"] == []
+    other = tmp_path / "other.jsonl"
+    task["state"]["shipping"]["DEMO-ORDER"]["eta"] = "2027-01-01"
+    write_jsonl(other, [task])
+    with pytest.raises(ValueError, match="different task inputs"):
+        compare("reference", str(directory), other)
+    assert suite.read_bytes() == original
+    (directory / "trajectories.jsonl").write_text("{}\n")
+    with pytest.raises(ValueError, match="checksum"):
+        compare("reference", str(directory), suite)

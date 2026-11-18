@@ -6,10 +6,10 @@ import json
 import socket
 from urllib.parse import parse_qs, urlsplit
 
-from .demo import catalog, project_summary, reference_demo, saved_demo
+from .demo import catalog, project_summary, reference_demo, report_file, saved_demo
 
 
-def _loopback(host):
+def is_loopback(host):
     if host == "localhost":
         return True
     try:
@@ -18,9 +18,9 @@ def _loopback(host):
         return False
 
 
-def make_server(root="~/artifacts/tool-calling-lab", report_path="reports/experiments.json",
+def make_server(root="~/artifacts/tool-calling-lab", report_path=None,
                 host="127.0.0.1", port=8765):
-    if not _loopback(host):
+    if not is_loopback(host):
         raise ValueError("Demo viewer must bind to a loopback address")
     if type(port) is not int or not 0 <= port <= 65535:
         raise ValueError("Invalid server port")
@@ -44,7 +44,7 @@ def make_server(root="~/artifacts/tool-calling-lab", report_path="reports/experi
         def do_GET(self):
             try:
                 requested_host = urlsplit("//" + self.headers.get("Host", "")).hostname
-                if not requested_host or not _loopback(requested_host):
+                if not requested_host or not is_loopback(requested_host):
                     self.respond(403, {"error": "Loopback Host required"})
                     return
                 parsed = urlsplit(self.path)
@@ -62,6 +62,11 @@ def make_server(root="~/artifacts/tool-calling-lab", report_path="reports/experi
                     result = catalog(root)
                 elif parsed.path == "/api/summary" and not query:
                     result = project_summary(report_path)
+                elif parsed.path == "/api/results/r6" and not query:
+                    path = report_file(report_path)
+                    result = json.loads(path.read_text()).get("reliability_comparison")
+                    if result is None:
+                        raise FileNotFoundError("Missing R6 comparison")
                 elif parsed.path == "/api/reference" and set(query) <= {"scenario", "variant"}:
                     result = reference_demo(query.get("scenario", "retry"), query.get("variant", "reference"))
                 elif parsed.path == "/api/saved" and set(query) == {"run_id", "task_id"}:
@@ -87,7 +92,7 @@ def make_server(root="~/artifacts/tool-calling-lab", report_path="reports/experi
     return Server((host, port), Handler)
 
 
-def serve_demo(root="~/artifacts/tool-calling-lab", report_path="reports/experiments.json",
+def serve_demo(root="~/artifacts/tool-calling-lab", report_path=None,
                host="127.0.0.1", port=8765):
     server = make_server(root, report_path, host, port)
     shown_host = f"[{host}]" if ":" in host else host

@@ -31,3 +31,6 @@ packages = ["src/tool_calling_lab"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"reports/experiments.json" = "tool_calling_lab/reports/experiments.json"
