@@ -1,263 +1,73 @@
 {
-  "overall_verdict": "WARN",
-  "scope": "Post-execution integrity audit of the frozen 58-run validation: 48 R5 evaluations, 8 external evaluations and 2 fixed demonstrations, with no new training.",
-  "review_independence": "same-family",
-  "acceptance_status": "provisional",
-  "checks": {
-    "A": {
-      "status": "WARN",
-      "evidence": [
-        "src/tool_calling_lab/prompt_data.py:84",
-        "src/tool_calling_lab/prompt_data.py:246",
-        "src/tool_calling_lab/protocol.py:77",
-        "src/tool_calling_lab/external.py:54",
-        "src/tool_calling_lab/external.py:98",
-        "data/manifests/prompt.json",
-        "data/manifests/external.json",
-        "data/review_queue.json"
-      ],
-      "details": "Independently recomputed all 128 R5 targets from frozen state and declared rules; all matched. All 128 reference executions passed, 40 omitted-retry negative controls failed, and 512 hidden-field prompt-invariance checks passed. References are not derived from evaluated model outputs. Independently reproduced external selection: 400 source tasks, 326 eligible, first 40 selected, 72 non-scalar exclusions and 2 ambiguous required-empty-string exclusions. All 24 dataset/source files across the canonical manifests match their hashes. Synthetic semantics remain pending human review: all 206 review entries are pending, and the original 170 entries are unchanged. This limits validation strength but does not invalidate the authorized synthetic experiment."
-    },
-    "B": {
-      "status": "PASS",
-      "evidence": [
-        "src/tool_calling_lab/evaluation.py:172",
-        "src/tool_calling_lab/remediation_analysis.py:108",
-        "src/tool_calling_lab/analysis.py:18",
-        "src/tool_calling_lab/prompt_analysis.py:179",
-        "src/tool_calling_lab/external.py:248",
-        "reports/experiments.json:16611"
-      ],
-      "details": "No prediction-derived normalization denominator was found. All fault assignments remain in R5's primary denominator; zero-exposure conditional rates remain null. Independently recomputed all 44 R5 comparison intervals without calling the project's bootstrap helper, plus 24 system summaries and 48 cost rows; all match. The sole primary comparison is 0/24 versus 0/24, difference 0 with conditional interval [0,0]. Native normal-test success is 8/48 versus 5/48, difference -0.0625 with interval [-0.14583333333333334,0]. Both frozen criteria fail, correctly yielding supported=false. External scoring retains all 40 selected tasks per run, including invalid predictions."
-    },
-    "C": {
-      "status": "PASS",
-      "evidence": [
-        "configs/validation_campaign.json",
-        "configs/prompt_campaign.json",
-        "src/tool_calling_lab/runtime.py:93",
-        "src/tool_calling_lab/runtime.py:110",
-        "src/tool_calling_lab/runtime.py:154",
-        "artifacts/manifests/runs.json",
-        "reports/experiments.json:6774",
-        "/home/mxc/artifacts/tool-calling-lab/resource_usage.json"
-      ],
-      "details": "All 58 planned IDs occur exactly once and in the configured order. All 250 run directories match the ledger, with no extra directories, failed runs or new training runs. Verified all 1,081 indexed files, 849 unchanged historical files, 1,044 execution-source hashes, 348 metadata hashes, 346 committed metadata hashes, 174 output hashes, 86 adapter-input hashes and 56 campaign hashes. All seven pinned model-cache files match their content addresses without loading weights. R5 ran from commit 48f46232f45858ea1d1813a9110330e313d47542; external evaluations and demonstrations ran from 6c34764c3233eaad994ebc03af3369a2eb048df3 with identical execution sources. The original 192-entry ledger prefix is unchanged. Actual new consumption is 0.9254150997930104 GPU hours, including loading and execution, within both campaign and global limits. Final report summaries match source metrics; historical comparisons and historical run rows remain unchanged."
-    },
-    "D": {
-      "status": "PASS",
-      "evidence": [
-        "src/tool_calling_lab/worker.py:37",
-        "src/tool_calling_lab/worker.py:65",
-        "src/tool_calling_lab/protocol.py:245",
-        "src/tool_calling_lab/prompt_analysis.py:139",
-        "src/tool_calling_lab/external_worker.py:28",
-        "src/tool_calling_lab/demo.py:209",
-        "src/tool_calling_lab/reporting.py:15",
-        "docs/EXPERIMENT_LOG.md:272"
-      ],
-      "details": "The reviewed generation, parsing, sandbox, evaluation and reporting paths are connected to the preserved outputs. Replayed all 2,048 R5 trajectories and reconstructed their 4,294 generated turns/actions, 2,296 tool calls, 94,901 generated-token IDs and 2,544,655 input-token lengths. All 29,952 evaluation fields and 512 summary fields match. Three 160-token cap hits remain invalid-format failures; no context failures occurred. Independently scored and decoded all 320 external predictions and reconstructed their input lengths; all scores and recorded costs match. Both demonstrations replay correctly: base/native/explicit fails without retrying, while R4 retry42/legacy succeeds after one observed retry. No uncalled primary scoring path, automatic output repair or automatic retry was found."
-    },
-    "E": {
-      "status": "WARN",
-      "evidence": [
-        "README.md:129",
-        "README.md:139",
-        "README.md:158",
-        "README.md:169",
-        "docs/PROJECT_PLAN.md:244",
-        "docs/SERVER_HANDOFF.md:345",
-        "docs/EXPERIMENT_LOG.md:262",
-        "implement-stage/BUILD_NOTE.md:3"
-      ],
-      "details": "Final numerical and interpretation claims match the evidence. Documentation preserves the negative R5 result, normal-task regression, exposure denominators, retained failures, and distinctions between historical and current task sets. It does not interpret the zero bootstrap interval as proof that all retry prompting is ineffective. Scope remains narrow: one base model, six historical adapters, four/eight/six task groups across R5 splits, known read-only schemas and one explicitly signaled transient fault. External results are descriptive static matching on 40 public tasks, not official BFCL scores or execution success. Demonstrations use public fixtures with differing model/protocol/profile settings and do not establish a pure training effect. The two stale README handoff fragments were corrected and rechecked."
-    },
-    "F": {
-      "status": "PASS",
-      "evidence": [
-        "src/tool_calling_lab/demo.py:96",
-        "src/tool_calling_lab/demo.py:122",
-        "src/tool_calling_lab/external_worker.py:54",
-        "reports/experiments.json:14652",
-        "reports/experiments.json:21330",
-        "README.md:17",
-        "README.md:169"
-      ],
-      "details": "R5 and the fixed demonstrations are simulation_only evaluations using programmatically constructed references. External matching is real_gt in the limited sense of dataset-supplied reference calls, evaluated statically without executing benchmark functions. CPU reference executions, tokenizer checks, saved-model replays and original model-generated outputs remain distinguishable. No human_eval or model-generated-reference proxy is falsely presented as ground-truth validation."
-    }
-  },
-  "blocking_findings": [],
-  "limitations": [
-    "All 206 human-review entries remain pending; deterministic checks do not establish human semantic approval or broad semantic independence.",
-    "R5 intervals condition on the fixed models and small, constructed task-group sets. They do not quantify general deployment performance, uncertainty over prompt designs or complete training randomness.",
-    "Known read-only tools and a single explicit retry hint do not establish general fault recovery.",
-    "The public external subset may have appeared in pretraining and deliberately uses a stricter, narrower scorer than official BFCL evaluation.",
-    "Input prefixes were reconstructed and their lengths verified; actual original input-token IDs were not preserved for direct comparison.",
-    "The verification stage performed no GPU inference, model-weight loading, network retrieval, file writes or Git mutations. It verifies preserved execution evidence rather than independently rerunning generation. Subsequent explicitly authorized persistence writes only this canonical audit file.",
-    "Earlier experiments were checked for artifact and report immutability; this audit did not repeat every historical experiment's semantic evaluation.",
-    "Live GPU availability, remote Git state and the separate command-witness execution are outside this audit's independently verified claims.",
-    "The appended command/browser-witness records in docs/EXPERIMENT_LOG.md and implement-stage/BUILD_NOTE.md were reviewed for scope and attribution only. Their execution, browser observations and 1,151-file unchanged count are not independently verified by this auditor and are not included in independent_evidence."
-  ],
-  "independent_evidence": {
-    "planned_and_completed": {
-      "R5": 48,
-      "external": 8,
-      "demonstrations": 2,
-      "new_training": 0,
-      "cumulative_completed_runs": 250,
-      "exact_execution_order_verified": true,
-      "extra_run_directories": 0
-    },
-    "ground_truth": {
-      "independent_state_targets": 128,
-      "reference_executions": 128,
-      "omitted_retry_negative_controls": 40,
-      "hidden_field_prompt_invariance_checks": 512,
-      "dataset_and_source_files_verified": 24,
-      "pending_human_reviews": 206
-    },
-    "R5": {
-      "trajectories": 2048,
-      "generated_turns": 4294,
-      "tool_calls": 2296,
-      "generated_token_ids_verified": 94901,
-      "reconstructed_input_tokens": 2544655,
-      "independent_comparison_intervals": 44,
-      "system_summaries_verified": 24,
-      "cost_rows_verified": 48,
-      "generation_cap_failures_retained": 3,
-      "context_failures": 0,
-      "primary": {
-        "standard_successes": 0,
-        "retry_explicit_successes": 0,
-        "tasks_per_arm": 24,
-        "clusters": 6,
-        "difference": 0,
-        "conditional_interval_95": [
-          0,
-          0
-        ]
-      },
-      "normal_test_guardrail": {
-        "standard_successes": 8,
-        "retry_explicit_successes": 5,
-        "tasks_per_arm": 48,
-        "difference": -0.0625,
-        "conditional_interval_95": [
-          -0.14583333333333334,
-          0
-        ],
-        "passed": false
-      },
-      "success_assessment_supported": false
-    },
-    "external": {
-      "predictions_independently_scored": 320,
-      "tasks_per_run": 40,
-      "matches_in_configured_order": [
-        34,
-        33,
-        34,
-        34,
-        34,
-        34,
-        32,
-        34
-      ],
-      "input_tokens_verified": 60495,
-      "generated_token_ids_verified": 8902,
-      "retained_invalid_format_predictions": 1,
-      "generation_cap_hits": 0,
-      "context_failures": 0
-    },
-    "demonstrations": {
-      "DEMO-base-native-retry": {
-        "success": false,
-        "observed_retries": 0
-      },
-      "DEMO-r4-retry42-legacy": {
-        "success": true,
-        "observed_retries": 1
-      },
-      "generated_turns": 5,
-      "generated_tokens": 106,
-      "input_tokens": 3253
-    },
-    "resource_accounting": {
-      "historical_gpu_hours": 3.59841977271769,
-      "R5_gpu_hours": 0.8386891233258778,
-      "external_gpu_hours": 0.08261313080787658,
-      "demonstration_gpu_hours": 0.004112845659255982,
-      "new_gpu_hours": 0.9254150997930104,
-      "cumulative_gpu_hours": 4.5238348725107,
-      "remaining_of_12_gpu_hours": 7.4761651274893,
-      "demo_reservations_within_remaining_campaign_budget": true
-    },
-    "hash_verification": {
-      "indexed_files": 1081,
-      "unchanged_historical_files": 849,
-      "execution_source_hashes": 1044,
-      "metadata_hashes": 348,
-      "committed_metadata_hashes": 346,
-      "output_hashes": 174,
-      "adapter_input_hashes": 86,
-      "campaign_hashes": 56,
-      "model_cache_files": 7
-    }
-  },
-  "audited_file_hashes": {
-    "README.md": "d22cafcbb367b26d5ac13c32c5a6a5ce2d819975fb94f70ba7b42568eb6289db",
-    "docs/PROJECT_PLAN.md": "710c4383fe682f9694662b43950c4b930783c1f955da698c20d873ff56677847",
-    "docs/SERVER_HANDOFF.md": "91834c42b1a9497a9e7776c24205130e2aeaed4f7201f09b503e32f937d599ba",
-    "docs/EXPERIMENT_LOG.md": "c2c96e0b2832311fe72436424348969d8a0cc168b4221dff94c676db563df39a",
-    "implement-stage/SPEC.md": "ecb82f3ec2318f3a79051ca8271cf9235d4163e0c6d489c2f5bb5b92cd01f5ee",
-    "implement-stage/BUILD_NOTE.md": "c29ea2a5aac83b1c2de2b91c34cd4c35fd453f4c0faed9608644ec631d0c7bd2",
-    "implement-stage/ASSUMPTIONS.md": "59adbff2ab65f694392d563d91edbd16b449d8ed9703dfba4826597c16f80d87",
-    "configs/model.json": "767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
-    "configs/budget.json": "d5ed65f6d09e89d0327a6eaacf545f827774d8d1ff739ac236165cb9e8fdc07a",
-    "configs/prompt_campaign.json": "801c0b06ad2a0666d6b168d6a9704f0e633dc3663a618f3a6f901531f6adce05",
-    "configs/external.json": "74429d072b339f77053c1450c3d5a0b45b828f37575d19fe612d4e96790e0b6b",
-    "configs/validation_campaign.json": "d7c3d4fd3ae6524497025e0bbe4d8f6badf866ca65a382a76fb7e3fca9c5eb0a",
-    "data/manifests/prompt.json": "b3c7878bbb6e1f7f19a01dd142bcf8cefc1dd8fb587c28bc1fb871dcbaa21c99",
-    "data/manifests/external.json": "cd8f65bc7abaf067cd8ee931f323bb2d71e902912d3efb01ef09562a9dd01a12",
-    "data/manifests/remediation.json": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
-    "data/manifests/retry.json": "2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
-    "data/review_queue.json": "611f3dce83196126e759501dd819051e999b3f287147129b9cf6ad0dd5691992",
-    "src/tool_calling_lab/runtime.py": "28b4e8594c2c51fbfac90a0526c8760b3811dfe403ba736807942b8cf3def560",
-    "src/tool_calling_lab/worker.py": "73a30f55ed86be529dc3b7c23397df7a73785c7167fe41191ef500ff2165776d",
-    "src/tool_calling_lab/protocol.py": "2f54808d3e25ded0dfb5c5e65bebd87ca6ace4d1ad1aa599131111acf629fb30",
-    "src/tool_calling_lab/evaluation.py": "36ee21558a07c28b9201dc10a115805789e8a97362ac51914d9329f81be363d1",
-    "src/tool_calling_lab/analysis.py": "b31c4a1fb2f99a2762dbc15ff28a17cf8a82d3c6243623f507021bd5e82fd56f",
-    "src/tool_calling_lab/prompt_analysis.py": "0ed7d95572f7887d337014b9b7935c1864444bd17689318016e629108b2f9bd3",
-    "src/tool_calling_lab/external.py": "08db5af08e6a57e91f0bb51a51b8f86f5b4e17be336e053b0a722859008ed81d",
-    "src/tool_calling_lab/external_worker.py": "16d8bfe040687f3fc3729c1ff1855c0e6491d5c2993d8c21c096224a150aac03",
-    "src/tool_calling_lab/demo.py": "816b6ba6831e548320ca83b009d40cfce6a847cd15a8dc93a758a337623d4e5b",
-    "reports/experiments.json": "345cb37bd48db1cf21fcc7e084de00588d3d452e71791ae5fcf1ff8e152159a8",
-    "artifacts/manifests/runs.json": "5067ea3598a7dc4eebce224a1057ff97ff909559964bc4ba361461972ec9b36c",
-    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "2ed821a6971d33a7a723a4319e1d8a3a1bd22ef661cf7a70ca28ebfe1bd95219"
-  },
-  "hash_scope": "SHA-256 of reviewed final documents, configurations, manifests, principal execution/scoring sources, report, index and ledger. The 1,081 raw artifact hashes were verified through the canonical index and are not duplicated here. The pre-inference audit remains available at 48f4623:EXPERIMENT_AUDIT.json; the canonical audit does not contain its own hash.",
   "audit_skill": "experiment-audit",
-  "phase": "post-execution",
-  "reviewer_task": "/root/validation_results",
+  "phase": "R6",
+  "date": "2026-11-18",
+  "overall_verdict": "WARN",
+  "integrity_status": "warn",
+  "reason_code": "reconciled_process_status_and_conservative_accounting",
+  "scope": "Six LoRA training runs and 24 evaluations in the preregistered R6 comparison on the local simulated commerce suites.",
+  "reviewer_task": "/root/r6_integrity",
   "reviewer_model": "gpt-6-astra",
   "reviewer_reasoning": "ultra",
-  "previous_audit": {
-    "git_commit": "48f46232f45858ea1d1813a9110330e313d47542",
-    "path": "EXPERIMENT_AUDIT.json",
-    "sha256": "99909b1ac3b474d8434ae9d31b2febaabd3a8fc5e94ae0c6a6269482f5464dfa",
-    "phase": "pre-inference"
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "execution_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+  "previous_audit": "1ce578124f47deab315f4e9b43e6b49440512dfb:EXPERIMENT_AUDIT.json",
+  "summary": "All planned artifacts and reported contrasts were verified. The focused mixture did not meet the preregistered superiority criterion. One evaluation has complete and reproducible outputs with unavailable supervisor exit status. The ledger charges its full reservation.",
+  "checks": {
+    "A_ground_truth_provenance": {
+      "status": "PASS",
+      "details": "Independently calculated all 112 answers from task state and request parameters. Frozen regeneration matched both dataset hashes and reproduced 112 passing reference trajectories and 592 rejected negative controls. Historical isolation screening covered 1,992 task IDs, declared operation skeletons and normalized requests.",
+      "evidence": ["src/tool_calling_lab/reliability_data.py", "src/tool_calling_lab/protocol.py", "tests/test_reliability_data.py", "data/manifests/reliability.json"]
+    },
+    "B_metric_denominators": {
+      "status": "PASS",
+      "details": "Verified all 24 system summaries including conditional denominators, six training summaries and three contrasts. Every seed contributes all 48 assigned normal tasks and all 32 fault-assigned tasks to the relevant rates. Exposure and observed retry have separate denominators. No prediction-derived normalization was found.",
+      "evidence": ["src/tool_calling_lab/evaluation.py", "src/tool_calling_lab/reliability_campaign.py", "src/tool_calling_lab/post_tool_diagnostics.py", "reports/experiments.json#reliability_comparison"]
+    },
+    "C_results_counts_and_cost": {
+      "status": "WARN",
+      "details": "Verified 1,344 evaluated trajectories, 108 recorded output hashes, all 138 new indexed files and 24 historical reference files against the preceding committed manifest. The six new adapter hashes are distinct. One evaluation required reconciliation, as recorded below.",
+      "evidence": ["artifacts/manifests/runs.json", "/home/mxc/artifacts/tool-calling-lab/resource_usage.json", "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/run.json", "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/stdout.log"]
+    },
+    "D_executed_scoring_paths": {
+      "status": "PASS",
+      "details": "Checked the execution source recorded by all 30 runs. Replayed all evaluation fields and matched decoded token IDs, reconstructed input lengths and actions for 3,197 generated turns. Verified all six selected task lists and their token budgets. Raw focused versus random responses differ on 12, 9 and 7 normal tasks across seeds, despite identical task-level success indicators.",
+      "evidence": ["src/tool_calling_lab/worker.py", "src/tool_calling_lab/reliability_campaign.py", "artifacts/manifests/runs.json"]
+    },
+    "E_claim_scope": {
+      "status": "PASS",
+      "details": "Evidence covers the pinned Qwen2.5-1.5B-Instruct model, legacy protocol, six known read-only tools, one selection seed and three fitted training seeds. Cluster bootstrap intervals are conditional on these models and the sampled six normal or four recovery groups. The observed [0,0] primary interval reflects identical task successes. The two five-percentage-point limits constrain observed mean drops. Training input budgets are approximately matched and supervised token counts differ.",
+      "evidence": ["configs/reliability_campaign.json", "docs/PROJECT_PLAN.md", "src/tool_calling_lab/analysis.py"]
+    },
+    "F_evaluation_classification": {
+      "status": "PASS",
+      "classification": "simulation_only",
+      "reference_type": "deterministic synthetic business-state oracle",
+      "details": "Actual model trajectories were evaluated against a deterministic simulated tool environment.",
+      "evidence": ["src/tool_calling_lab/sandbox.py", "src/tool_calling_lab/reliability_data.py"]
+    }
   },
-  "review_trace": {
-    "request_messages": [
-      "You are the independent post-execution experiment-integrity auditor, fresh context, same-family/provisional. Project /home/mxc/projects/tool-calling-lab, artifacts /home/mxc/artifacts/tool-calling-lab. Planned validation is defined only in configs/validation_campaign.json and configs/prompt_campaign.json. Runs are still executing; inspect completed artifacts only and do not issue a final completed-verification verdict until parent says canonical reports/documents are ready. No GPU/model loading, network, writes or Git mutations. Read directly: README.md; docs/PROJECT_PLAN.md, SERVER_HANDOFF.md, EXPERIMENT_LOG.md; EXPERIMENT_AUDIT.json (pre-inference review); configs/{model,budget,prompt_campaign,external,validation_campaign}.json; data/manifests/{prompt,external,retry,remediation}.json; reports/experiments.json; artifacts/manifests/runs.json; src/tool_calling_lab/{runtime,worker,protocol,evaluation,sandbox,analysis,remediation_analysis,prompt_analysis,prompt_campaign,prompt_data,prompt_preflight,external,external_worker,demo,campaign_runner,reporting}.py; artifact resource_usage.json and referenced run.json, trajectories/predictions, metrics, source datasets/weights. Use /home/mxc/.codex/skills/experiment-audit/SKILL.md A-F checklist. Verify ground-truth provenance, full denominators, real generated output/token evidence, exact source/config/adapter hashes and recorded commits, execution order, budgets including failures, unchanged historical evidence and no selective reruns, scope/evidence classification. Independently recalculate R5 primary/guardrail and reported comparison intervals (do not merely call author's bootstrap helper), and external static metrics. When outputs are complete, verify all planned IDs and source outputs and actual claims. Return JSON only with overall_verdict, checks A-F status/evidence/details, blocking_findings, limitations, independent_evidence, audited_file_hashes, review_independence same-family, acceptance_status provisional. Warn about real scope limits without treating pending-human synthetic research as forbidden. Avoid full repeated raw-file hash listings; canonical index contains them. No files written; parent maintains single canonical audit. While waiting for completion, send concise concrete defect findings promptly if any, without suggesting result-driven changes.",
-      "R5 execution is complete and canonical reports/index updated in local commit 6c34764; execution source commit is recorded in each run. External/demo phase is now running from configs/validation_campaign.json. Continue raw/stats verification; do not finalize until final report/docs readiness signal. No source or frozen input changes.",
-      "Final canonical docs/reports now ready for post-execution claim audit: README.md, docs/PROJECT_PLAN.md, docs/SERVER_HANDOFF.md, docs/EXPERIMENT_LOG.md, implement-stage/{SPEC,BUILD_NOTE,ASSUMPTIONS}.md, reports/experiments.json, artifacts/manifests/runs.json. No remaining model runs. Finish final independent JSON against these files; source/config/data and ledger will remain unchanged. Canonical audit is still preflight until your output is saved; historical preflight is in commit48f4623. A non-author command witness is checking the documented saved demos and strict R5 reuse; that should not change any report/index bytes.",
-      "已仅修复README两处失效fragment为#模型验证完成交接。请复核最终引用并完成JSON。所有源代码/输入/账本保持不变。非作者命令见证仍在运行既有R5严格复用和saved demo，不产生新模型任务。",
-      "最终保存阶段：请先查看docs/EXPERIMENT_LOG.md末尾及implement-stage/BUILD_NOTE.md当前模型验证段新追加的命令/浏览器见证记录；这些与独立实验审查分开标明，仍属于你现有limitations所说的separate command-witness之外部分，不需重复执行。检查其范围表述，如有问题报告。然后把你刚才完整审查JSON结构保存到唯一EXPERIMENT_AUDIT.json，保持数值判断/证据不变，刷新这两个实际读取的文档hash，并按需明确命令见证非你的独立验证。追加audit_skill=experiment-audit、phase=post-execution、reviewer_task=/root/validation_results、reviewer_model=gpt-6-astra、reviewer_reasoning=ultra；previous_audit引用Git48f46232f45858ea1d1813a9110330e313d47542:EXPERIMENT_AUDIT.json并从Git内容计算sha。同JSON review_trace.request_messages保存初始及相关后续审查请求原文，response_location指本JSON顶层审查字段，不再重复正文。只写该审计文件，不生成备份/时间戳/md副本，不Git、不GPU。完成后回报审计SHA与实际结论。"
-    ],
-    "response_location": "本JSON顶层审查字段"
+  "reconciled_run": {
+    "run_id": "R6-mix_random-train43-test",
+    "exit_code": null,
+    "verified_outputs": "48 ordered trajectories, final 48/48 log, token evidence, replayed deterministic scores, metrics and artifact hashes",
+    "charged_gpu_hours": 0.25,
+    "accounting_basis": "Full reserved allocation. Exact supervisor wall time is unavailable. The original inference was not repeated."
   },
-  "historical_evidence_commit": "a0ae8621e202b745a239e4d9eb4d33ebfe51dcfb",
-  "scope_note": "Evidence paths and historical annotations refer to this commit. The current project uses automated data checks. This audit covers the 58 runs stated in scope."
+  "verified_contrasts": {
+    "unit": "proportion",
+    "primary_focused_minus_random_normal": {"mean": 0.0, "conditional_interval_95": [0.0, 0.0], "criterion_passed": false},
+    "focused_minus_r3_normal": {"mean": 0.0, "conditional_interval_95": [0.0, 0.0], "mean_drop_guardrail_passed": true},
+    "focused_minus_r4_fault": {"mean": -0.010416666666666666, "conditional_interval_95": [-0.03125, 0.0], "mean_drop_guardrail_passed": true},
+    "assessment": "not_supported"
+  },
+  "audited_input_hashes": {
+    "configs/reliability_campaign.json": "8ae1d90a2d22b95c132edc5f24c824c0c4a28449787856431f5b2caaefaf6939",
+    "data/manifests/reliability.json": "905597dfe7ef0f19b4182298033dd6db68a1a6b664e9117c578d46689f8524be",
+    "reports/experiments.json": "69eb407207a58b49a23b04413b42a3ddbbe54135c68301439ca44b7fe50744d3",
+    "artifacts/manifests/runs.json": "79fa23c85f37e63059085a36058fd01bc0ad9df08d26e8575054f23e36a1bccd",
+    "/home/mxc/artifacts/tool-calling-lab/resource_usage.json": "404ffcfcf446d89ff7705920381e8859b909b85d66950b3be55ee8da0188a23b"
+  },
+  "evidence_scope": "Source references use execution_commit. The report, artifact manifest and ledger are pinned by the SHA-256 values above. The previous R5 audit and its evidence scope can be recovered from previous_audit."
 }

@@ -32,13 +32,12 @@ UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab serve-demo
 
 ## 当前状态
 
-- 首轮至R5、外部静态调用及现场入口验证均已完成，累计250次运行均正常结束。本轮新增48项R5、8项外部评测、2项现场验证，0次训练；运行完成不等于任务全部答对。
-- 27个正式训练适配器均在训练时通过保存重载校验。本轮原始输出、token、工具轨迹和评分已逐项核对，1,081个索引文件校验通过，原849个历史产物不变。
-- 本轮在空闲后的GPU 1完成，现已结束。新增 **0.92542 GPU小时**，累计 **4.52383 / 12小时**，余 **7.47617小时**；外部费用0。
-- 最新审查维护在唯一[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)；R4完成审计及本轮推理前审查分别保留于Git提交`7dd2ca1`和`48f4623`。该审查为 same-family/provisional，反映模型验证完成时的证据。当前项目采用自动数据校验，无人工审核环节。审计引用的旧队列可通过 `git show a0ae862:data/review_queue.json` 追溯。
+- R6已完成30项预定作业，包括6次LoRA训练和24次评测。专项组与随机组在正常测试上均为每种子5/48，未达到预定收益判据。故障测试保留每个种子全部32个故障分配任务。详见下方[R6结果](#r6-运算与严格输出)。
+- 项目累计280项运行，33个正式训练适配器，索引涵盖1,219个文件。R6在GPU 0执行，本轮计入0.99257 GPU小时，累计5.51641/12小时。一次评测的监督进程退出码缺失，完整输出经重放核验，按其0.25小时预留额保守计费。[运行索引](artifacts/manifests/runs.json)
+- 当前采用自动数据校验。最新实验核验记录见[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)，R5和早期阶段的审计可按本地提交追溯。
 - R5实际运行 **48/48**：显式重试提示未满足预定收益判据。原始模型native两提示词的故障成功均0/24，正常成功从8/48降至5/48；完整结果与限制见下文。
 - 交互演示、独立安装、40题外部评分和现场模型入口均已验证。8项外部静态匹配为32–34/40；两个现场夹具分别展示真实失败与成功，不作为新的独立测试。
-- 私有仓库 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，开发位于 `main`。用户随后要求使用服务器GPU和本地模型验证；为满足运行来源校验，验证阶段建立本地Git提交，继续不推送GitHub。执行安排见[服务器交接](docs/SERVER_HANDOFF.md#模型验证完成交接)。
+- 本轮开发只提交本地 `main`。GitHub 已发布的 `a0ae862` 手动触发返回 HTTP 422，仓库注册的 runner 数为零。本地 CPU 工作流与断点续训的验证入口见[服务器交接](docs/SERVER_HANDOFF.md#r6-本地复现与接续)。
 
 ## 研究结果
 
@@ -106,7 +105,9 @@ uv run --locked --extra train tool-lab show-case --run-id R3-targeted_added-trai
 
 ## R6 运算与严格输出
 
-新的独立测试集包含48道正常任务和32对正常/故障任务。两个约20万输入token的训练组分别追加随机内容或算术与字段内容，并与R3、R4已有适配器在同题上比较。查看 `reports/experiments.json` 的 `reliability_comparison` 可区分已完成运行和预定矩阵。训练断点及活动命令见[服务器接续](docs/SERVER_HANDOFF.md#r6-本地复现与接续)，预定判据见[项目方案](docs/PROJECT_PLAN.md#r6-运算字段与故障恢复的训练对照)。
+新的独立测试集包含48道正常任务和32对正常/故障任务。两个约20万输入token的训练组分别追加随机内容或算术与字段内容，并与R3、R4已有适配器在同题上比较。专项组与随机组在三个种子下答对相同的5道正常题，主差值为0个百分点，配对任务组95%条件区间为[0, 0]。专项组和R4参照的全部故障分配成功数分别为14/96和15/96，差−1.04个百分点。两个平均退化限制均满足，主指标未达到预定收益门槛。[逐种子成绩及条件分母](reports/experiments.json)
+
+训练断点及活动命令见[服务器接续](docs/SERVER_HANDOFF.md#r6-本地复现与接续)，预定判据见[项目方案](docs/PROJECT_PLAN.md#r6-运算字段与故障恢复的训练对照)。
 
 ## R3 数据与自动校验
 
@@ -184,4 +185,4 @@ uv run --frozen --offline python scripts/check_install.py --offline
 
 安装检查构建wheel，进入仓库之外的临时CPU环境安装，在无torch/transformers时执行27项语义检查并验证页面资源，退出后删除临时构建物，不创建永久副本。空缓存机器去掉`--offline`。历史完整模型复现仍需获取原始artifact或按冻结提交重跑，最小CPU验证不冒充模型复现。
 
-[CI配置](.github/workflows/ci.yml)执行同类CPU检查，仅手动触发自托管runner以保持外部费用为0。本轮未注册runner、未运行GitHub工作流；本地检查结果不能写成远端CI已通过。动作配置依据[setup-uv官方文档](https://github.com/astral-sh/setup-uv)及[checkout官方文档](https://github.com/actions/checkout)。
+[CI配置](.github/workflows/ci.yml)执行同类CPU检查，仅手动触发自托管runner以保持外部费用为0。已发布main的手动触发返回HTTP 422，仓库注册runner数为0。本地修正已通过actionlint、CPU测试和独立wheel安装。动作配置依据[setup-uv官方文档](https://github.com/astral-sh/setup-uv)及[checkout官方文档](https://github.com/actions/checkout)。

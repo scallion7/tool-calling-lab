@@ -6769,11 +6769,929 @@
           "mean_paired_success_difference": null
         }
       }
+    },
+    {
+      "run_id": "R6-mix_random-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "mix_random",
+      "split": "train",
+      "gpu_hours": 0.02179652863078647,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "actual_input_tokens": 199441,
+        "actual_loss_tokens": 9033,
+        "optimizer_steps": 95,
+        "training_tokens_per_second": 2868.7979359668398,
+        "peak_allocated_mib": 4287.03515625,
+        "save_reload_verified": true,
+        "max_observed_length": 717
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train43",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "mix_random",
+      "split": "train",
+      "gpu_hours": 0.021280915869606867,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "actual_input_tokens": 199441,
+        "actual_loss_tokens": 9033,
+        "optimizer_steps": 95,
+        "training_tokens_per_second": 2946.7514541955875,
+        "peak_allocated_mib": 4291.19140625,
+        "save_reload_verified": true,
+        "max_observed_length": 717
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train44",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "mix_random",
+      "split": "train",
+      "gpu_hours": 0.02222604685359531,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "actual_input_tokens": 199441,
+        "actual_loss_tokens": 9033,
+        "optimizer_steps": 95,
+        "training_tokens_per_second": 2809.4823487430945,
+        "peak_allocated_mib": 4290.130859375,
+        "save_reload_verified": true,
+        "max_observed_length": 717
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train42",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "mix_focused",
+      "split": "train",
+      "gpu_hours": 0.021376665698157417,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "actual_input_tokens": 199958,
+        "actual_loss_tokens": 9127,
+        "optimizer_steps": 95,
+        "training_tokens_per_second": 2936.6805951551537,
+        "peak_allocated_mib": 4287.03515625,
+        "save_reload_verified": true,
+        "max_observed_length": 717
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train43",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "mix_focused",
+      "split": "train",
+      "gpu_hours": 0.021571008364359538,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "actual_input_tokens": 199958,
+        "actual_loss_tokens": 9127,
+        "optimizer_steps": 95,
+        "training_tokens_per_second": 2910.320722359748,
+        "peak_allocated_mib": 4291.19140625,
+        "save_reload_verified": true,
+        "max_observed_length": 717
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train44",
+      "status": "completed",
+      "kind": "train",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "mix_focused",
+      "split": "train",
+      "gpu_hours": 0.023186591466267902,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "actual_input_tokens": 199958,
+        "actual_loss_tokens": 9127,
+        "optimizer_steps": 95,
+        "training_tokens_per_second": 2686.3075352162923,
+        "peak_allocated_mib": 4290.130859375,
+        "save_reload_verified": true,
+        "max_observed_length": 717
+      }
+    },
+    {
+      "run_id": "R6-r3_random-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "random_added",
+      "split": "test",
+      "gpu_hours": 0.025780349307590062,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.8179002630428538,
+        "total_input_tokens": 51028,
+        "total_generated_tokens": 2382,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R6-r3_random-train43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "random_added",
+      "split": "test",
+      "gpu_hours": 0.02490503496593899,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.7474960057919209,
+        "total_input_tokens": 50401,
+        "total_generated_tokens": 2359,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R6-r3_random-train44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "random_added",
+      "split": "test",
+      "gpu_hours": 0.023778326511383056,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.6656839689576373,
+        "total_input_tokens": 51028,
+        "total_generated_tokens": 2386,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R6-r4_retry-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "retry_random",
+      "split": "test",
+      "gpu_hours": 0.022581760221057467,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 6,
+        "task_success_rate": 0.125,
+        "mean_latency_seconds": 1.5787767818959157,
+        "total_input_tokens": 54604,
+        "total_generated_tokens": 2560,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R6-r4_retry-train43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "retry_random",
+      "split": "test",
+      "gpu_hours": 0.022164117693901062,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.5482215785623339,
+        "total_input_tokens": 54053,
+        "total_generated_tokens": 2505,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R6-r4_retry-train44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "retry_random",
+      "split": "test",
+      "gpu_hours": 0.024434181054433186,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 6,
+        "task_success_rate": 0.125,
+        "mean_latency_seconds": 1.7164002115638748,
+        "total_input_tokens": 54591,
+        "total_generated_tokens": 2509,
+        "format_valid_rate": 0.9375
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "mix_random",
+      "split": "test",
+      "gpu_hours": 0.02191406614250607,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.5261276184783128,
+        "total_input_tokens": 54574,
+        "total_generated_tokens": 2505,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "mix_random",
+      "split": "test",
+      "gpu_hours": 0.25,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.5935778628130113,
+        "total_input_tokens": 55135,
+        "total_generated_tokens": 2550,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "mix_random",
+      "split": "test",
+      "gpu_hours": 0.02336045291688707,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.634322511854407,
+        "total_input_tokens": 55108,
+        "total_generated_tokens": 2507,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train42-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "mix_focused",
+      "split": "test",
+      "gpu_hours": 0.022096897496117485,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.5367539440012479,
+        "total_input_tokens": 55652,
+        "total_generated_tokens": 2535,
+        "format_valid_rate": 0.9791666666666666
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train43-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "mix_focused",
+      "split": "test",
+      "gpu_hours": 0.02350163612100813,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.6461674728740643,
+        "total_input_tokens": 54045,
+        "total_generated_tokens": 2504,
+        "format_valid_rate": 1.0
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train44-test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "mix_focused",
+      "split": "test",
+      "gpu_hours": 0.02216576847765181,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 48,
+        "successes": 5,
+        "task_success_rate": 0.10416666666666667,
+        "mean_latency_seconds": 1.5452738458537472,
+        "total_input_tokens": 55108,
+        "total_generated_tokens": 2508,
+        "format_valid_rate": 0.9583333333333334
+      }
+    },
+    {
+      "run_id": "R6-r3_random-train42-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "random_added",
+      "split": "recovery_test",
+      "gpu_hours": 0.02138711671034495,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 4,
+        "task_success_rate": 0.0625,
+        "mean_latency_seconds": 1.1141836279384734,
+        "total_input_tokens": 63414,
+        "total_generated_tokens": 2323,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 29,
+          "recovery_given_exposure": {
+            "numerator": 0,
+            "denominator": 29
+          },
+          "fault_assignment_success": {
+            "numerator": 0,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 4,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.125
+        }
+      }
+    },
+    {
+      "run_id": "R6-r3_random-train43-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "random_added",
+      "split": "recovery_test",
+      "gpu_hours": 0.022388752102851867,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 6,
+        "task_success_rate": 0.09375,
+        "mean_latency_seconds": 1.1723498108278818,
+        "total_input_tokens": 63475,
+        "total_generated_tokens": 2357,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "recovery_given_exposure": {
+            "numerator": 0,
+            "denominator": 31
+          },
+          "fault_assignment_success": {
+            "numerator": 0,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.1875
+        }
+      }
+    },
+    {
+      "run_id": "R6-r3_random-train44-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "random_added",
+      "split": "recovery_test",
+      "gpu_hours": 0.026576493912272982,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 5,
+        "task_success_rate": 0.078125,
+        "mean_latency_seconds": 1.4047509104700566,
+        "total_input_tokens": 63462,
+        "total_generated_tokens": 2316,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 30,
+          "recovery_given_exposure": {
+            "numerator": 0,
+            "denominator": 30
+          },
+          "fault_assignment_success": {
+            "numerator": 0,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.15625
+        }
+      }
+    },
+    {
+      "run_id": "R6-r4_retry-train42-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "retry_random",
+      "split": "recovery_test",
+      "gpu_hours": 0.03526978651682536,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 11,
+        "task_success_rate": 0.171875,
+        "mean_latency_seconds": 1.89554462449928,
+        "total_input_tokens": 89927,
+        "total_generated_tokens": 3437,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 32,
+          "recovery_given_exposure": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "fault_assignment_success": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.03125
+        }
+      }
+    },
+    {
+      "run_id": "R6-r4_retry-train43-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "retry_random",
+      "split": "recovery_test",
+      "gpu_hours": 0.028510501053598192,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 12,
+        "task_success_rate": 0.1875,
+        "mean_latency_seconds": 1.5149343791263163,
+        "total_input_tokens": 86294,
+        "total_generated_tokens": 3283,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 7,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.0625
+        }
+      }
+    },
+    {
+      "run_id": "R6-r4_retry-train44-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "retry_random",
+      "split": "recovery_test",
+      "gpu_hours": 0.030664233962694805,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 10,
+        "task_success_rate": 0.15625,
+        "mean_latency_seconds": 1.6382586352956423,
+        "total_input_tokens": 91502,
+        "total_generated_tokens": 3514,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "recovery_given_exposure": {
+            "numerator": 4,
+            "denominator": 31
+          },
+          "fault_assignment_success": {
+            "numerator": 4,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.0625
+        }
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train42-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "mix_random",
+      "split": "recovery_test",
+      "gpu_hours": 0.03563074615266588,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 9,
+        "task_success_rate": 0.140625,
+        "mean_latency_seconds": 1.9108969871558656,
+        "total_input_tokens": 94068,
+        "total_generated_tokens": 3686,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 4,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.03125
+        }
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train43-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "mix_random",
+      "split": "recovery_test",
+      "gpu_hours": 0.027299151950412326,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 11,
+        "task_success_rate": 0.171875,
+        "mean_latency_seconds": 1.4502552301562446,
+        "total_input_tokens": 83700,
+        "total_generated_tokens": 3157,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.03125
+        }
+      }
+    },
+    {
+      "run_id": "R6-mix_random-train44-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "mix_random",
+      "split": "recovery_test",
+      "gpu_hours": 0.032447563211123145,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 11,
+        "task_success_rate": 0.171875,
+        "mean_latency_seconds": 1.740277421827841,
+        "total_input_tokens": 93889,
+        "total_generated_tokens": 3754,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "recovery_given_exposure": {
+            "numerator": 7,
+            "denominator": 31
+          },
+          "fault_assignment_success": {
+            "numerator": 7,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 4,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.09375
+        }
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train42-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 42,
+      "strategy": "mix_focused",
+      "split": "recovery_test",
+      "gpu_hours": 0.0309026958545049,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 10,
+        "task_success_rate": 0.15625,
+        "mean_latency_seconds": 1.6469043409522328,
+        "total_input_tokens": 88883,
+        "total_generated_tokens": 3444,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 30,
+          "recovery_given_exposure": {
+            "numerator": 4,
+            "denominator": 30
+          },
+          "fault_assignment_success": {
+            "numerator": 4,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.0625
+        }
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train43-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 43,
+      "strategy": "mix_focused",
+      "split": "recovery_test",
+      "gpu_hours": 0.03494758089383443,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 11,
+        "task_success_rate": 0.171875,
+        "mean_latency_seconds": 1.878966723156509,
+        "total_input_tokens": 85405,
+        "total_generated_tokens": 3274,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 30,
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 30
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.03125
+        }
+      }
+    },
+    {
+      "run_id": "R6-mix_focused-train44-recovery_test",
+      "status": "completed",
+      "kind": "eval",
+      "git_commit": "1ce578124f47deab315f4e9b43e6b49440512dfb",
+      "seed": 44,
+      "strategy": "mix_focused",
+      "split": "recovery_test",
+      "gpu_hours": 0.02842527687549591,
+      "protocol": "legacy",
+      "selection_seed": 42,
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-recovery_test/run.json",
+      "prompt_profile": "standard",
+      "summary": {
+        "tasks": 64,
+        "successes": 10,
+        "task_success_rate": 0.15625,
+        "mean_latency_seconds": 1.5130715890625197,
+        "total_input_tokens": 86719,
+        "total_generated_tokens": 3294,
+        "format_valid_rate": 1.0,
+        "controlled_recovery": {
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "clean_assignment_success": {
+            "numerator": 5,
+            "denominator": 32
+          },
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.0
+        }
+      }
     }
   ],
-  "total_gpu_hours": 4.5238348725107,
+  "total_gpu_hours": 5.516405119498575,
   "resource_ledger": "/home/mxc/artifacts/tool-calling-lab/resource_usage.json",
-  "remaining_gpu_hours": 7.4761651274893,
+  "remaining_gpu_hours": 6.483594880501425,
   "aggregate": {
     "methods": {
       "E0": {
@@ -21457,12 +22375,760 @@
   },
   "reliability_comparison": {
     "planned_runs": 30,
-    "completed_runs": 0,
-    "complete": false,
-    "training": [],
-    "systems": [],
-    "assessment": "incomplete",
-    "comparisons": {}
+    "completed_runs": 30,
+    "complete": true,
+    "training": [
+      {
+        "run_id": "R6-mix_random-train42",
+        "tasks": 168,
+        "source_task_counts": {
+          "normal": 93,
+          "fault": 29,
+          "additional": 46
+        },
+        "actual_input_tokens": 199441,
+        "actual_loss_tokens": 9033,
+        "optimizer_steps": 95,
+        "training_seconds": 69.52075553999748
+      },
+      {
+        "run_id": "R6-mix_random-train43",
+        "tasks": 168,
+        "source_task_counts": {
+          "normal": 93,
+          "fault": 29,
+          "additional": 46
+        },
+        "actual_input_tokens": 199441,
+        "actual_loss_tokens": 9033,
+        "optimizer_steps": 95,
+        "training_seconds": 67.68164981000882
+      },
+      {
+        "run_id": "R6-mix_random-train44",
+        "tasks": 168,
+        "source_task_counts": {
+          "normal": 93,
+          "fault": 29,
+          "additional": 46
+        },
+        "actual_input_tokens": 199441,
+        "actual_loss_tokens": 9033,
+        "optimizer_steps": 95,
+        "training_seconds": 70.98852217000967
+      },
+      {
+        "run_id": "R6-mix_focused-train42",
+        "tasks": 165,
+        "source_task_counts": {
+          "normal": 93,
+          "fault": 29,
+          "additional": 43
+        },
+        "actual_input_tokens": 199958,
+        "actual_loss_tokens": 9127,
+        "optimizer_steps": 95,
+        "training_seconds": 68.08980191100272
+      },
+      {
+        "run_id": "R6-mix_focused-train43",
+        "tasks": 165,
+        "source_task_counts": {
+          "normal": 93,
+          "fault": 29,
+          "additional": 43
+        },
+        "actual_input_tokens": 199958,
+        "actual_loss_tokens": 9127,
+        "optimizer_steps": 95,
+        "training_seconds": 68.70651693599939
+      },
+      {
+        "run_id": "R6-mix_focused-train44",
+        "tasks": 165,
+        "source_task_counts": {
+          "normal": 93,
+          "fault": 29,
+          "additional": 43
+        },
+        "actual_input_tokens": 199958,
+        "actual_loss_tokens": 9127,
+        "optimizer_steps": 95,
+        "training_seconds": 74.43600458199217
+      }
+    ],
+    "systems": [
+      {
+        "run_id": "R6-r3_random-train42-test",
+        "method": "r3_random",
+        "seed": 42,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 44,
+          "rate": 0.11363636363636363
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-r3_random-train43-test",
+        "method": "r3_random",
+        "seed": 43,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 44,
+          "rate": 0.11363636363636363
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-r3_random-train44-test",
+        "method": "r3_random",
+        "seed": 44,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 44,
+          "rate": 0.11363636363636363
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-r4_retry-train42-test",
+        "method": "r4_retry",
+        "seed": 42,
+        "split": "test",
+        "successes": 6,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 6,
+          "denominator": 45,
+          "rate": 0.13333333333333333
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-r4_retry-train43-test",
+        "method": "r4_retry",
+        "seed": 43,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 46,
+          "rate": 0.10869565217391304
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-r4_retry-train44-test",
+        "method": "r4_retry",
+        "seed": 44,
+        "split": "test",
+        "successes": 6,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 6,
+          "denominator": 46,
+          "rate": 0.13043478260869565
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-mix_random-train42-test",
+        "method": "mix_random",
+        "seed": 42,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 45,
+          "rate": 0.1111111111111111
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-mix_random-train43-test",
+        "method": "mix_random",
+        "seed": 43,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 45,
+          "rate": 0.1111111111111111
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-mix_random-train44-test",
+        "method": "mix_random",
+        "seed": 44,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 45,
+          "rate": 0.1111111111111111
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-mix_focused-train42-test",
+        "method": "mix_focused",
+        "seed": 42,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 44,
+          "rate": 0.11363636363636363
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-mix_focused-train43-test",
+        "method": "mix_focused",
+        "seed": 43,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 45,
+          "rate": 0.1111111111111111
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-mix_focused-train44-test",
+        "method": "mix_focused",
+        "seed": 44,
+        "split": "test",
+        "successes": 5,
+        "denominator": 48,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 45,
+          "rate": 0.1111111111111111
+        },
+        "controlled_recovery": null,
+        "assigned_condition": "all"
+      },
+      {
+        "run_id": "R6-r3_random-train42-recovery_test",
+        "method": "r3_random",
+        "seed": 42,
+        "split": "recovery_test",
+        "successes": 0,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 0,
+            "denominator": 29,
+            "rate": 0.0
+          },
+          "fault_assignment_success": {
+            "numerator": 0,
+            "denominator": 32,
+            "rate": 0.0
+          },
+          "clean_assignment_success": {
+            "numerator": 4,
+            "denominator": 32,
+            "rate": 0.125
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 29,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.125
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-r3_random-train43-recovery_test",
+        "method": "r3_random",
+        "seed": 43,
+        "split": "recovery_test",
+        "successes": 0,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 0,
+            "denominator": 31,
+            "rate": 0.0
+          },
+          "fault_assignment_success": {
+            "numerator": 0,
+            "denominator": 32,
+            "rate": 0.0
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 0.1875
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.1875
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-r3_random-train44-recovery_test",
+        "method": "r3_random",
+        "seed": 44,
+        "split": "recovery_test",
+        "successes": 0,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 0,
+            "denominator": 30,
+            "rate": 0.0
+          },
+          "fault_assignment_success": {
+            "numerator": 0,
+            "denominator": 32,
+            "rate": 0.0
+          },
+          "clean_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 30,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.15625
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-r4_retry-train42-recovery_test",
+        "method": "r4_retry",
+        "seed": 42,
+        "split": "recovery_test",
+        "successes": 6,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 6,
+          "denominator": 32,
+          "rate": 0.1875
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 0.1875
+          },
+          "fault_assignment_success": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 0.1875
+          },
+          "clean_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 32,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.03125
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-r4_retry-train43-recovery_test",
+        "method": "r4_retry",
+        "seed": 43,
+        "split": "recovery_test",
+        "successes": 5,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 31,
+          "rate": 0.16129032258064516
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31,
+            "rate": 0.16129032258064516
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "clean_assignment_success": {
+            "numerator": 7,
+            "denominator": 32,
+            "rate": 0.21875
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.0625
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-r4_retry-train44-recovery_test",
+        "method": "r4_retry",
+        "seed": 44,
+        "split": "recovery_test",
+        "successes": 4,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 4,
+          "denominator": 31,
+          "rate": 0.12903225806451613
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 4,
+            "denominator": 31,
+            "rate": 0.12903225806451613
+          },
+          "fault_assignment_success": {
+            "numerator": 4,
+            "denominator": 32,
+            "rate": 0.125
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 0.1875
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.0625
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-mix_random-train42-recovery_test",
+        "method": "mix_random",
+        "seed": 42,
+        "split": "recovery_test",
+        "successes": 5,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 31,
+          "rate": 0.16129032258064516
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31,
+            "rate": 0.16129032258064516
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "clean_assignment_success": {
+            "numerator": 4,
+            "denominator": 32,
+            "rate": 0.125
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.03125
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-mix_random-train43-recovery_test",
+        "method": "mix_random",
+        "seed": 43,
+        "split": "recovery_test",
+        "successes": 5,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 31,
+          "rate": 0.16129032258064516
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31,
+            "rate": 0.16129032258064516
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 0.1875
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.03125
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-mix_random-train44-recovery_test",
+        "method": "mix_random",
+        "seed": 44,
+        "split": "recovery_test",
+        "successes": 7,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 7,
+          "denominator": 31,
+          "rate": 0.22580645161290322
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 7,
+            "denominator": 31,
+            "rate": 0.22580645161290322
+          },
+          "fault_assignment_success": {
+            "numerator": 7,
+            "denominator": 32,
+            "rate": 0.21875
+          },
+          "clean_assignment_success": {
+            "numerator": 4,
+            "denominator": 32,
+            "rate": 0.125
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.09375
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-mix_focused-train42-recovery_test",
+        "method": "mix_focused",
+        "seed": 42,
+        "split": "recovery_test",
+        "successes": 4,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 4,
+          "denominator": 30,
+          "rate": 0.13333333333333333
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 4,
+            "denominator": 30,
+            "rate": 0.13333333333333333
+          },
+          "fault_assignment_success": {
+            "numerator": 4,
+            "denominator": 32,
+            "rate": 0.125
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 0.1875
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 30,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.0625
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-mix_focused-train43-recovery_test",
+        "method": "mix_focused",
+        "seed": 43,
+        "split": "recovery_test",
+        "successes": 5,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 30,
+          "rate": 0.16666666666666666
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 30,
+            "rate": 0.16666666666666666
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "clean_assignment_success": {
+            "numerator": 6,
+            "denominator": 32,
+            "rate": 0.1875
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 30,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": -0.03125
+        },
+        "assigned_condition": "fault"
+      },
+      {
+        "run_id": "R6-mix_focused-train44-recovery_test",
+        "method": "mix_focused",
+        "seed": 44,
+        "split": "recovery_test",
+        "successes": 5,
+        "denominator": 32,
+        "after_observation": {
+          "numerator": 5,
+          "denominator": 31,
+          "rate": 0.16129032258064516
+        },
+        "controlled_recovery": {
+          "recovery_given_exposure": {
+            "numerator": 5,
+            "denominator": 31,
+            "rate": 0.16129032258064516
+          },
+          "fault_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "clean_assignment_success": {
+            "numerator": 5,
+            "denominator": 32,
+            "rate": 0.15625
+          },
+          "tasks": 64,
+          "planned_faults": 32,
+          "injected_faults": 31,
+          "complete_pairs": 32,
+          "mean_paired_success_difference": 0.0
+        },
+        "assigned_condition": "fault"
+      }
+    ],
+    "assessment": "not_supported",
+    "comparisons": {
+      "primary": {
+        "mean_difference": 0,
+        "paired_seed_differences": [
+          0,
+          0,
+          0
+        ],
+        "seed_difference_sd": 0.0,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 48,
+        "clusters": 6,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      },
+      "normal_retention": {
+        "mean_difference": 0,
+        "paired_seed_differences": [
+          0,
+          0,
+          0
+        ],
+        "seed_difference_sd": 0.0,
+        "task_cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 48,
+        "clusters": 6,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      },
+      "fault_retention": {
+        "mean_difference": -0.010416666666666666,
+        "paired_seed_differences": [
+          -0.0625,
+          0,
+          0.03125
+        ],
+        "seed_difference_sd": 0.047735163489123336,
+        "task_cluster_bootstrap_95": [
+          -0.03125,
+          0.0
+        ],
+        "tasks": 32,
+        "clusters": 4,
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 2026,
+        "interval_scope": "Conditional on these fitted models; seed variation is reported separately; descriptive, no multiple-testing claim"
+      }
+    },
+    "superseded_training_attempts": []
   },
   "failure_analysis": {
     "classification_version": "failure-diagnostics-v1",
@@ -34006,6 +35672,1562 @@
           "manifest": "/home/mxc/artifacts/tool-calling-lab/demo_inputs/DEMO-r4-retry42-legacy/manifest.json",
           "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/DEMO-r4-retry42-legacy/trajectories.jsonl",
           "dataset": "/home/mxc/artifacts/tool-calling-lab/demo_inputs/DEMO-r4-retry42-legacy/dev.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r3_random-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 4,
+          "wrong_answer": 37
+        },
+        "wrong_answer": {
+          "denominator": 37,
+          "subtype_counts": {
+            "incorrect_values": 37
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 53,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 49,
+            "denominator": 53
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-third_item_discount-006",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r3_random-train43-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 4,
+          "wrong_answer": 37
+        },
+        "wrong_answer": {
+          "denominator": 37,
+          "subtype_counts": {
+            "incorrect_values": 37
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 52,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 48,
+            "denominator": 52
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-004",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-third_item_discount-006",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r3_random-train44-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 4,
+          "wrong_answer": 37
+        },
+        "wrong_answer": {
+          "denominator": 37,
+          "subtype_counts": {
+            "incorrect_values": 37
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 53,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 49,
+            "denominator": 53
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-third_item_discount-006",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r4_retry-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 42,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 3,
+          "wrong_answer": 37
+        },
+        "wrong_answer": {
+          "denominator": 37,
+          "subtype_counts": {
+            "incorrect_values": 37
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 54,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 50,
+            "denominator": 60
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-007",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r4_retry-train43-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 2,
+          "wrong_answer": 39
+        },
+        "wrong_answer": {
+          "denominator": 39,
+          "subtype_counts": {
+            "incorrect_values": 39
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 54,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 52,
+            "denominator": 60
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-third_item_discount-006",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r4_retry-train44-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 42,
+        "original_failure_counts": {
+          "invalid_format": 3,
+          "not_found": 2,
+          "wrong_answer": 37
+        },
+        "wrong_answer": {
+          "denominator": 37,
+          "subtype_counts": {
+            "incorrect_values": 37
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 55,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 53,
+            "denominator": 61
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-007",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-000",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_random-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "not_found": 3,
+          "wrong_answer": 40
+        },
+        "wrong_answer": {
+          "denominator": 40,
+          "subtype_counts": {
+            "incorrect_values": 40
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 56,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 50,
+            "denominator": 56
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_random-train43-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "not_found": 3,
+          "wrong_answer": 40
+        },
+        "wrong_answer": {
+          "denominator": 40,
+          "subtype_counts": {
+            "incorrect_values": 40
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 54,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 51,
+            "denominator": 63
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_random-train44-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 3,
+          "wrong_answer": 38
+        },
+        "wrong_answer": {
+          "denominator": 38,
+          "subtype_counts": {
+            "incorrect_values": 38
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 56,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 51,
+            "denominator": 59
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-007",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_focused-train42-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "invalid_format": 1,
+          "not_found": 4,
+          "wrong_answer": 38
+        },
+        "wrong_answer": {
+          "denominator": 38,
+          "subtype_counts": {
+            "incorrect_values": 38
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 56,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 49,
+            "denominator": 59
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-004",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_focused-train43-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "not_found": 3,
+          "wrong_answer": 40
+        },
+        "wrong_answer": {
+          "denominator": 40,
+          "subtype_counts": {
+            "incorrect_values": 40
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 54,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 51,
+            "denominator": 60
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_focused-train44-test",
+        "split": "test",
+        "tasks": 48,
+        "failures": 43,
+        "original_failure_counts": {
+          "invalid_format": 2,
+          "not_found": 3,
+          "wrong_answer": 38
+        },
+        "wrong_answer": {
+          "denominator": 38,
+          "subtype_counts": {
+            "incorrect_values": 38
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 56,
+            "denominator": 56
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 51,
+            "denominator": 59
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-priority_pick-004",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-007",
+            "failure": "invalid_format",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          },
+          {
+            "task_id": "r6-order_pick_ticket-001",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r3_random-train42-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 60,
+        "original_failure_counts": {
+          "not_found": 6,
+          "transient_error": 29,
+          "wrong_answer": 25
+        },
+        "wrong_answer": {
+          "denominator": 25,
+          "subtype_counts": {
+            "incorrect_values": 25
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 58,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 35
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r3_random-train43-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 58,
+        "original_failure_counts": {
+          "not_found": 2,
+          "transient_error": 31,
+          "wrong_answer": 25
+        },
+        "wrong_answer": {
+          "denominator": 25,
+          "subtype_counts": {
+            "incorrect_values": 25
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 62,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 33
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-007-fault",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r3_random-train44-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 59,
+        "original_failure_counts": {
+          "not_found": 4,
+          "transient_error": 30,
+          "wrong_answer": 25
+        },
+        "wrong_answer": {
+          "denominator": 25,
+          "subtype_counts": {
+            "incorrect_values": 25
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 60,
+            "denominator": 64
+          },
+          "recovery_after_tool_error": {
+            "numerator": 0,
+            "denominator": 34
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r4_retry-train42-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 53,
+        "original_failure_counts": {
+          "transient_error": 26,
+          "wrong_answer": 27
+        },
+        "wrong_answer": {
+          "denominator": 27,
+          "subtype_counts": {
+            "incorrect_values": 27
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 99,
+            "denominator": 99
+          },
+          "recovery_after_tool_error": {
+            "numerator": 6,
+            "denominator": 32
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r4_retry-train43-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 52,
+        "original_failure_counts": {
+          "action_limit": 1,
+          "not_found": 2,
+          "transient_error": 26,
+          "wrong_answer": 23
+        },
+        "wrong_answer": {
+          "denominator": 23,
+          "subtype_counts": {
+            "incorrect_values": 23
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 98,
+            "denominator": 106
+          },
+          "recovery_after_tool_error": {
+            "numerator": 5,
+            "denominator": 33
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-r4_retry-train44-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 54,
+        "original_failure_counts": {
+          "not_found": 2,
+          "transient_error": 27,
+          "wrong_answer": 25
+        },
+        "wrong_answer": {
+          "denominator": 25,
+          "subtype_counts": {
+            "incorrect_values": 25
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 104,
+            "denominator": 112
+          },
+          "recovery_after_tool_error": {
+            "numerator": 4,
+            "denominator": 33
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_random-train42-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 55,
+        "original_failure_counts": {
+          "action_limit": 1,
+          "not_found": 5,
+          "tool_not_allowed": 2,
+          "transient_error": 26,
+          "wrong_answer": 21
+        },
+        "wrong_answer": {
+          "denominator": 21,
+          "subtype_counts": {
+            "incorrect_values": 21
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 102,
+            "denominator": 104
+          },
+          "recovery_after_tool_error": {
+            "numerator": 5,
+            "denominator": 38
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_random-train43-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 53,
+        "original_failure_counts": {
+          "not_found": 2,
+          "transient_error": 26,
+          "wrong_answer": 25
+        },
+        "wrong_answer": {
+          "denominator": 25,
+          "subtype_counts": {
+            "incorrect_values": 25
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 93,
+            "denominator": 101
+          },
+          "recovery_after_tool_error": {
+            "numerator": 5,
+            "denominator": 33
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_random-train44-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 53,
+        "original_failure_counts": {
+          "not_found": 2,
+          "tool_not_allowed": 4,
+          "transient_error": 24,
+          "wrong_answer": 23
+        },
+        "wrong_answer": {
+          "denominator": 23,
+          "subtype_counts": {
+            "incorrect_values": 23
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 100,
+            "denominator": 108
+          },
+          "recovery_after_tool_error": {
+            "numerator": 7,
+            "denominator": 37
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_focused-train42-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 54,
+        "original_failure_counts": {
+          "not_found": 4,
+          "transient_error": 26,
+          "wrong_answer": 24
+        },
+        "wrong_answer": {
+          "denominator": 24,
+          "subtype_counts": {
+            "incorrect_values": 24
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 96,
+            "denominator": 112
+          },
+          "recovery_after_tool_error": {
+            "numerator": 4,
+            "denominator": 34
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_focused-train43-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 53,
+        "original_failure_counts": {
+          "not_found": 4,
+          "transient_error": 25,
+          "wrong_answer": 24
+        },
+        "wrong_answer": {
+          "denominator": 24,
+          "subtype_counts": {
+            "incorrect_values": 24
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 90,
+            "denominator": 106
+          },
+          "recovery_after_tool_error": {
+            "numerator": 5,
+            "denominator": 34
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+        }
+      },
+      {
+        "run_id": "R6-mix_focused-train44-recovery_test",
+        "split": "recovery_test",
+        "tasks": 64,
+        "failures": 54,
+        "original_failure_counts": {
+          "not_found": 2,
+          "transient_error": 26,
+          "wrong_answer": 26
+        },
+        "wrong_answer": {
+          "denominator": 26,
+          "subtype_counts": {
+            "incorrect_values": 26
+          }
+        },
+        "tool_diagnostics": {
+          "required_tool_name_recall": {
+            "numerator": 64,
+            "denominator": 64
+          },
+          "argument_accuracy_given_relevant_tool": {
+            "numerator": 95,
+            "denominator": 103
+          },
+          "recovery_after_tool_error": {
+            "numerator": 5,
+            "denominator": 33
+          },
+          "unneeded_call_task_rate": {
+            "numerator": 0,
+            "denominator": 0
+          }
+        },
+        "examples": [
+          {
+            "task_id": "r6-order_reward_steps-003-fault",
+            "failure": "transient_error",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-order_reward_steps-004-clean",
+            "failure": "wrong_answer",
+            "subtypes": [
+              "incorrect_values"
+            ],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          },
+          {
+            "task_id": "r6-policy_extension-005-clean",
+            "failure": "not_found",
+            "subtypes": [],
+            "trajectories_path": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-recovery_test/trajectories.jsonl",
+            "dataset_path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
+          }
+        ],
+        "sources": {
+          "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-recovery_test/run.json",
+          "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+          "trajectories": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-recovery_test/trajectories.jsonl",
+          "dataset": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl"
         }
       }
     ]

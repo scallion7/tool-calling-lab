@@ -1,9 +1,27 @@
 {
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewed_commit": "ff3f307",
+  "previous_sweep": "a0ae862:implement-stage/SILENT_ASSUMPTION_SWEEP.json",
   "undeclared": [],
   "stale_rows": [],
   "semantic_undeclared": 0,
-  "verdict": "no_findings",
+  "verdict": "clean",
   "code_findings": [],
-  "review_independence": "same-family",
-  "acceptance_status": "provisional"
+  "first_round": {
+    "verdict": "gaps",
+    "semantic_undeclared": 1,
+    "findings": [
+      "R6-02 token-only budget completion disclosure",
+      "R6-05 published CI attempt versus local verification",
+      "R6-08 archived validation metadata and read-only CLI alias",
+      "R6-09 resumed adapter must rejoin its original train and evaluation slots"
+    ]
+  },
+  "resolved": [
+    "R6-02",
+    "R6-05",
+    "R6-08",
+    "R6-09"
+  ]
 }

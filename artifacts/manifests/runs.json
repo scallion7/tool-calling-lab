@@ -6905,6 +6905,876 @@
           "bytes": 2323
         }
       ]
+    },
+    {
+      "run_id": "R6-mix_random-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "2a214a6ae379584a767fceb9ac6dce2e673822cd9a19e1d057a6999818b48edf",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "ad50ca7d1a6a41d35dfff38e396ca3dce64bea03e3463ea1236562e502f2e233",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "0dcc35fcce9dcde020ad7c9986f152875b4885782a375da0930439ffaaeeb8cb",
+          "bytes": 1486
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "8c2e8fe45e6ec4ee9500ead088af54d21ebc5eb3a0c1d6224194aa38718f4e9c",
+          "bytes": 4235
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "431dea746733773e3d44348c3c108fad6fcaccd22f6254381c4a4aec46fe0ab5",
+          "bytes": 15295
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "7d399a78c8faad17dc2d419a7a0b057376006bb593d03ec1decbc8cb58fbb84f",
+          "bytes": 2762
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "430f7ccc8dff79e2c4c83cc27769066f5dfc9120c36b35fdc74dcbe1a6c11306",
+          "bytes": 43506
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train43",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "2a214a6ae379584a767fceb9ac6dce2e673822cd9a19e1d057a6999818b48edf",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "19ec47d665e4259cbe31d3fadc5b3bf726cb4753d2deb9bdd87ad1bdbd203597",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "f8efcf7c4cadf1c34b1f6e80b73bc043fede59b11749af4110ce709e905695d3",
+          "bytes": 1486
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "0cdb3b08d7be452573e05c3e4074eefa681cd305973878025511adbb8a9bd83b",
+          "bytes": 4237
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "65d4c79ba3335fd1cc4d6baddfefee42d4cef809eba52ed512ecb3198e61879a",
+          "bytes": 15295
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "db29a22f2e13291086736b1610a4d20513d54e1caee12b6990bb7235a9e049d5",
+          "bytes": 2756
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "2b4ed80e6d8545edbd3a14ae1597a8a4967b03658691f533123ae362cb7ae34f",
+          "bytes": 43505
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train44",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "2a214a6ae379584a767fceb9ac6dce2e673822cd9a19e1d057a6999818b48edf",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "e3df88d866b474cbc779f2575960d2e5793767919059fa25013c003f3f11878a",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "6c6f08ee0dcb577d0af198a22faabdfb7e031349df6217ba6f3b689263fe203b",
+          "bytes": 1486
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "0644ee59bd3337e342a2ad3e3d390d07d393a1b51bff05c8cbe14343d64f60f2",
+          "bytes": 4236
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "aaca09c3bac6944db0c8e42f2ded7c21c88a9aad43fbc20a7931ac2c44929978",
+          "bytes": 15295
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "15436253b0a2218ec2a1e53659b055f469c42e62d0134857d53fd44688f86eee",
+          "bytes": 2764
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "f93eaf6048fffd8f7e83a51f2f0091343405dee815aba646ba6a7c7f8160e490",
+          "bytes": 43509
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train42",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "fc31dacc0c0bcb56478eae8e81ee35281fabcc1eb5d8c1066993fa42003ef094",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "9959f747096bb36a14d581d0f5acb39690b23a34760f5e535af12dd09398ddfc",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "b81a0df8ff944386d7ff66d059a777832b526bad425100850b6ab2f199d1d819",
+          "bytes": 1487
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "19c9d41467e969ebfb869b07b83d6dd2970ba7d3d99f58897b245096757edbc3",
+          "bytes": 4240
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "002ebaead29e8c502cd02f434cdb8c5c1919aa62ec3e8db1d86bfacccd94130e",
+          "bytes": 14337
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "141f28aab6d486af6836d6560a88b4af51c536d6be1d930b4a598aa6722bd655",
+          "bytes": 2762
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "aeb0542d3a4d582cb92bb4a75d984accdb0cc7a40aca8c096bd163a2da63ee6f",
+          "bytes": 43474
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train43",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "fc31dacc0c0bcb56478eae8e81ee35281fabcc1eb5d8c1066993fa42003ef094",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "9f7f7d487d37d876069c32a182abab8324b2c39de1d92098833e5a88e788d1a7",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "73375f27fd450ba10547c47d3cb22ff8551085c56d8d5bf180e7c88eff637f35",
+          "bytes": 1487
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "79e7eeac0dfe53f9801fbd4cfbf4accf572879848d125fff2932f111f60afacb",
+          "bytes": 4238
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "c723f9cd28a9c3f4eb81c4ae674769deca328c25eb433941766a75b1b4c80eab",
+          "bytes": 14337
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "2735d8f81b34bce1b7cc579023a3d78d863ef15371253033bccdf8111e09e702",
+          "bytes": 2760
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "94cad65f58f4bf2efe1663232a4770a2eefa6940b65ad2582fbcc422783be51b",
+          "bytes": 43486
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train44",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44/run.json",
+      "files": [
+        {
+          "relative_path": "adapter/adapter_config.json",
+          "sha256": "2a214a6ae379584a767fceb9ac6dce2e673822cd9a19e1d057a6999818b48edf",
+          "bytes": 978
+        },
+        {
+          "relative_path": "adapter/adapter_model.safetensors",
+          "sha256": "f88333caedb48864ed72fcf6b65a0e20ae9014b6531420ef2a73b26e264cc7f4",
+          "bytes": 4372840
+        },
+        {
+          "relative_path": "metrics.json",
+          "sha256": "584117f24ca604f075ba5e82ecc9d316f1c2c8525ede625c4ba88d6bfbd63a87",
+          "bytes": 1486
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "48ec0818cd5ca8ca16f1a1c68c103b7664fe1ef6f24e44a1616c94fd604e1cb1",
+          "bytes": 4238
+        },
+        {
+          "relative_path": "selection.json",
+          "sha256": "f372b52d2f84be7f40d439442e67e17623b9f5911a4a645bb58a292bd4d8e761",
+          "bytes": 14337
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e8677ba7997fa10b1b4648965d896744de759b76a5b6dc71cd158021af86b6c3",
+          "bytes": 2754
+        },
+        {
+          "relative_path": "training.jsonl",
+          "sha256": "d98c7413bac8147fda347531a5fdda7f35d901fa3dce78931fb101a051e4f608",
+          "bytes": 43505
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r3_random-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "845be13de63b6b107088c9f7ac87be3d8f69d7a783a5a877726b537e54c7dc71",
+          "bytes": 1531
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "eae6070ecf2934ab585cbff00b727a1443a7bd9836ae50a8ec9240b438e32179",
+          "bytes": 4240
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "b1d538b3ef8b62f9702a9f7d317e5f93831ff85460be8c36a2275d8955fb1b3b",
+          "bytes": 76675
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r3_random-train43-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "ff9504e80433e61ba9da0af6b6ab5d2b4b76918c4b15e5ab6ff6bf4e2a386c42",
+          "bytes": 1531
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "75fb9e357c8cf9aa5c7349f0b7e94847c75dd0d9ea072ea365d211388dfa93a0",
+          "bytes": 4238
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "26e61c8f5714393ad6955e2f2f4fb688dace2594a618b9150051b332c00e07fc",
+          "bytes": 76114
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r3_random-train44-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "b284eb09cb0d5be7813421bca0eaf2afc4a5b6f4ee85bcd6e7448d6e7db47dc2",
+          "bytes": 1531
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "0fb338bc62dc9bff1da79fa40d4ba81f4b1cd7bb1970a1bd62fe33cd6f800477",
+          "bytes": 4240
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "fd6213572b39f0108c3964fcd8825cfa2fb92bc03bd4e3129d4b4cdfa73e72be",
+          "bytes": 76747
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r4_retry-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "f57686c73dc3af745ef365f4d1f520fe47c82b7bc41e9813846c6a9562586b3d",
+          "bytes": 1518
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "3dd3446180fe7b7f72fbc5cfa93978e78a4649f6434feeee2dfd17568329bd07",
+          "bytes": 4237
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "960fa3c9e10ee02f704b1236dd53cbbf8b0b30b25f36e95018095fd058265712",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "95d5026be909812db31bd37036a27d617fdb224207c12751933692717f570a2f",
+          "bytes": 80118
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r4_retry-train43-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "c354a52ed8b37ebf7af49d35147b7506eebeb0c8962ab793c61075ddb9dcde7c",
+          "bytes": 1517
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "c94576a7b20be90879f82e3abcd76e2fa2b71e99fc058844293fd8569f0b3a87",
+          "bytes": 4237
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "d3c2d196500f7061dc4f8d373aa048256cd361923dda379fd0d605ec4221c51d",
+          "bytes": 79459
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r4_retry-train44-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "96d0285a9f802d7e6b0cd6ffcb5504297928f1adec3461ad025f5c68ec6a040c",
+          "bytes": 1505
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "4ebac0315cbec560ad7cd7344df696980efc9de465ea9bb15910804136ec4e28",
+          "bytes": 4237
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "9b22e4cc15b3c703ae073d2dc86d42e91af0a96ed84de5dccbd5746d77130bdb",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "9a730e9bc29d0eefa93797e30dfe5e0dffdb9a6eb723a7758a08612922c92357",
+          "bytes": 79910
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "44b8e9a9c72dae8d65aa7eed37d700813335f53cdbc42c5f5de3e9750e39d40e",
+          "bytes": 1492
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "08cbb268fe20b2a1b4303dedae1fc256d44a97e3c9a898c67dc6d83845c25591",
+          "bytes": 4237
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "4a6ebedbdf29f0bdd7e8acd76b7d6206ef55edb472c62d3a651c4ff363d3f8fd",
+          "bytes": 79898
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train43-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "60951a6df94f1b6213adc3ab1a1a1cac5ac2d545a88e7be7390d3c86c59b729d",
+          "bytes": 1480
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "cc25c7f51e1ad2b5c8d7f2f4baa646ce8d12546efd95ff7b0a15c153838eb77d",
+          "bytes": 4615
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "76f3e9817fea790f43339c66ed6991edd3de8a1981f4d11bb34edf8a8252fb66",
+          "bytes": 80492
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train44-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "e5a82a74372d0cbad9800722c94772c69c058023add6eb172ffc7c34d0e26df4",
+          "bytes": 1519
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "a7736a7384a61fcc8dd3b3c62803d6ddeee5184e936eb41dfb18b77517df0848",
+          "bytes": 4235
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "23d51c69cd20c37c059736c2a27825f8e6fa3f64c99fd1902d35d497ea9b5271",
+          "bytes": 80258
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train42-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "19acb4758a8d8849bbe0198ec77793b1eefe3d6279ebbcee311f9bfbcbd84ff4",
+          "bytes": 1532
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "6ea02e64ec3abd162dfb0601fec4cd3b3ef08138ee43384c33a16e6763a09130",
+          "bytes": 4240
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "b03b5467bd0d8e9e83e0dea0f2bdb460c410b87b103c82d1617347506046e7b4",
+          "bytes": 80763
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train43-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "5915e3a9ee2eed589becc7ae0b7452c9f94f7c095f4eb67a4c447da9b452ed68",
+          "bytes": 1477
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "9b810f955a90290c8c41c2d5edff6a23f68928aa40a78298f0427b13a6a8acd1",
+          "bytes": 4241
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "d9b75a88287571e946db4fe6ee647b5a926b59cceee5d621515f506dd931ca1c",
+          "bytes": 79354
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train44-test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "affff627d54b08ce279e8929a5a75ab7d8284ac9a8149b6f194f7e90f5530ec8",
+          "bytes": 1520
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "73f9c730adca8b374dd2ea366a35d5a2e28f6097f425906639dffc4e28e21300",
+          "bytes": 4241
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "e76d513a6ab60dacb59d3e553cf8c2e2bc3880ada9c280e9994d98a86fa173ac",
+          "bytes": 154
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "65e1d9c7f8d8c5ced1d28ec99c37390460f1edd33a997144a0a117ed873a45e2",
+          "bytes": 80268
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r3_random-train42-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train42-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "4a9a32ad0df6b684ad113e434a1d327b5887686b0af5a42b3f8801f904ef1636",
+          "bytes": 1799
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "c7da84a82981dedee377f40c33990a90b91bd23cfd5248f71d37814f4c8e3be6",
+          "bytes": 4266
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "3c230320f2a2ffe3e50118da5ec78d8db853a32b7267a8d86f02cc0462d0d0b8",
+          "bytes": 180
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "5d86f81de46ea674c1a3ebed4ef81a29ec1829b3196aff0e2b9724065302aa0c",
+          "bytes": 108764
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r3_random-train43-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train43-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "902b1c5a85ad50386970352f8da391e4ee68b9fbfc086a2a6adecb3159c0403e",
+          "bytes": 1801
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "0b8e366d23264b94862695bdb286c865c49e91e5d0266f274f9affa06287e8ba",
+          "bytes": 4266
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "8f987fe371b07acbd6d99ed71a2dedf98ccd956f4a8c28c1c6c596b96c4a955b",
+          "bytes": 180
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "86164b489ef4d0110767c0e34521247cbd6da7825057961fac050ba8a6d958c6",
+          "bytes": 109958
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r3_random-train44-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r3_random-train44-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "b6593fe46668c5d0b09be72d1e930a272966d65d862d92dda95bb5b380828fce",
+          "bytes": 1803
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "05ce2ff50feaec8c24edbde6bdd782dfa74b5fd6ef8d6b2521fa6b0112fcaeb3",
+          "bytes": 4267
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "cb32f647a6b1e691f47620aba5290c96a77baa1a823a512e1fbe308fc95e0bf8",
+          "bytes": 180
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "092847ca96643d918d5fe52a022b8253d87f0b5e9ca4a6c5020d676d922a3a4f",
+          "bytes": 109003
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r4_retry-train42-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train42-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "86c344514bfa9a78240f88653f04464c1c617b37bf094fe8705c3327f984be47",
+          "bytes": 1787
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "3de00d58799d527effe3febc4503c603a25940a6cbabdaef1e747b94f7662563",
+          "bytes": 4263
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "0b932338c1b4390f7adabaceec64083741d0b2d018c36115a7a215eb048d47be",
+          "bytes": 181
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "51da73db1b3f438ea39265422493456a5f9728a283a6b61e9563463709db7782",
+          "bytes": 133600
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r4_retry-train43-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train43-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "93d2394e98a558473a148d10ae0def1fd4bbec455ba05c6ccbd1c05020997a37",
+          "bytes": 1829
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "c331b1df1959e64adafb84e37822b6ae427643e058307be97e8d53334de23ae7",
+          "bytes": 4264
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "67254a6f06b80ec2ab6fc25a38e99c13f3a2519bfd2f295a962d442b1b052483",
+          "bytes": 181
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "06202737eca5be0fe25c220c5565d1a429299c70df0aa4da6193d23c8190e790",
+          "bytes": 130590
+        }
+      ]
+    },
+    {
+      "run_id": "R6-r4_retry-train44-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-r4_retry-train44-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "4d657537c312227cc9eaba6b6d6ae0759382047831f0ab5ec60f52802cfae46b",
+          "bytes": 1807
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "a34c0c65f346d7e046a32ea249a0b6af056c798ac441d921103d388e38b709a7",
+          "bytes": 4264
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "3871ce1bc15ff4e11af66cf7370130985b9fbed75d72139fb73bd18b083aa2b1",
+          "bytes": 180
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "c15c71827506f867ac2a5356e14bf37df58ad879b0ed038ecc9603f2905a71c8",
+          "bytes": 134962
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train42-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train42-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "7ff5eed6297f454d369ea3ca0cc54b7cb1c4626357c0a51dbd9541c11c0f1c6b",
+          "bytes": 1858
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "9d60d4ca48df2ea2c8d4cc16bc83eee0dafa44df7bafb1201a19cbbb60c1b5f2",
+          "bytes": 4263
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "0052e7b48eed9333278c4a68e3286e441c9ef5e839238420baafb83497e56abc",
+          "bytes": 180
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "8b315cbf62771c4e6d3088226ba6e5aed561f1d6f90f07e431c5e2b5e0af16cd",
+          "bytes": 138437
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train43-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train43-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "d4b808d93ab1e77b204dbb52b6f29326e3c1065e29760db5f47928eb842f9750",
+          "bytes": 1810
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "447d311a0e154436020777e4042ad23f7ccc5b44118a0c132e4335e643a2167a",
+          "bytes": 4265
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "3d5e7131413d72a622f134cdd4e1b187f01b3bad952f143df55efdfc8d5a6669",
+          "bytes": 181
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "496ae9769b7b468a9e60e5229d764da6c1a913cc81ba97f995ea526303582d4e",
+          "bytes": 127953
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_random-train44-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_random-train44-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "3fd5a3505baf8ddee5435bfa2ebebb6accc20374c83285afc9c7dafba26db1c8",
+          "bytes": 1835
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "a7a68251f423a214951e2e2a3766cff6f090b59dc1a7ac8fac81d2c2b26a4d76",
+          "bytes": 4265
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "359cc6007261ebbd56f9ceee50272125f30a61805a67732a4efa8879c0924804",
+          "bytes": 181
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "886045068cb101f52d3493c2b602c7b5a1e8203bdbc0d99f2d8b8b747508bc2b",
+          "bytes": 140087
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train42-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train42-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "7b74d2ac9e2c6c224f409b31b3d0eb81edef21ac60ba939f4df10b07a4e54497",
+          "bytes": 1804
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "8aa10d6c8dc3da931859a8d3d04d6741be83eb12e477cd6d481503befa1e231c",
+          "bytes": 4266
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "3871ce1bc15ff4e11af66cf7370130985b9fbed75d72139fb73bd18b083aa2b1",
+          "bytes": 180
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "9b52ef6b8f8416d22cfe135aa81e054dd7b7c07e71388eda0e7fdbcf00a5fc96",
+          "bytes": 132832
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train43-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train43-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "3b68034c5e3b157b362b7ad6bbd44120828fda9b028e19b46709617dac1c925f",
+          "bytes": 1808
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "e2f54082a3e22e34207ec3a7c00da739833ad82ab9c459bffa1e4d8c0cfb334e",
+          "bytes": 4268
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "3d5e7131413d72a622f134cdd4e1b187f01b3bad952f143df55efdfc8d5a6669",
+          "bytes": 181
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "6ee07c0f8bd431e1e15d35426014de12745790a68b666001e1a530ded324c7c3",
+          "bytes": 129620
+        }
+      ]
+    },
+    {
+      "run_id": "R6-mix_focused-train44-recovery_test",
+      "record": "/home/mxc/artifacts/tool-calling-lab/runs/R6-mix_focused-train44-recovery_test/run.json",
+      "files": [
+        {
+          "relative_path": "metrics.json",
+          "sha256": "0d4eb91c5f951e2a75907736b20752a827301305f1035449667c6569eb3f3466",
+          "bytes": 1803
+        },
+        {
+          "relative_path": "run.json",
+          "sha256": "d42233d8e1596ec739ffa47abc72ef23c580d5b74d48fadcf4195467683879b9",
+          "bytes": 4268
+        },
+        {
+          "relative_path": "stdout.log",
+          "sha256": "859300e908fe22eec59771222294b86ebe1568e2668f81a281bd58567cee1488",
+          "bytes": 180
+        },
+        {
+          "relative_path": "trajectories.jsonl",
+          "sha256": "7235f8bf9156ed0316338543273ba1f8be8382a04fb37ebf0bcf6f8ffc5b1738",
+          "bytes": 130670
+        }
+      ]
     }
   ]
 }
