@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--config", default="configs/model.json")
     parser.add_argument("--cache", default="~/artifacts/tool-calling-lab/hf/hub")
     parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument("--precision", choices=("float32", "int8"), default="float32")
     args = parser.parse_args()
     cfg = json.loads(Path(args.config).read_text())
     cache = str(Path(args.cache).expanduser())
@@ -26,7 +27,8 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(cfg["model_id"], **opts)
     model = AutoModelForCausalLM.from_pretrained(cfg["model_id"], dtype=torch.float32, **opts).eval()
     # Dynamic int8 linear layers keep CPU decoding practical on AVX2/AVX512.
-    model = torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
+    if args.precision == "int8":
+        model = torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
@@ -74,8 +76,11 @@ def main():
                 self.send_error(400, str(exc))
 
     with HTTPServer(("127.0.0.1", args.port), Handler) as server:
-        print(f"Serving {cfg['model_id']} at {server.server_address} (CPU int8)", flush=True)
-        server.serve_forever()
+        print(f"Serving {cfg['model_id']} at {server.server_address} (CPU {args.precision})", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
 
 if __name__ == "__main__":

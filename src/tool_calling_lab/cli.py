@@ -22,6 +22,7 @@ def main():
     demo.add_argument("--adapter")
     demo.add_argument("--hours", type=float, default=.1)
     serve = commands.add_parser("serve-demo", help="Loopback-only read-only evidence viewer; never starts a model")
+    serve.add_argument("--comparison", help="Open a comparison JSON and verify its saved cases offline")
     serve.add_argument("--root", default="~/artifacts/tool-calling-lab")
     serve.add_argument("--report", help="Override the canonical experiment report")
     serve.add_argument("--host", default="127.0.0.1")
@@ -133,7 +134,7 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "serve-demo":
         from .demo_server import serve_demo
-        serve_demo(args.root, args.report, args.host, args.port)
+        serve_demo(args.root, args.report, args.host, args.port, args.comparison)
     elif args.command == "external-fetch":
         from .external import fetch_external
         print(json.dumps(fetch_external(args.root, args.manifest, args.config, download=args.download), ensure_ascii=False, indent=2))

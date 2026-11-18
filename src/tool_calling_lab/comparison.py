@@ -141,8 +141,12 @@ def _execute(task, meta, source):
             raise ValueError("Predictions need raw_outputs as an array of per-turn strings")
     elif kind == "reference_fixture":
         trace = reference_actions(task)
-        if meta["variant"] == "omit-retry" and task["id"] == "demo-retry":
-            trace.pop(-2)
+        if meta["variant"] == "omit-retry" and task["state"].get("fault_plan"):
+            reference = evaluate(task, trace, task["max_actions"], action_turns=list(range(len(trace))))
+            retries = {event["observed_retry_call_index"] for event in reference["controlled_recovery"]["events"]}
+            call_indices = [i for i, action in enumerate(trace) if action["type"] == "call"]
+            omitted = {call_indices[i] for i in retries if i is not None}
+            trace = [action for i, action in enumerate(trace) if i not in omitted]
         outputs = [encode_json(action) for action in trace]
     else:
         outputs = []
@@ -235,8 +239,6 @@ def compare(baseline, candidate, task_path=None, junit_path=None):
     tasks = _by_id(suite, "id")
     if not tasks:
         raise ValueError("Comparison needs at least one task")
-    if (task_path or junit_path) and "omit-retry" in (baseline, candidate):
-        raise ValueError("omit-retry is a negative control for the built-in demo suite")
     for task in tasks.values():
         if type(task.get("max_actions")) is not int or task["max_actions"] <= 0:
             raise ValueError("Tasks must declare a positive integer action budget")

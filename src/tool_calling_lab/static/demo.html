@@ -10,6 +10,11 @@
 <body><main>
 <header><div><div class="eyebrow">TOOL CALLING LAB / LOCAL WORKBENCH</div><h1>让每次工具调用都有证据</h1><p class="subtle">查看请求、真实返回、重试和最终答案，比较成功与失败。</p></div><span class="badge">本机只读 · 不启动 GPU</span></header>
 <div class="stats" id="stats"><div class="stat"><span>正在读取规范实验报告…</span></div></div>
+<section id="comparison"><h2>版本回归报告</h2>
+<div class="controls"><label>打开本地比较结果<input id="comparisonFile" type="file" accept="application/json,.json"></label>
+<label id="caseLabel" hidden>查看任务<select id="comparisonTask"></select></label></div>
+<p id="comparisonStatus" class="subtle" role="status"></p><p id="divergence"></p>
+<div class="grid" id="comparisonGrid" hidden><article class="panel" id="baselineTrace"></article><article class="panel" id="candidateTrace"></article></div></section>
 <section><h2>轨迹对照</h2><div class="controls"><label>证据来源<select id="mode"><option value="saved">历史真实模型</option><option value="reference">CPU参考执行</option></select></label><label id="scenarioLabel">演示场景<select id="scenario"></select></label><label id="variantLabel">右侧参考策略<select id="variant"><option value="omit_retry">省略必要重试（反例）</option><option value="wrong_answer">工具正确，答案错误（反例）</option><option value="reference">正确参考轨迹</option></select></label><button id="load">加载对照</button></div>
 <div class="notice" id="evidenceNotice">CPU执行预设动作，检验工具和评分器。这里没有模型推理，参考成功不代表模型成功。</div>
 <div id="status" role="status" class="subtle"></div><div class="grid"><article class="panel" id="left"><div class="empty">选择场景后加载</div></article><article class="panel" id="right"><div class="empty">对照轨迹将在此显示</div></article></div></section>
@@ -25,10 +30,10 @@ const number = x => x===null || x===undefined ? "未记录" : Number(x).toLocale
 const percent = x => x===null || x===undefined ? "未完成" : (x*100).toFixed(2)+"%";
 let catalogData, requestNumber=0;
 async function api(path,params={}){const response=await fetch(path+"?"+new URLSearchParams(params));const value=await response.json();if(!response.ok)throw new Error(value.error||"无法读取证据");return value;}
-function renderTrace(side,data,title){const target=$(side);target.replaceChildren();const heading=el("div",undefined,"panel-title");heading.append(el("h3",title),el("span",data.success?"任务通过":"任务失败",data.success?"badge":"badge fail"));target.append(heading,el("p",data.label,"subtle"),el("p",data.user,"request"));const metrics=el("div",undefined,"metrics");for(const [label,value] of [["输入token",data.costs.input_tokens],["生成token",data.costs.generated_tokens],["生成耗时 / 秒",data.costs.latency_seconds],["工具调用",data.costs.tool_calls]]){const cell=el("div",label);cell.append(el("strong",number(value)));metrics.append(cell);}target.append(metrics);if(data.failure)target.append(el("p",(data.evidence_type==="saved_model"?"历史失败标签：":"评分失败标签：")+data.failure,"error-text"));if(data.post_tool_diagnostics){const diagnostic=data.post_tool_diagnostics;const names={task_success:"任务成功",strict_format_failure:"严格格式失败",wrong_output:"最终内容错误",other_failure:"其他失败"};const description=diagnostic.required_tool_observations_complete?"已观察到所需工具信息；随后"+(names[diagnostic.outcome_given_observed_inputs]||"结果未定"):"终止前未确认取得全部所需工具信息";target.append(el("p","只读诊断："+description,"subtle"));}if(data.controlled_recovery?.injected){
+function renderTrace(side,data,title){const target=$(side);target.replaceChildren();const heading=el("div",undefined,"panel-title");heading.append(el("h3",title),el("span",data.success?"任务通过":"任务失败",data.success?"badge":"badge fail"));target.append(heading,el("p",data.label,"subtle"),el("p",data.user,"request"));if(data.costs){const metrics=el("div",undefined,"metrics");for(const [label,value] of [["输入token",data.costs.input_tokens],["生成token",data.costs.generated_tokens],["生成耗时 / 秒",data.costs.latency_seconds],["工具调用",data.costs.tool_calls]]){const cell=el("div",label);cell.append(el("strong",number(value)));metrics.append(cell);}target.append(metrics);}if(data.failure)target.append(el("p",(data.evidence_type==="saved_model"?"历史失败标签：":"评分失败标签：")+data.failure,"error-text"));if(data.post_tool_diagnostics){const diagnostic=data.post_tool_diagnostics;const names={task_success:"任务成功",strict_format_failure:"严格格式失败",wrong_output:"最终内容错误",other_failure:"其他失败"};const description=diagnostic.required_tool_observations_complete?"已观察到所需工具信息；随后"+(names[diagnostic.outcome_given_observed_inputs]||"结果未定"):"终止前未确认取得全部所需工具信息";target.append(el("p","只读诊断："+description,"subtle"));}if(data.controlled_recovery?.injected){
   const retries=data.controlled_recovery.observed_retries;
   target.append(el("p",retries?"已观察到同参数跨轮重试":"收到可重试错误后，未观察到同参数跨轮重试",retries?"subtle":"error-text"));
-}const list=el("ol",undefined,"timeline");for(const event of data.timeline){const item=el("li",undefined,"event "+event.kind);const action=event.action;const kind={call:"工具调用",answer:"最终答案",clarify:"澄清",invalid:"格式失败",limit:"预算限制"}[event.kind]||event.kind;item.append(el("h4",(event.action_index+1)+" · "+kind+(event.executed?"":"（未执行）")),el("small",event.generation_turn===null?"原记录未保存生成轮次":"生成轮次 "+event.generation_turn));item.append(el("pre",action?json(action):String(event.raw_action)));if(Object.hasOwn(event,"observation")){item.append(el("small","实际工具返回"),el("pre",json(event.observation),"observation"+(event.observation.error?" error":"")));}if(event.raw_model_output!==undefined){const d=el("details");d.append(el("summary","查看模型原始输出"),el("pre",event.raw_model_output));item.append(d);}list.append(item);}target.append(list);const details=el("details");details.append(el("summary","证据来源"),el("pre",json({evidence_type:data.evidence_type,run_id:data.run_id,task_id:data.task_id,protocol:data.protocol,prompt_profile:data.prompt_profile,git_commit:data.git_commit,sources:data.sources,scope:data.scope}),"source"));target.append(details);}
+}const list=el("ol",undefined,"timeline");for(const event of data.timeline){const item=el("li",undefined,"event "+event.kind);if(event.action_index===data.firstDifference)item.append(el("strong","首次分歧","error-text"));const action=event.action;const kind={call:"工具调用",answer:"最终答案",clarify:"澄清",invalid:"格式失败",limit:"预算限制"}[event.kind]||event.kind;item.append(el("h4",(event.action_index+1)+" · "+kind+(event.executed?"":"（未执行）")),el("small",event.generation_turn===null?"原记录未保存生成轮次":"生成轮次 "+event.generation_turn));item.append(el("pre",action?json(action):String(event.raw_action)));if(Object.hasOwn(event,"observation")){item.append(el("small","实际工具返回"),el("pre",json(event.observation),"observation"+(event.observation.error?" error":"")));}if(event.raw_model_output!==undefined){const d=el("details");d.append(el("summary","查看模型原始输出"),el("pre",event.raw_model_output));item.append(d);}list.append(item);}target.append(list);const details=el("details");details.append(el("summary","证据来源"),el("pre",json({evidence_type:data.evidence_type,run_id:data.run_id,task_id:data.task_id,protocol:data.protocol,prompt_profile:data.prompt_profile,git_commit:data.git_commit,sources:data.sources,scope:data.scope}),"source"));target.append(details);}
 function configure(){const mode=$("mode").value;$("scenario").replaceChildren();const options=mode==="reference"?catalogData.reference_scenarios:catalogData.saved_comparisons;for(const option of options){const node=el("option",option.title);node.value=option.id;if(mode==="saved"&&(!option.left.available||!option.right.available))node.textContent+=" · 产物不可用";$("scenario").append(node);}if(mode==="reference")$("scenario").value="retry";$("variantLabel").hidden=mode!=="reference";$("evidenceNotice").textContent=mode==="reference"?"CPU执行预设动作，检验工具和评分器。这里没有模型推理，参考成功不代表模型成功。":"读取已保存的真实模型输出，不重新生成。案例按展示目的选取，完整结果仍以下方规范报告为准。";adjustVariants();}
 function adjustVariants(){if($("mode").value!=="reference")return;const option=$("variant").querySelector('[value="omit_retry"]');option.disabled=$("scenario").value!=="retry";if(option.disabled&&$("variant").value==="omit_retry")$("variant").value="wrong_answer";}
 async function load(){const current=++requestNumber;$("load").disabled=true;$("status").textContent="正在读取和校验证据…";try{let left,right,titles;if($("mode").value==="reference"){const scenario=$("scenario").value;[left,right]=await Promise.all([api("/api/reference",{scenario,variant:"reference"}),api("/api/reference",{scenario,variant:$("variant").value})]);titles=["正确参考轨迹","参考对照策略"];}else{const pair=catalogData.saved_comparisons.find(p=>p.id===$("scenario").value);if(!pair||!pair.left.available||!pair.right.available)throw new Error("本机没有该对照所需的历史产物；可以切换到CPU参考执行。");[left,right]=await Promise.all([api("/api/saved",{run_id:pair.left.run_id,task_id:pair.left.task_id}),api("/api/saved",{run_id:pair.right.run_id,task_id:pair.right.task_id})]);titles=["R3历史参照 · 训练种子42","R4重试训练 · 训练种子42"];}if(current!==requestNumber)return;renderTrace("left",left,titles[0]);renderTrace("right",right,titles[1]);$("status").textContent="证据已加载；本次查看未启动模型或修改实验记录。";}catch(error){if(current===requestNumber){$("status").textContent=error.message;for(const side of ["left","right"]){$(side).replaceChildren(el("div","没有可显示的有效证据","empty"));}}}finally{if(current===requestNumber)$("load").disabled=false;}}
@@ -40,6 +45,72 @@ async function summary(){const data=await api("/api/summary");$("stats").replace
   link.href="/api/results/r6";
   $("results").append(el("h3","R6 运算与严格输出"),el("p",text),link);
 }for(const text of data.limitations)$("limitations").append(el("p",text));$("limitations").append(el("pre",json({report:data.source,sha256:data.source_sha256}),"source"));}
+let comparisonReport, fileRequest=0;
+function reportCase(id){
+  if(comparisonReport.first_regression?.task.id===id)return comparisonReport.first_regression;
+  return [comparisonReport.additional_regressions,comparisonReport.other_live_cases]
+    .filter(Boolean).find(group=>Object.hasOwn(group,id))?.[id];
+}
+function sortedValue(value){
+  if(Array.isArray(value))return value.map(sortedValue);
+  if(value && typeof value==="object")return Object.fromEntries(Object.keys(value).sort().map(k=>[k,sortedValue(value[k])]));
+  return value;
+}
+function signature(event){
+  if(!event)return null;
+  return JSON.stringify(sortedValue([event.generation_turn,event.kind,event.action??event.raw_model_output??event.raw_action,event.observation]));
+}
+function showComparisonCase(){
+  const item=reportCase($("comparisonTask").value);
+  $("comparisonGrid").hidden=true;
+  $("divergence").textContent="";
+  if(!item)return;
+  const left=item.baseline.timeline,right=item.candidate.timeline;
+  let diff=0;
+  while(diff<Math.max(left.length,right.length) && signature(left[diff])===signature(right[diff]))diff++;
+  const different=diff<Math.max(left.length,right.length);
+  $("divergence").textContent=different?"首次执行分歧出现在第 "+(diff+1)+" 个动作。":"两版执行动作与工具返回一致。";
+  for(const [side,panel,title] of [["baseline","baselineTrace","基线"],["candidate","candidateTrace","候选"]]){
+    const row=item[side];
+    renderTrace(panel,{...row,user:item.task.user,task_id:item.task.id,label:row.diagnosis??"",
+      evidence_type:comparisonReport[side].kind,firstDifference:different?diff:null,
+      sources:row.chat_requests??comparisonReport[side]},title);
+  }
+  $("comparisonGrid").hidden=false;
+}
+function openComparison(report,source){
+  if(!Array.isArray(report?.regressed_task_ids)||!Array.isArray(report.improved_task_ids)||
+     !Number.isInteger(report.baseline?.tasks)||!Number.isInteger(report.candidate?.tasks))throw Error("文件缺少版本比较结果");
+  comparisonReport=report;
+  const select=$("comparisonTask");select.replaceChildren();
+  const ids=[...new Set([...report.regressed_task_ids,...Object.keys(report.other_live_cases??{})])];
+  for(const id of ids){
+    const item=reportCase(id);
+    if(item && (item.task.id!==id||!Array.isArray(item.baseline?.timeline)||!Array.isArray(item.candidate?.timeline)))throw Error("任务轨迹与索引不一致");
+    const tag=report.regressed_task_ids.includes(id)?"退化":report.improved_task_ids.includes(id)?"新增成功":"持平";
+    const option=el("option",tag+" · "+id+(item?"":"（旧报告未保存）"));
+    option.value=id;option.disabled=!item;select.append(option);
+  }
+  const first=[...select.options].find(option=>!option.disabled);
+  if(first)select.value=first.value;
+  $("caseLabel").hidden=!ids.length;
+  $("comparisonStatus").textContent=source+" · 基线 "+report.baseline.successes+"/"+report.baseline.tasks+
+    "，候选 "+report.candidate.successes+"/"+report.candidate.tasks+"。退化 "+report.regressed_task_ids.length+
+    " 题，新增成功 "+report.improved_task_ids.length+" 题。";
+  showComparisonCase();
+}
+function reportError(e){
+  $("comparisonGrid").hidden=true;$("caseLabel").hidden=true;$("divergence").textContent="";
+  $("comparisonStatus").textContent=e.message;
+}
+$("comparisonTask").addEventListener("change",()=>{try{showComparisonCase();}catch(e){reportError(e);}});
+$("comparisonFile").addEventListener("change",async()=>{
+  const number=++fileRequest,file=$("comparisonFile").files[0];
+  if(!file)return;
+  try{const data=JSON.parse(await file.text());if(number===fileRequest)openComparison(data,"本机文件预览");}
+  catch(e){if(number===fileRequest)reportError(e);}
+});
+api("/api/comparison").then(report=>{if(report && !fileRequest)openComparison(report,"已离线重放校验");}).catch(e=>{if(!fileRequest)reportError(e);});
 $("mode").addEventListener("change",()=>{configure();load();});$("scenario").addEventListener("change",adjustVariants);$("load").addEventListener("click",load);
 Promise.all([api("/api/catalog"),summary()]).then(([data])=>{catalogData=data;configure();load();}).catch(error=>{$("status").textContent=error.message;$("load").disabled=true;});
 </script></body></html>

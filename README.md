@@ -20,7 +20,7 @@ UV_PROJECT_ENVIRONMENT=.venv-cpu uv run --no-sync tool-lab serve-demo
 
 ## 比较自己的模型或提示词
 
-`tool-lab compare` 用同一份任务和动作预算运行两版策略。输出包含逐题新增成功与退化 ID、总成功率差、全部故障分配的成功率差，以及在实际暴露故障后成功恢复的比例差。差值方向是候选减基线，零分母记为 `null`。第一道退化题附带两侧原始输出、工具返回和评分原因，可随报告离线重放。
+`tool-lab compare` 用同一份任务和动作预算运行两版策略。输出包含逐题新增成功与退化 ID、总成功率差、全部故障分配的成功率差，以及在实际暴露故障后成功恢复的比例差。差值方向是候选减基线，零分母记为 `null`。所有退化题均附两侧原始输出、工具返回和评分原因。在线比较还保存其余任务的双侧轨迹。可用 `replay-regression comparison.json --task-id 任务ID` 离线重放指定题。
 
 若使用上方新建的 CPU 环境，先在另一个终端进入仓库，运行 `source .venv-cpu/bin/activate`。用内置三题可以验证一次故意漏重试的变更。退出码为 1 时，命令已经完整输出报告，下一行仍可执行。
 
@@ -41,7 +41,7 @@ tool-lab replay-regression comparison.json
 tool-lab compare --baseline baseline.json --candidate candidate.json --tasks tasks.jsonl > comparison.json
 ```
 
-省略 `--tasks` 可直接使用内置三题。自定义 JSONL 使用本项目任务结构，每行包含 `id`、`group`、`family`、`user`、`tools`、`state`、`goal`、`max_actions`，现有数据清单的 `files.<split>.path` 可直接传入。在线适配器使用文本 JSON 动作协议（legacy）；每轮只发送提示词、用户消息及已发生的工具交互。沙箱逐轮提供真实返回，评分目标和故障计划保留在本机。此入口调用使用者指定的推理服务，服务端管理其推理资源。
+省略 `--tasks` 可直接使用内置三题。自定义 JSONL 使用本项目任务结构，每行包含 `id`、`group`、`family`、`user`、`tools`、`state`、`goal`、`max_actions`，现有数据清单的 `files.<split>.path` 可直接传入。在线配置默认使用文本 JSON 动作协议（legacy）。配置 `"protocol":"chat_tools"` 后，客户端通过 `tools` 发送工具定义，接收结构化 `tool_calls`，按每个原始 `tool_call_id` 回送工具结果。每轮只发送提示词、用户消息及已发生的工具交互。沙箱逐轮提供真实返回，评分目标和故障计划保留在本机。此入口调用使用者指定的推理服务，服务端管理其推理资源。
 
 **比较已有输出。** 两侧也可传完整评测运行目录，或各传一份预测 JSONL。运行目录会核验原始数据和输出哈希。外部预测每题恰好一行，例如 `{"task_id":"demo-lookup","protocol":"legacy","raw_outputs":["模型第一轮原文","第二轮原文"]}`；顺序可不同，每轮原文依对应协议解析后在同一任务状态下重放。静态预测应来自所指定的任务和工具环境。服务器上的真实提示词回归可直接复现：
 
@@ -52,6 +52,35 @@ tool-lab compare --tasks "$lab_root/data/prompt-suite-v1/test.jsonl" \
   --candidate "$lab_root/runs/R5-base-native-retry_explicit-test" > comparison.json
 tool-lab replay-regression comparison.json
 ```
+
+## 用真实测试日志比较两个版本
+
+本仓库的[pytest 报告](examples/test_diagnosis/pytest.xml)来自一次真实的历史缺陷复现。在修复前的 `d482075` 源码上运行修复提交 `aea7724` 的两个回归测试，pytest 均报错。XML 内含原始断言日志。每个失败用例生成正常和故障两项任务：模型先用 `inspect_test` 取得测试名和日志编号，再用 `read_failure_log` 读取日志。故障任务只在首次有效读取日志时注入一次临时错误。评分核对调用顺序、跨轮观察、用例名、文件行号和断言原文。
+
+实测两版提示词各通过 **0/4**。在未量化 CPU 服务上，两版模型都发起了原生工具调用，却在同一轮内提前猜测日志编号，得到 `not_found`；本轮没有实际触发预设的临时故障。每轮调用、返回和答案均可离线检查。[真实在线比较](reports/test_diagnosis.json)
+
+网页可选择本地 JSON 文件预览，也可用以下命令在启动时逐题重放校验，再在下拉框选择任意已保存任务，查看两列轨迹高亮的首个执行分歧。只保留第一条退化证据的旧版报告仍可打开。
+
+```bash
+tool-lab serve-demo --comparison reports/test_diagnosis.json
+```
+
+用自己的模型服务时，把[基线配置](examples/test_diagnosis/baseline.json)与[候选配置](examples/test_diagnosis/candidate.json)中的地址和模型名设为服务的实际值。下面的命令也可直接使用本仓库缓存的固定 Qwen 权重。先在训练依赖环境的终端启动本机 CPU 服务，再在另一终端运行比较。
+
+```bash
+.venv/bin/python scripts/serve_cpu_model.py --precision float32
+```
+
+```bash
+tool-lab compare --junit examples/test_diagnosis/pytest.xml \
+  --baseline examples/test_diagnosis/baseline.json \
+  --candidate examples/test_diagnosis/candidate.json > comparison.json
+tool-lab serve-demo --comparison comparison.json
+```
+
+可在同一报告上用 `--baseline reference --candidate omit-retry` 验证评分器识别漏重试的能力；该参考对照从 4/4 降到 2/4，两道故障题均可重放。
+
+要诊断自己的项目，使用 `python -m pytest --tb=short --junitxml=pytest.xml` 采集结果，向 `--junit` 传入该文件。当前导入器支持在 JUnit 的 failure/error 正文中含 Python 位置和 `E` 证据行的 pytest 失败；遇到无法评分的用例会报出编号。引入其他只读查询时，可在任务 JSONL 的 `tools` 中声明一个单字符串参数的工具，在 `state.read_only_tables` 下以工具名、参数值索引返回对象，并用 `system_prompt` 提供场景指令。执行、故障注入和离线重放共用这份输入。
 
 ## 技术贡献与展示顺序
 

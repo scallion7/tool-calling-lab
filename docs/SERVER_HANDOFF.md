@@ -374,3 +374,7 @@ CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q tests/test_training_checkp
 单次 `tool-lab run --kind train` 可附加 `--checkpoint-every 10` 在优化步边界保存断点，也可用 `--stop-after-steps 20` 主动暂停并返回75。续训沿用相同的配置、数据、选样、训练种子、设备及活动，指定新的 `--run-id` 和 `--resume-from 原运行ID`。新尝试验证父断点哈希与打乱后的样本顺序，恢复优化器、适配器和随机状态。训练计数跨两次累计，每次尝试各自结算。重新执行R6活动时，已完成的续训适配器会接回原方法、种子及两个评测划分。每个父尝试只允许一个后继，所有尝试留在账本中。
 
 远端仅验证已发布的main。已发布提交 `a0ae862` 的手动触发被GitHub以HTTP 422拒绝，作业环境里的 `runner.temp` 无法解析；仓库也没有注册runner。本地工作流已改为在步骤中读取 `RUNNER_TEMP`。远端执行记录须对应实际发布提交。[已有运行](https://github.com/scallion7/tool-calling-lab/actions/runs/44121240805)
+
+## 测试日志诊断与在线原生工具调用
+
+本机验证服务绑定回环接口，默认端口 18765，使用本项目模型配置固定的 revision、离线权重和 CPU。对比的两个配置仅在提示后缀上不同。JSON 报告保存每轮实际模型消息、原生调用 ID、执行结果，以及初始提示、模型标识和各轮请求的 SHA-256。可用报告内冻结的任务、模型配置字段和历史轨迹重建并校验请求摘要，不需要重新推理。网页文件选择仅在浏览器预览；启动时传入 `--comparison` 会先用 Python 评分器重放所有已保存案例。具体命令见[使用说明](../README.md#用真实测试日志比较两个版本)。

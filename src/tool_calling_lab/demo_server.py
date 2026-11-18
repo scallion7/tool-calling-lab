@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 import ipaddress
 import json
+from pathlib import Path
 import socket
 from urllib.parse import parse_qs, urlsplit
 
@@ -19,11 +20,26 @@ def is_loopback(host):
 
 
 def make_server(root="~/artifacts/tool-calling-lab", report_path=None,
-                host="127.0.0.1", port=8765):
+                host="127.0.0.1", port=8765, comparison_path=None):
     if not is_loopback(host):
         raise ValueError("Demo viewer must bind to a loopback address")
     if type(port) is not int or not 0 <= port <= 65535:
         raise ValueError("Invalid server port")
+
+    comparison = None
+    if comparison_path is not None:
+        from .comparison import replay_case
+        comparison = json.loads(Path(comparison_path).expanduser().read_text())
+        ids = comparison["regressed_task_ids"]
+        if len(set(ids)) != len(ids) or bool(ids) != bool(comparison["first_regression"]):
+            raise ValueError("Invalid comparison regression index")
+        extra = comparison.get("additional_regressions", {})
+        others = comparison.get("other_live_cases", {})
+        if "additional_regressions" in comparison and (set(extra) != set(ids[1:]) or set(others).intersection(ids)):
+            raise ValueError("Invalid comparison case index")
+        stored = (ids[:1] if comparison["first_regression"] else []) + list(extra) + list(others)
+        for task_id in stored:
+            replay_case(comparison, task_id)
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -58,7 +74,9 @@ def make_server(root="~/artifacts/tool-calling-lab", report_path=None,
                     self.respond(200, files("tool_calling_lab").joinpath("static/demo.html").read_bytes(),
                                  "text/html; charset=utf-8")
                     return
-                if parsed.path == "/api/catalog" and not query:
+                if parsed.path == "/api/comparison" and not query:
+                    result = comparison
+                elif parsed.path == "/api/catalog" and not query:
                     result = catalog(root)
                 elif parsed.path == "/api/summary" and not query:
                     result = project_summary(report_path)
@@ -93,8 +111,8 @@ def make_server(root="~/artifacts/tool-calling-lab", report_path=None,
 
 
 def serve_demo(root="~/artifacts/tool-calling-lab", report_path=None,
-               host="127.0.0.1", port=8765):
-    server = make_server(root, report_path, host, port)
+               host="127.0.0.1", port=8765, comparison_path=None):
+    server = make_server(root, report_path, host, port, comparison_path)
     shown_host = f"[{host}]" if ":" in host else host
     print(f"Read-only demo: http://{shown_host}:{server.server_port} — no GPU inference from HTTP", flush=True)
     try:
