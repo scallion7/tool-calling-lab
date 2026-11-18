@@ -63,6 +63,14 @@ class Sandbox:
     def _execute(self, name, arguments):
         if name not in self.tools:
             return {"error": "tool_not_allowed"}
+        tables = self.state.get("read_only_tables", {})
+        if name in tables:
+            spec = self.tools[name]["parameters"]
+            required = spec["required"]
+            if (len(required) != 1 or not isinstance(arguments, dict) or set(arguments) != set(required)
+                    or not isinstance(arguments[required[0]], str)):
+                return {"error": "invalid_arguments"}
+            return deepcopy(tables[name].get(arguments[required[0]], {"error": "not_found"}))
         if name in {"filter_inventory", "aggregate_orders", "convert_measurement"}:
             # New analytic implementations are loaded only for their episodes;
             # the original lookup tools keep their historical argument rules.

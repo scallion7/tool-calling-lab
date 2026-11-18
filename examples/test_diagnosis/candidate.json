@@ -1,0 +1,1 @@
+{"endpoint":"http://127.0.0.1:18765/v1/chat/completions","model":"Qwen/Qwen2.5-1.5B-Instruct","protocol":"chat_tools","system_suffix":"收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。"}

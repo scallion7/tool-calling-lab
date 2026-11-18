@@ -165,6 +165,34 @@ def parse_model_actions(raw, protocol="legacy"):
     tag strings inside argument values do not split an otherwise valid call.
     No free text, terminal/call mixtures, or malformed later calls are repaired.
     """
+    if protocol == "chat_tools":
+        message = strict_json_loads(raw)
+        if (not isinstance(message, dict) or message.get("role") != "assistant"
+                or message.get("function_call") is not None):
+            raise ValueError("Expected an assistant chat message")
+        calls = message.get("tool_calls")
+        if calls is None or calls == []:
+            content = message.get("content")
+            if not isinstance(content, str):
+                raise ValueError("Missing terminal content")
+            action = parse_action(strict_json_loads(content.strip()))
+            if action["type"] == "call":
+                raise ValueError("Use a structured tool_call")
+            return [action]
+        if not isinstance(calls, list):
+            raise ValueError("Invalid tool_calls")
+        ids, actions = set(), []
+        for call in calls:
+            if not isinstance(call, dict):
+                raise ValueError("Invalid tool call")
+            ident, function = call.get("id"), call.get("function")
+            if (not isinstance(ident, str) or not ident or ident in ids or call.get("type") != "function"
+                    or not isinstance(function, dict) or not isinstance(function.get("arguments"), str)):
+                raise ValueError("Invalid call identity, type or arguments")
+            ids.add(ident)
+            actions.append(parse_action({"type": "call", "tool": function.get("name"),
+                                         "arguments": strict_json_loads(function["arguments"])}))
+        return actions
     _check_protocol(protocol)
     if protocol != "native_multi":
         return [parse_model_action(raw, protocol)]
@@ -267,7 +295,13 @@ def execute_model_turn(raw, protocol, actions, action_turns, messages, env, turn
     if batch[0]["type"] != "call":
         return False
     results = [env.call(action["tool"], action["arguments"]) for action in batch]
-    append_observations(messages, batch, results, protocol)
+    if protocol == "chat_tools":
+        message = strict_json_loads(raw)
+        messages.append({key: message[key] for key in ("role", "content", "tool_calls") if key in message})
+        for call, result in zip(message["tool_calls"], results):
+            messages.append({"role": "tool", "tool_call_id": call["id"], "content": encode_json(result)})
+    else:
+        append_observations(messages, batch, results, protocol)
     return len(actions) < max_actions
 
 

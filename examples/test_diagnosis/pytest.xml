@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.061" timestamp="2026-11-18T17:15:12.313037+08:00" hostname="dell-PowerEdge-T640"><testcase classname="tests.test_protocol" name="test_no_tool_skeletons_are_separate" time="0.020"><failure message="AssertionError: assert {'direct:你好', 'direct:再见'} == {'direct:copy_literal'}&#10;  &#10;  Extra items in the left set:&#10;  'direct:你好'&#10;  'direct:再见'&#10;  Extra items in the right set:&#10;  'direct:copy_literal'&#10;  Use -v to get more diff">tests/test_protocol.py:17: in test_no_tool_skeletons_are_separate
+    assert groups["train"] == {"direct:copy_literal"}
+E   AssertionError: assert {'direct:你好', 'direct:再见'} == {'direct:copy_literal'}
+E     
+E     Extra items in the left set:
+E     'direct:你好'
+E     'direct:再见'
+E     Extra items in the right set:
+E     'direct:copy_literal'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_sandbox" name="test_recovery_and_terminal_limits" time="0.001"><failure message="assert 0 == 1">tests/test_sandbox.py:45: in test_recovery_and_terminal_limits
+    assert evaluate(task, [good, good, task["goal"]["terminal"]])["unnecessary_calls"] == 1
+E   assert 0 == 1</failure></testcase></testsuite></testsuites>

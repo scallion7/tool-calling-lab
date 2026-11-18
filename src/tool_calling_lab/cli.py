@@ -103,10 +103,13 @@ def main():
     comparison = commands.add_parser("compare", help="Evaluate two model versions on the same tool tasks")
     comparison.add_argument("--baseline", required=True, help="Model config JSON, prediction JSONL, run directory, or reference")
     comparison.add_argument("--candidate", required=True, help="Same formats as baseline; omit-retry demonstrates a regression")
-    comparison.add_argument("--tasks", help="Task JSONL; defaults to the three portable demo scenarios")
+    inputs = comparison.add_mutually_exclusive_group()
+    inputs.add_argument("--junit", help="pytest JUnit XML with embedded failure logs")
+    inputs.add_argument("--tasks", help="Task JSONL; defaults to the three portable demo scenarios")
     comparison.add_argument("--fail-on-regression", action="store_true", help="Return 1 if any task regresses")
     regression = commands.add_parser("replay-regression", help="Replay the first regression offline from a comparison JSON")
     regression.add_argument("report")
+    regression.add_argument("--task-id", help="Replay any preserved comparison case")
     replay = commands.add_parser("replay-eval")
     replay.add_argument("--run-dir", required=True)
     args = parser.parse_args()
@@ -189,8 +192,8 @@ def main():
     elif args.command in ("compare", "replay-regression"):
         from .comparison import compare, replay_regression
         try:
-            result = (compare(args.baseline, args.candidate, args.tasks) if args.command == "compare"
-                      else replay_regression(args.report))
+            result = (compare(args.baseline, args.candidate, args.tasks, args.junit) if args.command == "compare"
+                      else replay_regression(args.report, args.task_id))
         except (OSError, ValueError, TypeError, KeyError) as exc:
             parser.error(str(exc))
         print(json.dumps(result, ensure_ascii=False, indent=2))
