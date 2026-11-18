@@ -1,18 +1,15 @@
 """Split template groups BEFORE instantiating entities; no external generation."""
-import json
 import random
-from collections import Counter
 from copy import deepcopy
-from pathlib import Path
 
 from .evaluation import evaluate, summarize
-from .io import read_jsonl, sha256, write_json, write_jsonl
+from .frozen_data import freeze_dataset
 from .sandbox import SEEN_TOOLS, VERSION, TASK_CLOCK
 from .unseen_tools import UNSEEN_TOOLS
 
 DATA_VERSION = "synthetic-v1"
 # Every requested-field combination is a distinct task skeleton. No paraphrase
-# of a skeleton crosses splits. More natural wording requires human review.
+# of a skeleton crosses splits.
 FIELDS = {
     "get_order": {"train": [("status",), ("total",)], "dev": [("status", "total")], "test": [("status", "delivered_days")]},
     "get_shipping": {"train": [("status",), ("eta",)], "dev": [("status", "eta")], "test": [("carrier", "eta")]},
@@ -43,7 +40,7 @@ def base_task(group, split, i, serial):
     state, oid, pid, category, city = state_for(serial)
     return {"id": f"{split}-{group}-{i:03}", "group": group, "split": split,
             "version": DATA_VERSION, "tool_version": VERSION,
-            "review_status": "automatic_only_pending_human_review", "state": state,
+            "validation_method": "automated", "state": state,
             "tools": SEEN_TOOLS, "max_actions": 4}, (oid, pid, category, city)
 
 
@@ -160,25 +157,14 @@ def validate(splits):
             r = evaluate(t, reference_actions(t))
             assert r["success"], (t["id"], r)
             checked.append(r)
-    return {"version": DATA_VERSION, "seed": 42, "review_status": "automatic_only_pending_human_review",
+    return {"version": DATA_VERSION, "seed": 42, "validation_method": "automated",
             "split_counts": {s: len(ts) for s, ts in splits.items()},
             "group_counts": {s: len({t['group'] for t in ts}) for s, ts in splits.items()},
             "reference_validation": summarize(checked),
-            "limitation": "模板字段组合隔离；不证明语义无近重复或人工审核通过。工具定义在推理时提供。"}
+            "limitation": "按模板字段组合隔离，语义近重复仍有可能。工具定义在推理时提供。"}
 
 
 def build_dataset(root, manifest):
-    root = Path(root).expanduser()
     splits = generate()
     result = validate(splits)
-    result["files"] = {}
-    for split, rows in splits.items():
-        path = root / "data" / DATA_VERSION / (split + ".jsonl")
-        if path.exists():
-            if read_jsonl(path) != rows:
-                raise ValueError(f"Refusing to replace existing frozen dataset: {path}")
-        else:
-            write_jsonl(path, rows)
-        result["files"][split] = {"path": str(path), "sha256": sha256(path)}
-    write_json(manifest, result)
-    return result
+    return freeze_dataset(root, manifest, splits, result)

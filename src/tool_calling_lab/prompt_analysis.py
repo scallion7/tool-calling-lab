@@ -200,7 +200,7 @@ def prompt_comparison(rows, spec_path=SPEC_PATH):
                         primary="Success / all fault-assigned tasks, including failures without injected exposure; base native retry_explicit-standard only.",
                         recovery_given_exposure="Successful observed later-turn recovery / actually exposed tasks; zero exposure is null.",
                         mixed="Combined clean/fault success is not a recovery rate.")),
-                limitations=["Synthetic data remain pending actual human review; finite template checks do not prove semantic independence.",
+                limitations=["Results cover synthetic data. Finite template checks do not establish semantic independence.",
                     "Base uses fixed greedy decoding, not three trained replicas; adapter effects are conditional on three historical training seeds.",
                     "Within-model, within-protocol prompt contrasts only. Secondary comparisons do not isolate a training effect or claim multiple-testing significance.",
                     "Task-group intervals condition on these fixed models and tasks; no uncertainty estimate over prompt designs.",

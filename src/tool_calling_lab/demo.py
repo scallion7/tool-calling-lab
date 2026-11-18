@@ -202,7 +202,7 @@ def project_summary(report_path="reports/experiments.json"):
             "recorded_runs": len(report.get("runs", [])), "total_gpu_hours": report.get("total_gpu_hours"),
             "remaining_gpu_hours": report.get("remaining_gpu_hours"), "r4_methods": methods,
             "r5": {key: prompt.get(key) for key in ("planned_runs", "completed_runs", "complete", "success_assessment")},
-            "limitations": ["合成只读工具环境，人工审核未完成。", "故障任务按全部分配计分，不能替换为仅实际暴露的分母。",
+            "limitations": ["任务来自合成的只读工具环境。", "故障任务按全部分配计分，不能替换为仅实际暴露的分母。",
                             "恢复收益伴随正常任务退化，不能宣称全面提高。", "本页只读规范报告；历史回放和CPU参考执行不消耗GPU。"]}
 
 

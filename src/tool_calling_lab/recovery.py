@@ -60,7 +60,7 @@ def generate_recovery_tasks():
                 "group": group, "family": family, "category": "controlled_recovery",
                 "split": "recovery_test", "version": DATA_VERSION,
                 "tool_version": "commerce-v1+controlled-fault-v1",
-                "review_status": "automatic_only_pending_human_review",
+                "validation_method": "automated",
                 "user": f"咨询标识 {request_id}。" + request
                         + " 最终输出answer动作，不添加其他value字段。",
                 "request_id": request_id, "tools": deepcopy(SEEN_TOOLS), "max_actions": 4,

@@ -99,6 +99,11 @@ def eval_model(record, config, model, tokenizer):
 
 
 def prepare_bundles(record, config, tokenizer):
+    if record["strategy"] in {"mix_random", "mix_focused"}:
+        from .reliability_campaign import prepare_reliability_mixture
+        examples, report = prepare_reliability_mixture(record, config, tokenizer)
+        write_json(Path(record["run_dir"]) / "selection.json", report)
+        return examples, report
     if record["strategy"] in {"clean_random", "retry_random"}:
         from .retry_selection import prepare_retry_mixture
         examples, report = prepare_retry_mixture(record, config, tokenizer)
@@ -158,6 +163,7 @@ def train_model(record, config, model, tokenizer, probe=False):
         raise ValueError("Prompt-profile interventions are evaluation-only")
     import random
     import torch
+    from . import training_checkpoint
     from peft import LoraConfig, get_peft_model, PeftModel
     model = get_peft_model(model, LoraConfig(r=config["lora_rank"], lora_alpha=config["lora_alpha"],
                                             lora_dropout=config["lora_dropout"], target_modules=config["lora_targets"],
@@ -176,53 +182,100 @@ def train_model(record, config, model, tokenizer, probe=False):
         random.Random(record["seed"]).shuffle(examples)
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=config["learning_rate"])
     model.train(); optimizer.zero_grad(set_to_none=True)
-    losses, tokens, loss_tokens, steps = [], 0, 0, 0
+    device = next(model.parameters()).device
+    checkpoint = Path(record["run_dir"]) / "checkpoint.pt"
+    interval = record.get("checkpoint_every")
+    stop = record.get("stop_after_steps")
+    parent = record.get("resume_from")
+    identity = training_checkpoint.training_identity(record,examples) if interval or stop or parent else None
+    progress = dict(next_example=0, optimizer_steps=0, tokens=0, loss_tokens=0, loss_sum=0.0,
+                    first_loss=None, last_loss=None, seconds=0.0, peak_mib=0.0)
+    if parent:
+        if sha256(parent["path"]) != parent["sha256"]:
+            raise ValueError("Resume checkpoint changed")
+        progress = training_checkpoint.restore(parent["path"],model,optimizer,identity,device)
+    cursor = progress["next_example"]
     accumulation = config["gradient_accumulation"]
-    torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize()
+    if not 0 <= cursor <= len(examples) or (cursor!=len(examples) and cursor%accumulation):
+        raise ValueError("Checkpoint cursor is not an optimizer boundary")
+    if stop is not None and not progress["optimizer_steps"] < stop < (len(examples)+accumulation-1)//accumulation:
+        raise ValueError("Pause step must be after the cursor and before completion")
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+        torch.cuda.synchronize(device)
     start = time.perf_counter()
+    prior_time = progress["seconds"]
     with (Path(record["run_dir"])/"training.jsonl").open("w") as log:
-        for i, ex in enumerate(examples):
-            ids = torch.tensor([ex["input_ids"]], device="cuda")
-            labels = torch.tensor([ex["labels"]], device="cuda")
+        for i in range(cursor,len(examples)):
+            ex = examples[i]
+            ids = torch.tensor([ex["input_ids"]], device=device)
+            labels = torch.tensor([ex["labels"]], device=device)
             loss = model(input_ids=ids, attention_mask=torch.ones_like(ids), labels=labels).loss
             if not torch.isfinite(loss): raise ValueError("Non-finite training loss")
             group_size = min(accumulation, len(examples)-(i//accumulation)*accumulation)
             group_start = (i//accumulation)*accumulation
             group_loss_tokens = sum(e["loss_tokens"] for e in examples[group_start:group_start+group_size])
             (loss*ex["loss_tokens"]/group_loss_tokens).backward()
-            tokens += ex["input_tokens"]; loss_tokens += ex["loss_tokens"]
-            losses.append(float(loss.detach()))
-            if (i+1)%accumulation == 0 or i+1 == len(examples):
+            progress["tokens"] += ex["input_tokens"]
+            progress["loss_tokens"] += ex["loss_tokens"]
+            progress["last_loss"] = float(loss.detach())
+            progress["loss_sum"] += progress["last_loss"]
+            if progress["first_loss"] is None:
+                progress["first_loss"] = progress["last_loss"]
+            boundary = (i+1)%accumulation == 0 or i+1 == len(examples)
+            if boundary:
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                optimizer.step(); optimizer.zero_grad(set_to_none=True); steps += 1
-            row = {"example": i+1, "optimizer_steps": steps, "loss": losses[-1], "input_tokens": tokens, "loss_tokens": loss_tokens}
-            log.write(json.dumps(row)+"\n"); log.flush()
-            if (i+1)%20 == 0: print(row, flush=True)
-    torch.cuda.synchronize(); elapsed = time.perf_counter()-start
-    peak = torch.cuda.max_memory_allocated()/2**20
+                optimizer.step()
+                optimizer.zero_grad(set_to_none=True)
+                progress["optimizer_steps"] += 1
+            progress["next_example"] = i+1
+            steps = progress["optimizer_steps"]
+            row = {"example":i+1, "optimizer_steps":steps, "loss":progress["last_loss"],
+                   "input_tokens":progress["tokens"], "loss_tokens":progress["loss_tokens"]}
+            log.write(json.dumps(row)+"\n")
+            log.flush()
+            if (i+1)%20 == 0:
+                print(row, flush=True)
+            if boundary and (steps == stop or (interval and steps%interval == 0)):
+                if device.type == "cuda":
+                    torch.cuda.synchronize(device)
+                    progress["peak_mib"] = max(progress["peak_mib"],torch.cuda.max_memory_allocated(device)/2**20)
+                progress["seconds"] = prior_time+time.perf_counter()-start
+                training_checkpoint.save(checkpoint,model,optimizer,identity,progress,device)
+                if steps == stop:
+                    raise SystemExit(75)
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+        progress["peak_mib"] = max(progress["peak_mib"],torch.cuda.max_memory_allocated(device)/2**20)
+    elapsed = prior_time+time.perf_counter()-start
     adapter = Path(record["run_dir"])/"adapter"
     model.save_pretrained(adapter, safe_serialization=True)
     (adapter/"README.md").unlink(missing_ok=True)  # Canonical provenance lives in project README/config.
     # Reload the SAME saved adapter; compare a seeded teacher forward pass.
     model.eval()
-    sample = torch.tensor([examples[0]["input_ids"]], device="cuda")
+    sample = torch.tensor([examples[0]["input_ids"]], device=device)
     with torch.inference_mode(): before = model(input_ids=sample).logits[:, -1, :].float().cpu()
     base = model.unload()
     del model, optimizer
-    torch.cuda.empty_cache()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
     reloaded = PeftModel.from_pretrained(base, adapter).eval()
     with torch.inference_mode(): after = reloaded(input_ids=sample).logits[:, -1, :].float().cpu()
     if not torch.allclose(before, after, atol=1e-3, rtol=1e-3):
         raise ValueError("Saved adapter reload changed logits")
-    stats = {"probe": probe, "examples": len(examples), "optimizer_steps": steps,
-             "actual_input_tokens": tokens, "actual_loss_tokens": loss_tokens,
-             "training_seconds": elapsed, "training_tokens_per_second": tokens/elapsed,
-             "peak_allocated_mib": peak, "mean_loss": sum(losses)/len(losses),
-             "first_loss": losses[0], "last_loss": losses[-1], "save_reload_verified": True,
+    selection_detail = {"task_ids", "groups", "selected_pair_ids"}
+    if record["strategy"] in {"mix_random", "mix_focused"}:
+        selection_detail.add("sources")
+    stats = {"probe": probe, "examples": len(examples), "optimizer_steps": progress["optimizer_steps"],
+             "actual_input_tokens": progress["tokens"], "actual_loss_tokens": progress["loss_tokens"],
+             "training_seconds": elapsed, "training_tokens_per_second": progress["tokens"]/elapsed,
+             "peak_allocated_mib": progress["peak_mib"], "mean_loss": progress["loss_sum"]/len(examples),
+             "first_loss": progress["first_loss"], "last_loss": progress["last_loss"], "save_reload_verified": True,
              "max_observed_length": max(len(e['input_ids']) for e in examples),
-             "selection": {k: v for k, v in selection.items() if k not in {"task_ids", "groups", "selected_pair_ids"}},
-             "resume_supported": False}
+             "selection": {k: v for k, v in selection.items() if k not in selection_detail},
+             "resume_supported": not probe, "resumed_from": parent["run_id"] if parent else None}
     write_json(Path(record["run_dir"])/"metrics.json", stats)
+    checkpoint.unlink(missing_ok=True)
 
 
 def main():

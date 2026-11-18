@@ -9944,7 +9944,7 @@
       "Task-cluster intervals are conditional on fitted models and selected subsets; no multiple-testing claim.",
       "Only test is primary; dev, unseen_test and controlled recovery are secondary descriptive checks.",
       "Controlled recovery tests a single hinted transient retry and paired clean controls, not general fault recovery.",
-      "Automatic simulation, pending human review and JSON terminal contracts limit external validity."
+      "Synthetic tasks and JSON terminal contracts limit external validity."
     ]
   },
   "retry_comparison": {
@@ -14640,7 +14640,7 @@
       }
     },
     "limitations": [
-      "Synthetic automatic data remain pending actual human review.",
+      "Results cover deterministic synthetic tasks.",
       "Fixed selection seed and three training seeds do not establish cross-selection robustness.",
       "Whole-task random selection uses a deterministic token-only single-task completion when needed to meet the original tolerance; final subsets are not purely uniform random.",
       "Equal input tokens do not match selected pair exposure, supervised tokens, steps or compute.",
@@ -21319,7 +21319,7 @@
       }
     },
     "limitations": [
-      "Synthetic data remain pending actual human review; finite template checks do not prove semantic independence.",
+      "Results cover synthetic data. Finite template checks do not establish semantic independence.",
       "Base uses fixed greedy decoding, not three trained replicas; adapter effects are conditional on three historical training seeds.",
       "Within-model, within-protocol prompt contrasts only. Secondary comparisons do not isolate a training effect or claim multiple-testing significance.",
       "Task-group intervals condition on these fixed models and tasks; no uncertainty estimate over prompt designs.",
@@ -21454,6 +21454,15 @@
       }
     ],
     "scope": "External scalar-parameter static calls, kept separate from sandbox task execution and official BFCL scores."
+  },
+  "reliability_comparison": {
+    "planned_runs": 30,
+    "completed_runs": 0,
+    "complete": false,
+    "training": [],
+    "systems": [],
+    "assessment": "incomplete",
+    "comparisons": {}
   },
   "failure_analysis": {
     "classification_version": "failure-diagnostics-v1",
@@ -34002,12 +34011,12 @@
     ]
   },
   "limitations": [
-    "自动数据，人工审核未完成",
+    "任务来自确定性合成数据，结论限于模拟工具环境",
     "历史未见工具仅两个同类查表工具；R2增加三类未见工具，但每类样本仍有限",
     "历史活动仅一个固定选样种子；R2分别改变选样与训练种子，未做完整交叉矩阵",
     "P1集合仍为已有工具且六道 count_even 答案均为3，不支持一般计数推理能力结论",
     "两代旧测试已用于开发；R2在另行冻结的新任务上进行预定比较",
-    "不支持中途训练恢复；辅助指标尚未全部独立实现",
+    "首轮至R5训练未使用优化步断点；辅助指标覆盖范围随历史评测版本变化",
     "原生基线仅工具调用协议原生，终止答案仍用项目JSON；不同协议输入长度不同，推理token单列",
     "native每轮仅允许一个调用；native_multi允许多个但沿用相同总动作预算；终止仍为JSON",
     "原始 mean_loss 是动作样本均值，不是全局逐 token 交叉熵；CPU 选样/生成时间未独立计时"

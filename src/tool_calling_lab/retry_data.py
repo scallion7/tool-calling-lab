@@ -16,7 +16,8 @@ import re
 from .data import generate as generate_original, reference_actions
 from .evaluation import equal, evaluate, summarize
 from .holdout import generate_holdout
-from .io import read_jsonl, sha256, write_json
+from .frozen_data import encode_split, freeze_dataset
+from .io import sha256
 from .remediation_data import generate_remediation_dataset
 from .research_data import generate_research_dataset
 from .sandbox import SEEN_TOOLS, TASK_CLOCK
@@ -91,7 +92,7 @@ def _base(split, group, index, rng, identity):
     task = {"id": f"retry-{split}-{group}-{index:03}", "group": "retry:" + group,
             "family": group, "split": split, "version": DATA_VERSION,
             "tool_version": "commerce-v1+controlled-fault-v1", "request_id": request,
-            "review_status": "automatic_only_pending_human_review", "state": state,
+            "validation_method": "automated", "state": state,
             "tools": deepcopy(SEEN_TOOLS), "max_actions": 4,
             "oracle_parameters": {"order_id": oid, "product_id": pid, "category": category, "city": city}}
     return task
@@ -353,15 +354,12 @@ def _historical_tasks(manifest_root=None):
         if set(manifest["files"]) != set(dataset):
             raise ValueError("Historical frozen split coverage differs")
         for split, item in manifest["files"].items():
-            encoded = "".join(json.dumps(t, ensure_ascii=False) + "\n" for t in dataset[split])
-            if hashlib.sha256(encoded.encode()).hexdigest() != item["sha256"]:
+            encoded = encode_split(dataset[split], manifest)
+            if hashlib.sha256(encoded).hexdigest() != item["sha256"]:
                 raise ValueError("Historical generator differs from frozen dataset")
-            if Path(item["path"]).exists():
-                if sha256(item["path"]) != item["sha256"]:
-                    raise ValueError("Historical frozen dataset checksum mismatch")
-                tasks.extend(read_jsonl(item["path"]))
-            else:
-                tasks.extend(dataset[split])
+            if Path(item["path"]).exists() and sha256(item["path"]) != item["sha256"]:
+                raise ValueError("Historical frozen dataset checksum mismatch")
+            tasks.extend(dataset[split])
     return tasks
 
 
@@ -484,7 +482,7 @@ def validate_retry_dataset(splits):
         raise ValueError("Constant answer target in retry group")
     if fault_tools["train"] != TRAIN_FAULT_TOOLS or fault_tools["recovery_test"] != TEST_FAULT_TOOLS:
         raise ValueError("Fault location coverage differs")
-    return {"version": DATA_VERSION, "seed": SEED, "review_status": "automatic_only_pending_human_review",
+    return {"version": DATA_VERSION, "seed": SEED, "validation_method": "automated",
             "split_counts": {s: len(ts) for s, ts in splits.items()},
             "group_counts": {s: len({t["group"] for t in ts}) for s, ts in splits.items()},
             "category_counts": {s: dict(sorted(Counter(t["category"] for t in ts).items())) for s, ts in splits.items()},
@@ -496,7 +494,7 @@ def validate_retry_dataset(splits):
             "separation_checks": ["globally unique task identifiers", "historical exact and entity/number-normalized request exclusion",
                                   "declared operation skeleton and group exclusion across splits/history",
                                   "exact duplication only inside a clean/fault pair", "training and test fault tools disjoint"],
-            "limitations": ["All tasks are constructed simulations awaiting actual human review.",
+            "limitations": ["All tasks are constructed simulations.",
                             "Finite lexical and declared-skeleton checks do not prove broad semantic independence.",
                             "New compositions reuse previously exposed arithmetic and output-contract atoms.",
                             "All commerce tools are known; only shipping/policy fault locations are withheld from retry training.",
@@ -505,25 +503,7 @@ def validate_retry_dataset(splits):
 
 
 def build_retry_dataset(root, manifest_path):
-    root, manifest_path = Path(root).expanduser(), Path(manifest_path)
     splits = generate_retry_dataset()
-    report = validate_retry_dataset(splits)
-    report["generator_sha256"] = sha256(__file__)
-    encoded = {s: "".join(json.dumps(task, ensure_ascii=False) + "\n" for task in rows) for s, rows in splits.items()}
-    report["files"] = {}
-    for split, text in encoded.items():
-        path = root / "data" / DATA_VERSION / (split + ".jsonl")
-        if path.exists() and path.read_bytes() != text.encode():
-            raise ValueError(f"Refusing to replace frozen dataset: {path}")
-        report["files"][split] = {"path": str(path), "sha256": hashlib.sha256(text.encode()).hexdigest()}
-    manifest_text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-    if manifest_path.exists() and manifest_path.read_bytes() != manifest_text.encode():
-        raise ValueError(f"Refusing to replace frozen manifest: {manifest_path}")
-    for split, item in report["files"].items():
-        path = Path(item["path"])
-        if not path.exists():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(encoded[split])
-    if not manifest_path.exists():
-        write_json(manifest_path, report)
-    return report
+    result = validate_retry_dataset(splits)
+    result["generator_sha256"] = sha256(__file__)
+    return freeze_dataset(root, manifest_path, splits, result)

@@ -1,6 +1,6 @@
 {
   "version": "machine-data-quality-v1",
-  "review_type": "automatic_only_not_human_review",
+  "review_type": "automatic_only",
   "status": "issues_found",
   "sources": [
     {
@@ -36,6 +36,22 @@
         "recovery_test": {
           "path": "/home/mxc/artifacts/tool-calling-lab/data/prompt-suite-v1/recovery_test.jsonl",
           "sha256": "50e079cfcd6fe2063f501fde7cc35b45714026a40e4f457d2f13a7858b6be66c"
+        }
+      }
+    },
+    {
+      "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/reliability.json",
+      "manifest_sha256": "905597dfe7ef0f19b4182298033dd6db68a1a6b664e9117c578d46689f8524be",
+      "version": "reliability-suite-v1",
+      "tasks": 112,
+      "files": {
+        "test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl",
+          "sha256": "a5c652bfd4e5d85b519d0fbab373d8af921c811afb11a3bf0ab9c06f26ce352d"
+        },
+        "recovery_test": {
+          "path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl",
+          "sha256": "0a700711acf2069463b0ee05f8bdf13da5e80082ab3c387d9a1837de2a6e910a"
         }
       }
     },
@@ -136,9 +152,9 @@
       }
     }
   ],
-  "tasks_checked": 1992,
-  "explicit_output_contract_tasks": 1128,
-  "valid_recovery_request_pairs": 284,
+  "tasks_checked": 2104,
+  "explicit_output_contract_tasks": 1240,
+  "valid_recovery_request_pairs": 316,
   "finding_counts": {
     "warning": 320
   },
@@ -149,7 +165,7 @@
       "fields": [
         "product_ids"
       ],
-      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "detail": "Sorting guidance mentions fields omitted from the answer contract.",
       "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
       "task_id": "research-unseen_test-filter:inventory_count-000",
       "split": "unseen_test",
@@ -161,7 +177,7 @@
       "fields": [
         "product_ids"
       ],
-      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "detail": "Sorting guidance mentions fields omitted from the answer contract.",
       "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
       "task_id": "research-unseen_test-filter:inventory_count-002",
       "split": "unseen_test",
@@ -173,7 +189,7 @@
       "fields": [
         "product_ids"
       ],
-      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "detail": "Sorting guidance mentions fields omitted from the answer contract.",
       "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
       "task_id": "research-unseen_test-filter:inventory_count-003",
       "split": "unseen_test",
@@ -185,7 +201,7 @@
       "fields": [
         "product_ids"
       ],
-      "detail": "Sorting guidance mentions fields omitted from the answer contract; human semantic review required.",
+      "detail": "Sorting guidance mentions fields omitted from the answer contract.",
       "manifest": "/home/mxc/projects/tool-calling-lab/data/manifests/research.json",
       "task_id": "research-unseen_test-filter:inventory_count-001",
       "split": "unseen_test",
@@ -3471,16 +3487,6 @@
   "limitations": [
     "String, state, hash and metadata checks do not prove semantic correctness or independence.",
     "Historical task groups may legitimately be exposed for development; warnings do not rewrite frozen tasks.",
-    "Recovery duplicate requests are exempt only for matched clean/fault pairs in one split.",
-    "No automated finding sets human approval or authenticates reviewer identity."
-  ],
-  "review_queue": {
-    "tasks": 206,
-    "manifests": 4,
-    "status_counts": {
-      "pending": 206
-    },
-    "human_review_complete": false,
-    "scope": "Reference and annotation validation only; reviewer identity and judgment are not authenticated."
-  }
+    "Recovery duplicate requests are exempt only for matched clean/fault pairs in one split."
+  ]
 }

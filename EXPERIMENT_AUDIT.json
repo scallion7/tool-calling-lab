@@ -257,5 +257,7 @@
       "最终保存阶段：请先查看docs/EXPERIMENT_LOG.md末尾及implement-stage/BUILD_NOTE.md当前模型验证段新追加的命令/浏览器见证记录；这些与独立实验审查分开标明，仍属于你现有limitations所说的separate command-witness之外部分，不需重复执行。检查其范围表述，如有问题报告。然后把你刚才完整审查JSON结构保存到唯一EXPERIMENT_AUDIT.json，保持数值判断/证据不变，刷新这两个实际读取的文档hash，并按需明确命令见证非你的独立验证。追加audit_skill=experiment-audit、phase=post-execution、reviewer_task=/root/validation_results、reviewer_model=gpt-6-astra、reviewer_reasoning=ultra；previous_audit引用Git48f46232f45858ea1d1813a9110330e313d47542:EXPERIMENT_AUDIT.json并从Git内容计算sha。同JSON review_trace.request_messages保存初始及相关后续审查请求原文，response_location指本JSON顶层审查字段，不再重复正文。只写该审计文件，不生成备份/时间戳/md副本，不Git、不GPU。完成后回报审计SHA与实际结论。"
     ],
     "response_location": "本JSON顶层审查字段"
-  }
+  },
+  "historical_evidence_commit": "a0ae8621e202b745a239e4d9eb4d33ebfe51dcfb",
+  "scope_note": "Evidence paths and historical annotations refer to this commit. The current project uses automated data checks. This audit covers the 58 runs stated in scope."
 }

@@ -7,7 +7,6 @@ training/development pool, not absent from the model's pretraining or all histor
 from collections import Counter, defaultdict
 from copy import deepcopy
 from datetime import date, timedelta
-import hashlib
 import json
 from pathlib import Path
 import random
@@ -17,7 +16,8 @@ from .data import generate as generate_original, reference_actions
 from .evaluation import evaluate, summarize
 from .expanded_tools import EXPANDED_TOOLS
 from .holdout import generate_holdout
-from .io import read_jsonl, sha256, write_json
+from .frozen_data import freeze_dataset
+from .io import sha256
 from .research_data import generate_research_dataset
 from .sandbox import SEEN_TOOLS, TASK_CLOCK
 
@@ -82,7 +82,7 @@ def _base(split, group, i, rng, identity):
     return {
         "id": f"remediation-{split}-{group}-{i:03}", "group": "remediation:" + group,
         "family": group, "split": split, "version": DATA_VERSION,
-        "tool_version": "commerce-v1+analytics-v1", "review_status": "automatic_only_pending_human_review",
+        "tool_version": "commerce-v1+analytics-v1", "validation_method": "automated",
         "request_id": "R" + f"{identity.getrandbits(48):012X}", "state": state,
         "tools": deepcopy(SEEN_TOOLS), "max_actions": 4,
     }, (oid, pid, other, category, city, other_city)
@@ -423,7 +423,7 @@ def validate_remediation_dataset(splits):
         from .recovery import validate_recovery_tasks
         recovery_result = validate_recovery_tasks(splits["recovery_test"])
     return {
-        "version": DATA_VERSION, "seed": SEED, "review_status": "automatic_only_pending_human_review",
+        "version": DATA_VERSION, "seed": SEED, "validation_method": "automated",
         "split_counts": {s: len(ts) for s, ts in splits.items()},
         "group_counts": {s: len({t['group'] for t in ts}) for s, ts in splits.items()},
         "category_counts": {s: dict(sorted(Counter(t.get('category', 'recovery') for t in ts).items())) for s, ts in splits.items()},
@@ -433,7 +433,7 @@ def validate_remediation_dataset(splits):
         "separation_checks": ["globally unique task IDs", "exact and entity/number-normalized historical request exclusion",
                               "declared group and operation-skeleton isolation across current splits"],
         "heldout_tool_scope": "Analytic schemas absent from R3 training/development; exposed in prior R2 evaluation and not claimed unseen to pretraining.",
-        "limitations": ["Generated simulation and references await actual human review.",
+        "limitations": ["Tasks and references are generated from simulated state.",
                         "Declared skeleton and lexical screens are finite checks, not proof of broad semantic independence.",
                         "Nested/wrapped records assess output-contract transfer over known fields, not new business semantics.",
                         "The three-call workflow uses order-derived product_id for both later calls; it enforces an observed sequence, not three successive parameter dependencies.",
@@ -445,27 +445,8 @@ def validate_remediation_dataset(splits):
 
 
 def build_remediation_dataset(root, manifest_path):
-    root, manifest_path = Path(root).expanduser(), Path(manifest_path)
     splits = generate_remediation_dataset()
     result = validate_remediation_dataset(splits)
     result["generator_sha256"] = sha256(__file__)
     result["recovery_generator_sha256"] = sha256(Path(__file__).with_name("recovery.py"))
-    result["files"] = {}
-    encoded = {}
-    for split, rows in splits.items():
-        path = root / "data" / DATA_VERSION / (split + ".jsonl")
-        encoded[split] = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
-        if path.exists() and path.read_bytes() != encoded[split].encode():
-            raise ValueError(f"Refusing to replace frozen dataset: {path}")
-        result["files"][split] = {"path": str(path), "sha256": hashlib.sha256(encoded[split].encode()).hexdigest()}
-    text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-    if manifest_path.exists() and manifest_path.read_bytes() != text.encode():
-        raise ValueError(f"Refusing to replace frozen manifest: {manifest_path}")
-    for split, item in result["files"].items():
-        path = Path(item["path"])
-        if not path.exists():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(encoded[split])
-    if not manifest_path.exists():
-        write_json(manifest_path, result)
-    return result
+    return freeze_dataset(root, manifest_path, splits, result)

@@ -6,13 +6,12 @@ it does not establish semantic independence or introduce unseen tool schemas.
 """
 from copy import deepcopy
 from datetime import date, timedelta
-from pathlib import Path
-import json
 import random
 
 from .data import generate as generate_original, reference_actions, state_for
 from .evaluation import evaluate, summarize
-from .io import read_jsonl, sha256, write_json, write_jsonl
+from .frozen_data import freeze_dataset
+from .io import sha256
 from .sandbox import SEEN_TOOLS, TASK_CLOCK, VERSION
 
 DATA_VERSION = "fresh-holdout-v1"
@@ -62,7 +61,7 @@ def _task(split, group, i, serial, family, identity_rng):
     task = {
         "id": f"holdout-{split}-{group}-{i:03}", "group": group,
         "split": split, "family": family, "version": DATA_VERSION,
-        "tool_version": VERSION, "review_status": "automatic_only_pending_human_review",
+        "tool_version": VERSION, "validation_method": "automated",
         "state": state, "tools": deepcopy(SEEN_TOOLS), "max_actions": 4,
     }
     return task, (oid, pid, category, city)
@@ -179,7 +178,7 @@ def generate_holdout():
 
 
 def validate_holdout(splits):
-    """Check exact overlap and complete reference execution, not human validity."""
+    """Check exact overlap and complete reference execution."""
     original = [t for rows in generate_original().values() for t in rows]
     old_ids, old_groups, old_users = ({t[key] for t in original} for key in ["id", "group", "user"])
     ids, groups, users, checked = set(), {}, set(), []
@@ -195,7 +194,7 @@ def validate_holdout(splits):
             assert result["success"], (task["id"], result)
             checked.append(result)
     return {
-        "version": DATA_VERSION, "seed": SEED, "review_status": "automatic_only_pending_human_review",
+        "version": DATA_VERSION, "seed": SEED, "validation_method": "automated",
         "split_counts": {s: len(rows) for s, rows in splits.items()},
         "group_counts": {s: len({t['group'] for t in rows}) for s, rows in splits.items()},
         "reference_validation": summarize(checked),
@@ -205,29 +204,13 @@ def validate_holdout(splits):
         "usage": {"dev": "protocol development and smoke checks", "test": "freeze before predeclared protocol comparison"},
         "limitations": ["Same deterministic commerce domain and existing tool schemas; not unseen-tool evaluation.",
                         "Group separation and exact non-overlap do not establish broad semantic independence.",
-                        "Synthetic reference validation is automated and does not replace pending human review.",
+                        "Synthetic reference trajectories are checked by execution.",
                         "If these tests inform later changes, create new independent tasks for those changes."],
     }
 
 
 def build_holdout(root, manifest_path):
-    root = Path(root).expanduser()
     splits = generate_holdout()
     result = validate_holdout(splits)
     result["generator_sha256"] = sha256(__file__)
-    result["files"] = {}
-    # Check all existing data before writing any files to avoid partial replacement.
-    for split, rows in splits.items():
-        path = root / "data" / DATA_VERSION / (split + ".jsonl")
-        if path.exists() and read_jsonl(path) != rows:
-            raise ValueError(f"Refusing to replace existing frozen dataset: {path}")
-    for split, rows in splits.items():
-        path = root / "data" / DATA_VERSION / (split + ".jsonl")
-        if not path.exists():
-            write_jsonl(path, rows)
-        result["files"][split] = {"path": str(path), "sha256": sha256(path)}
-    manifest_path = Path(manifest_path)
-    if manifest_path.exists() and json.loads(manifest_path.read_text()) != result:
-        raise ValueError(f"Refusing to replace existing frozen manifest: {manifest_path}")
-    write_json(manifest_path, result)
-    return result
+    return freeze_dataset(root, manifest_path, splits, result)

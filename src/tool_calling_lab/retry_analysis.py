@@ -308,7 +308,7 @@ def retry_comparison(rows, spec_path=SPEC_PATH):
                     "clean_assignment_success": "Successes / all clean-assigned tasks; combined clean/fault success is not a recovery rate.",
                     "paired_fault_minus_clean": "Within-model paired fault minus clean success; descriptive, not the between-training-arm primary comparison."}},
             "limitations": [
-                "Synthetic automatic data remain pending actual human review.",
+                "Results cover deterministic synthetic tasks.",
                 "Fixed selection seed and three training seeds do not establish cross-selection robustness.",
                 "Whole-task random selection uses a deterministic token-only single-task completion when needed to meet the original tolerance; final subsets are not purely uniform random.",
                 "Equal input tokens do not match selected pair exposure, supervised tokens, steps or compute.",

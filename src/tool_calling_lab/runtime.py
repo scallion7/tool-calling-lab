@@ -48,7 +48,8 @@ def execution_source_hashes():
     names = ("worker.py", "protocol.py", "evaluation.py", "sandbox.py", "unseen_tools.py",
              "expanded_tools.py", "selection.py", "data.py", "remediation_selection.py", "recovery.py",
              "retry_selection.py", "retry_campaign.py", "prompt_campaign.py", "campaign_runner.py",
-             "runtime.py", "external.py", "external_worker.py", "demo.py")
+             "runtime.py", "external.py", "external_worker.py", "demo.py",
+             "training_checkpoint.py", "reliability_campaign.py")
     return {name: sha256(directory / name) for name in names if (directory / name).exists()}
 
 
@@ -106,7 +107,29 @@ def supervise(args):
             adapter = Path(args.adapter).expanduser()
             adapter_hashes = {name: sha256(adapter / name)
                               for name in ("adapter_config.json", "adapter_model.safetensors")}
-        run_dir.mkdir(parents=True, mode=0o700)
+        checkpoint_args = {}
+        for key in ("checkpoint_every","stop_after_steps"):
+            value = getattr(args,key,None)
+            if value is not None:
+                if type(value) is not int or value < 1 or args.kind != "train":
+                    raise ValueError("Checkpoint options require training and positive step counts")
+                checkpoint_args[key] = value
+        parent_id = getattr(args,"resume_from",None)
+        if parent_id:
+            if args.kind != "train" or not re.fullmatch(r"[A-Za-z0-9_-]+",parent_id):
+                raise ValueError("Resume requires a previous training run ID")
+            parent = root / "runs" / parent_id
+            source = json.loads((parent/"run.json").read_text())
+            if source["run_id"] != parent_id or source["kind"] != "train" or source["status"] not in {"paused","interrupted","timeout","failed"}:
+                raise ValueError("Resume requires an unfinished training attempt")
+            checkpoint = parent/"checkpoint.pt"
+            digest = sha256(checkpoint)
+            recorded_digest = source.get("output_sha256", {}).get("checkpoint.pt")
+            if (source["status"] == "paused" or recorded_digest is not None) and digest != recorded_digest:
+                raise ValueError("Parent checkpoint differs from the original attempt")
+            if source.get("checkpoint_every") and "checkpoint_every" not in checkpoint_args:
+                checkpoint_args["checkpoint_every"] = source["checkpoint_every"]
+            checkpoint_args["resume_from"] = {"run_id": parent_id, "path": str(checkpoint), "sha256": digest}
         record = {"run_id": args.run_id, "kind": args.kind, "status": "running", "reserved_hours": limit,
                   "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                   "config": str(Path(args.config).resolve()), "config_sha256": sha256(args.config),
@@ -120,6 +143,7 @@ def supervise(args):
                   "artifact_root": str(root), "run_dir": str(run_dir), "gpu_uuid": budget["gpu_uuid"],
                   "limit_tasks": args.limit_tasks, "protocol": args.protocol, "started_unix": time.time()}
         record.update(profile)
+        record.update(checkpoint_args)
         record["selection_seed"] = (args.selection_seed if args.selection_seed is not None
                                     else json.loads(Path(args.config).read_text())["seed"])
         if campaign:
@@ -127,6 +151,11 @@ def supervise(args):
                                   "sha256": sha256(campaign_path)}
         if adapter_hashes:
             record["adapter_sha256"] = adapter_hashes
+        if parent_id:
+            from .training_checkpoint import IDENTITY_KEYS
+            if any(record.get(key) != source.get(key) for key in IDENTITY_KEYS):
+                raise ValueError("Resume inputs differ from the parent training run")
+        run_dir.mkdir(parents=True, mode=0o700)
         entry = {"run_id": args.run_id, "record": str(run_dir/"run.json"),
                  "status": "running", "reserved_hours": limit}
         entries.append(entry)
@@ -143,6 +172,8 @@ def supervise(args):
                 print(f"run={args.run_id} pid={child.pid} limit_hours={limit} log={run_dir / 'stdout.log'}", flush=True)
                 code = child.wait(timeout=remaining_run_seconds(record["started_unix"], limit, time.time()))
             record["status"] = "completed" if code == 0 else "failed"
+            if code == 75 and record.get("stop_after_steps") and (run_dir/"checkpoint.pt").is_file():
+                record["status"] = "paused"
             record["exit_code"] = code
         except BaseException as exc:
             if child is not None and child.poll() is None:
@@ -152,9 +183,11 @@ def supervise(args):
             record["exception"] = type(exc).__name__
             raise
         finally:
-            if record["status"] == "completed":
+            if record["status"] in {"completed", "paused"}:
                 record["output_sha256"] = {str(p.relative_to(run_dir)): sha256(p)
                                             for p in sorted(run_dir.rglob("*")) if p.is_file() and p.name != "run.json"}
+            elif (run_dir / "checkpoint.pt").is_file():
+                record["output_sha256"] = {"checkpoint.pt": sha256(run_dir / "checkpoint.pt")}
             record["ended_unix"] = time.time()
             record["gpu_hours"] = (record["ended_unix"]-record["started_unix"])/3600
             entry.update(status=record["status"], gpu_hours=record["gpu_hours"])

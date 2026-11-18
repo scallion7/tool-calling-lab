@@ -1,0 +1,49 @@
+{
+  "version": "reliability-suite-v1",
+  "seed": 610261,
+  "validation_method": "automated",
+  "split_counts": {
+    "test": 48,
+    "recovery_test": 64
+  },
+  "groups": {
+    "test": [
+      "priority_pick",
+      "third_item_discount",
+      "overnight_overlap",
+      "policy_packaging",
+      "shipment_manifest",
+      "order_pick_ticket"
+    ],
+    "recovery_test": [
+      "stock_repack",
+      "order_reward_steps",
+      "night_departures",
+      "policy_extension"
+    ]
+  },
+  "reference_successes": 112,
+  "negative_controls_rejected": 592,
+  "fault_pairs": 32,
+  "historical_tasks_checked": 1992,
+  "historical_manifests_sha256": {
+    "synthetic": "5020711a90125a660962d5b2d02a1b508b659b57a57ef286881e8d772325e9bb",
+    "holdout": "97a4159aa432b46188775d6f21127281d729d70f7fb1d76cff629a38371cf04a",
+    "research": "98a971e1d5533bc645c4856bf1c27f508a959faa0f30f4fe2f3334a4866a212a",
+    "remediation": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
+    "retry": "2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
+    "prompt": "b3c7878bbb6e1f7f19a01dd142bcf8cefc1dd8fb587c28bc1fb871dcbaa21c99"
+  },
+  "scope": "Held-out compositions on known read-only tools. Within-split clean/fault pairs share business content.",
+  "generator_sha256": "d2c4b36dac21fbb0ce077150286e7497b3418f070294d625684582363c425020",
+  "files": {
+    "test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/test.jsonl",
+      "sha256": "a5c652bfd4e5d85b519d0fbab373d8af921c811afb11a3bf0ab9c06f26ce352d"
+    },
+    "recovery_test": {
+      "path": "/home/mxc/artifacts/tool-calling-lab/data/reliability-suite-v1/recovery_test.jsonl",
+      "sha256": "0a700711acf2069463b0ee05f8bdf13da5e80082ab3c387d9a1837de2a6e910a"
+    }
+  }
+}

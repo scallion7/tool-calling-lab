@@ -15,7 +15,8 @@ import random
 
 from .data import reference_actions
 from .evaluation import equal, evaluate, summarize
-from .io import read_jsonl, sha256, write_json
+from .frozen_data import encode_split, freeze_dataset
+from .io import sha256
 from .retry_data import _historical_tasks as _pre_retry_history, generate_retry_dataset, normalized_request
 from .sandbox import SEEN_TOOLS, TASK_CLOCK
 
@@ -75,7 +76,7 @@ def _base(split, family, index, identity):
     return {"id": f"prompt-{split}-{family}-{index:03}", "group": "prompt:" + family,
             "family": family, "split": split, "version": DATA_VERSION,
             "tool_version": "commerce-v1+controlled-fault-v1", "request_id": request,
-            "review_status": "automatic_only_pending_human_review", "state": state,
+            "validation_method": "automated", "state": state,
             "tools": deepcopy(SEEN_TOOLS), "max_actions": 4,
             "oracle_parameters": {"order_id": oid, "product_id": pid, "other_product_id": other,
                                   "category": category, "city": city}}
@@ -278,15 +279,12 @@ def _historical_tasks(manifest_root=None):
     if set(manifest["files"]) != set(dataset):
         raise ValueError("Historical retry split coverage differs")
     for split, item in manifest["files"].items():
-        encoded = "".join(json.dumps(task, ensure_ascii=False)+"\n" for task in dataset[split])
-        if hashlib.sha256(encoded.encode()).hexdigest() != item["sha256"]:
+        encoded = encode_split(dataset[split], manifest)
+        if hashlib.sha256(encoded).hexdigest() != item["sha256"]:
             raise ValueError("Historical retry generator differs from frozen dataset")
-        if Path(item["path"]).exists():
-            if sha256(item["path"]) != item["sha256"]:
-                raise ValueError("Historical retry frozen dataset checksum mismatch")
-            tasks.extend(read_jsonl(item["path"]))
-        else:
-            tasks.extend(dataset[split])
+        if Path(item["path"]).exists() and sha256(item["path"]) != item["sha256"]:
+            raise ValueError("Historical retry frozen dataset checksum mismatch")
+        tasks.extend(dataset[split])
     return tasks
 
 
@@ -396,7 +394,7 @@ def validate_prompt_dataset(splits):
         raise ValueError("Constant answer target")
     if fault_tools["recovery_test"] != set(SEEN_TOOLS):
         raise ValueError("Recovery fault tools do not cover all known schemas")
-    return {"version": DATA_VERSION, "seed": SEED, "review_status": "automatic_only_pending_human_review",
+    return {"version": DATA_VERSION, "seed": SEED, "validation_method": "automated",
             "split_counts": {s:len(ts) for s,ts in splits.items()},
             "group_counts": {s:len(GROUPS[s]) for s in splits},
             "category_counts": {s:dict(sorted(Counter(t["category"] for t in ts).items())) for s,ts in splits.items()},
@@ -408,33 +406,15 @@ def validate_prompt_dataset(splits):
             "separation_checks": ["unique task identifiers", "historical exact and entity/number-normalized request exclusion",
                                   "declared operation skeleton and group exclusion across splits/history",
                                   "exact duplication only inside one same-split clean/fault pair"],
-            "limitations": ["Synthetic evaluation-only tasks; no human approval is implied.",
+            "limitations": ["Synthetic evaluation-only tasks.",
                             "Finite lexical and declared-skeleton screening is not proof of broad semantic independence.",
                             "Known schemas and arithmetic/output atoms recur; dev order_policy_remaining reuses the historical delivered-order remaining-days formula.",
                             "Every fault is one transient read error with an explicit same-arguments retry hint.",
                             "Recovery test covers all six known tools; no unseen-tool or novel-fault-location claim."]}
 
 
-def build_prompt_data(root, manifest_path="data/manifests/prompt.json"):
-    root, manifest_path = Path(root).expanduser(), Path(manifest_path)
+def build_prompt_data(root, manifest_path):
     splits = generate_prompt_dataset()
-    report = validate_prompt_dataset(splits)
-    report["generator_sha256"] = sha256(__file__)
-    encoded = {s:"".join(json.dumps(t,ensure_ascii=False)+"\n" for t in rows) for s,rows in splits.items()}
-    report["files"] = {}
-    for split, text in encoded.items():
-        path = root / "data" / DATA_VERSION / (split+".jsonl")
-        if path.exists() and path.read_bytes() != text.encode():
-            raise ValueError(f"Refusing to replace frozen dataset: {path}")
-        report["files"][split] = {"path":str(path),"sha256":hashlib.sha256(text.encode()).hexdigest()}
-    manifest_text = json.dumps(report,ensure_ascii=False,indent=2)+"\n"
-    if manifest_path.exists() and manifest_path.read_bytes() != manifest_text.encode():
-        raise ValueError(f"Refusing to replace frozen manifest: {manifest_path}")
-    for split, item in report["files"].items():
-        path = Path(item["path"])
-        if not path.exists():
-            path.parent.mkdir(parents=True,exist_ok=True)
-            path.write_text(encoded[split])
-    if not manifest_path.exists():
-        write_json(manifest_path,report)
-    return report
+    result = validate_prompt_dataset(splits)
+    result["generator_sha256"] = sha256(__file__)
+    return freeze_dataset(root, manifest_path, splits, result)

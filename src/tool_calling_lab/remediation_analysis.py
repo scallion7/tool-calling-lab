@@ -325,4 +325,4 @@ def remediation_comparison(rows, spec_path=SPEC_PATH):
                 "Task-cluster intervals are conditional on fitted models and selected subsets; no multiple-testing claim.",
                 "Only test is primary; dev, unseen_test and controlled recovery are secondary descriptive checks.",
                 "Controlled recovery tests a single hinted transient retry and paired clean controls, not general fault recovery.",
-                "Automatic simulation, pending human review and JSON terminal contracts limit external validity."]}
+                "Synthetic tasks and JSON terminal contracts limit external validity."]}

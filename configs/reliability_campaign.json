@@ -1,0 +1,35 @@
+{
+  "campaign": "reliability-mixture-v1",
+  "model_config": "configs/model.json",
+  "normal_training_manifest": "data/manifests/remediation.json",
+  "fault_training_manifest": "data/manifests/retry.json",
+  "evaluation_manifest": "data/manifests/reliability.json",
+  "historical_commit": "a0ae8621e202b745a239e4d9eb4d33ebfe51dcfb",
+  "frozen_inputs": {
+    "configs/model.json": "767a7ac13d9da3263a50765d0aca81582195d74630cb9d9dd060dd79f03d7cbe",
+    "data/manifests/remediation.json": "84040f8927de0bb98751a561306377c426f7e37d54425d5dc81413391a4832da",
+    "data/manifests/retry.json": "2ef32651299d0af72a30d4669021a38d0193607ee3f466511b397bd5076a3e23",
+    "data/manifests/reliability.json": "905597dfe7ef0f19b4182298033dd6db68a1a6b664e9117c578d46689f8524be"
+  },
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection_seed": 42,
+  "source_tokens": {
+    "normal": 100000,
+    "fault": 50000,
+    "additional": 50000
+  },
+  "guardrail_max_drop": 0.05,
+  "primary": "mix_focused minus mix_random on all normal test tasks; lower paired-cluster 95% bound > 0",
+  "guardrails": "normal vs R3 random; all assigned fault vs R4 retry",
+  "max_additional_gpu_hours": 3,
+  "max_hours_per_run": 0.25,
+  "budget_baseline": {
+    "run_count": 250,
+    "gpu_hours": 4.5238348725107,
+    "ledger_prefix_sha256": "2ee2d72de956a4f26859d303ab4fd937203d6085def8c48dfd35bd0ba123c3bf"
+  }
+}

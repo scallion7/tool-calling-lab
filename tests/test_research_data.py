@@ -57,20 +57,14 @@ def test_quality_checks_reject_constant_target_even_if_reference_execution_passe
         validate_research_dataset(splits)
 
 
-def test_freeze_checks_and_review_queue_preserve_human_annotations(tmp_path):
+def test_freeze_checks_without_review_queue(tmp_path):
     manifest_path = tmp_path / "data/manifests/research.json"
     manifest = build_research_dataset(tmp_path / "artifacts", manifest_path)
-    queue_path = tmp_path / "data/review_queue.json"
-    queue = json.loads(queue_path.read_text())
-    assert len(queue["tasks"]) == 40
-    assert queue["review_status"] == "pending_human_review"
-    assert all(t["review_status"] == "pending" for t in queue["tasks"])
-    assert all("user" not in t and "state" not in t and "goal" not in t for t in queue["tasks"])
-    task_id = queue["tasks"][0]["task_id"]
-    assert review_task(manifest_path, task_id)["id"] == task_id
-    queue["tasks"][0].update(review_status="needs_revision", reviewer="test-reviewer", notes="fixture annotation")
-    queue_path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n")
-    before = {str(p): sha256(p) for p in [manifest_path, queue_path, *[Path(x["path"]) for x in manifest["files"].values()]]}
+    assert manifest["validation_method"] == "automated"
+    assert not (tmp_path / "data/review_queue.json").exists()
+    task_id = generate_research_dataset()["test"][0]["id"]
+    assert review_task(manifest_path, task_id)["validation_method"] == "automated"
+    before = {str(p): sha256(p) for p in [manifest_path, *[Path(x["path"]) for x in manifest["files"].values()]]}
     assert build_research_dataset(tmp_path / "artifacts", manifest_path) == manifest
     assert before == {p: sha256(p) for p in before}
     path = Path(manifest["files"]["test"]["path"])
@@ -92,15 +86,13 @@ def test_manifest_and_review_lookup_fail_closed(tmp_path):
         build_research_dataset(tmp_path / "artifacts", manifest_path)
 
 
-def test_conflicting_review_queue_does_not_create_partial_frozen_data(tmp_path):
+def test_unrelated_legacy_queue_is_ignored(tmp_path):
     manifest_path = tmp_path / "data/manifests/research.json"
-    queue_path = tmp_path / "data/review_queue.json"
-    queue_path.parent.mkdir(parents=True)
-    queue_path.write_text(json.dumps({"dataset_manifest": "elsewhere", "dataset_manifest_sha256": "bad", "tasks": []}))
-    with pytest.raises(ValueError, match="different frozen tasks"):
-        build_research_dataset(tmp_path / "artifacts", manifest_path)
-    assert not manifest_path.exists()
-    assert not (tmp_path / "artifacts").exists()
+    queue = tmp_path / "data/review_queue.json"
+    queue.parent.mkdir(parents=True)
+    queue.write_text("unrelated file")
+    build_research_dataset(tmp_path / "artifacts", manifest_path)
+    assert queue.read_text() == "unrelated file"
 
 
 def test_reformatted_frozen_data_is_not_silently_accepted(tmp_path):
@@ -110,3 +102,25 @@ def test_reformatted_frozen_data_is_not_silently_accepted(tmp_path):
     path.write_text(path.read_text() + "\n")
     with pytest.raises(ValueError, match="frozen dataset"):
         build_research_dataset(tmp_path / "artifacts", manifest_path)
+
+
+def test_archived_manifest_reproduces_original_bytes_without_a_queue(tmp_path):
+    manifest_path = tmp_path / "manifests/research.json"
+    archived = json.loads(Path("data/manifests/research.json").read_text())
+    for split, item in archived["files"].items():
+        item["path"] = str(tmp_path / "data" / archived["version"] / (split + ".jsonl"))
+    manifest_path.parent.mkdir()
+    frozen_bytes = (json.dumps(archived, ensure_ascii=False, indent=2) + "\n").encode()
+    manifest_path.write_bytes(frozen_bytes)
+    result = build_research_dataset(tmp_path, manifest_path)
+    assert result == archived
+    assert manifest_path.read_bytes() == frozen_bytes
+    assert all(sha256(item["path"]) == item["sha256"] for item in result["files"].values())
+    assert not (tmp_path / "review_queue.json").exists()
+
+    Path(result["files"]["dev"]["path"]).unlink()
+    archived["seed"] += 1
+    manifest_path.write_text(json.dumps(archived, ensure_ascii=False, indent=2) + "\n")
+    with pytest.raises(ValueError, match="frozen manifest"):
+        build_research_dataset(tmp_path, manifest_path)
+    assert not Path(result["files"]["dev"]["path"]).exists()

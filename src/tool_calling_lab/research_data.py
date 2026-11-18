@@ -1,12 +1,11 @@
 """Fresh decision/composition tasks and truly held-out analytic tool schemas.
 
 Reference answers are built from independent state arithmetic, never by calling
-the tools under test. Automatic checks and review queues are not human review.
+the tools under test. Frozen splits are checked against executable references.
 """
 from collections import defaultdict
 from copy import deepcopy
 from datetime import date, timedelta
-import hashlib
 import json
 from pathlib import Path
 import random
@@ -15,7 +14,9 @@ from .data import generate as generate_original, reference_actions
 from .evaluation import evaluate, summarize
 from .expanded_tools import EXPANDED_TOOLS
 from .holdout import generate_holdout
-from .io import read_jsonl, sha256, write_json
+from .frozen_data import freeze_dataset
+from .io import sha256
+from .review import inspect_task as review_task  # Historical read-only lookup name.
 from .sandbox import SEEN_TOOLS, TASK_CLOCK
 
 DATA_VERSION = "research-suite-v1"
@@ -29,10 +30,6 @@ SEEN_GROUPS = {
 }
 UNSEEN_GROUPS = ["filter:inventory_ids", "filter:inventory_count", "aggregate:delivered_count",
                  "aggregate:all_total", "convert:length_cm_to_m", "convert:mass_kg_to_g"]
-
-
-def _fingerprint(task):
-    return hashlib.sha256(json.dumps(task, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def _base(split, group, i, rng, identities):
@@ -65,7 +62,7 @@ def _base(split, group, i, rng, identities):
     return {"id": f"research-{split}-{group}-{i:03}", "group": group, "family": group.split(":", 1)[1],
             "request_id": "R" + format(identities.getrandbits(48), "012X"),
             "split": split, "version": DATA_VERSION, "tool_version": "commerce-v1+analytics-v1",
-            "review_status": "automatic_only_pending_human_review", "state": state,
+            "validation_method": "automated", "state": state,
             "tools": deepcopy(SEEN_TOOLS), "max_actions": 4}, (oid, pid, other_pid, category, city)
 
 
@@ -289,7 +286,7 @@ def validate_research_dataset(splits):
             for stock in task["state"].get("stock", {}).values():
                 assert 0 <= stock["reserved"] <= stock["quantity"]
     assert all(len(values) >= 2 for values in variable_values.values()), "constant target field in task group"
-    return {"version": DATA_VERSION, "seed": SEED, "review_status": "automatic_only_pending_human_review",
+    return {"version": DATA_VERSION, "seed": SEED, "validation_method": "automated",
             "split_counts": {split: len(tasks) for split, tasks in splits.items()},
             "group_counts": {split: len({t['group'] for t in tasks}) for split, tasks in splits.items()},
             "reference_validation": summarize(results),
@@ -298,75 +295,15 @@ def validate_research_dataset(splits):
             "prior_datasets": ["synthetic-v1", "fresh-holdout-v1"],
             "prior_tests_status": "exposed_for_development",
             "separation_checks": ["task ids", "exact user requests", "task groups", "new tool schema and state tables"],
-            "limitations": ["Automatic synthetic tasks pending independent human review.",
+            "limitations": ["Tasks are deterministic simulations.",
                             "Group and exact-request isolation do not prove broad semantic independence.",
                             "Small, deterministic read-only tool families; no real-world or official benchmark claim.",
                             "The original training pool is unchanged and does not contain the new analytic tools."]}
 
 
 def build_research_dataset(root, manifest_path):
-    root, manifest_path = Path(root).expanduser(), Path(manifest_path)
     splits = generate_research_dataset()
     result = validate_research_dataset(splits)
     result["generator_sha256"] = sha256(__file__)
-    if manifest_path.exists():
-        # Keep the provenance of the originally frozen bytes. All other
-        # metadata and regenerated data still have to match byte for byte.
-        result["generator_sha256"] = json.loads(manifest_path.read_text())["generator_sha256"]
     result["tool_implementation_sha256"] = sha256(Path(__file__).with_name("expanded_tools.py"))
-    result["files"] = {}
-    encoded = {}
-    for split, rows in splits.items():
-        path = root / "data" / DATA_VERSION / (split + ".jsonl")
-        # Compute the future exact bytes before writing any canonical artifact.
-        encoded[split] = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
-        if path.exists() and path.read_bytes() != encoded[split].encode():
-            raise ValueError(f"Refusing to replace frozen dataset: {path}")
-        result["files"][split] = {"path": str(path), "sha256": hashlib.sha256(encoded[split].encode()).hexdigest()}
-    manifest_text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-    if manifest_path.exists() and manifest_path.read_bytes() != manifest_text.encode():
-        raise ValueError(f"Refusing to replace frozen manifest: {manifest_path}")
-    queue_path = manifest_path.parent.parent / "review_queue.json"
-    queue = {"dataset_manifest": str(manifest_path.resolve()), "dataset_manifest_sha256": hashlib.sha256(manifest_text.encode()).hexdigest(),
-             "review_status": "pending_human_review", "sampling": "first two task ids per group, sorted deterministically",
-             "checklist": ["User request is unambiguous", "State is coherent", "Reference answer follows the stated rule",
-                           "Tool schema and execution match the intended operation", "Answer diversity is meaningful"], "tasks": []}
-    for split, rows in splits.items():
-        groups = sorted({t["group"] for t in rows})
-        for group in groups:
-            for task in sorted((t for t in rows if t["group"] == group), key=lambda t: t["id"])[:2]:
-                queue["tasks"].append({"task_id": task["id"], "split": split, "group": group,
-                                       "task_sha256": _fingerprint(task), "review_status": "pending",
-                                       "reviewer": None, "notes": ""})
-    if queue_path.exists():
-        existing = json.loads(queue_path.read_text())
-        def immutable(q):
-            rows = [t for t in q["tasks"]
-                    if Path(t.get("dataset_manifest", q["dataset_manifest"])).resolve() == manifest_path.resolve()]
-            return (q["dataset_manifest"], q["dataset_manifest_sha256"],
-                    [(t["task_id"], t["split"], t["group"], t["task_sha256"]) for t in rows])
-        if immutable(existing) != immutable(queue):
-            raise ValueError(f"Review queue belongs to different frozen tasks: {queue_path}")
-    for split, item in result["files"].items():
-        path = Path(item["path"])
-        if not path.exists():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(encoded[split])
-    if not manifest_path.exists():
-        write_json(manifest_path, result)
-    if not queue_path.exists():
-        write_json(queue_path, queue)
-    return result
-
-
-def review_task(manifest, task_id):
-    """Resolve a review-queue reference; never mark automatic inspection human."""
-    manifest = json.loads(Path(manifest).read_text()) if not isinstance(manifest, dict) else manifest
-    found = []
-    for split, item in manifest["files"].items():
-        if sha256(item["path"]) != item["sha256"]:
-            raise ValueError("Frozen dataset checksum mismatch")
-        found.extend(t for t in read_jsonl(item["path"]) if t["id"] == task_id)
-    if len(found) != 1:
-        raise ValueError(f"Expected one task, found {len(found)} for {task_id}")
-    return found[0]
+    return freeze_dataset(root, manifest_path, splits, result)

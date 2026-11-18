@@ -12,9 +12,9 @@ jobs:
   cpu:
     runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
-    env:
-      UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/tool-lab-ci-env
     steps:
+      - name: Select isolated CPU environment
+        run: echo "UV_PROJECT_ENVIRONMENT=$RUNNER_TEMP/tool-lab-ci-env" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
