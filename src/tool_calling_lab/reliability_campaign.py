@@ -12,6 +12,7 @@ from .io import sha256
 from .post_tool_diagnostics import summarize_post_tool_diagnostics
 from .protocol import training_examples
 from .remediation_analysis import _load_eval, _record, _recovery
+from .reliability_attempts import ledger_attempts, resolve_attempts
 from .retry_campaign import verify_completed
 from .retry_selection import _choose_with_completion, _training_source, _validate_pairs
 from .runtime import campaign_remaining_hours, remaining_hours
@@ -189,11 +190,11 @@ def check_inputs(spec, root):
 
 def comparison(rows, spec_path=SPEC):
     spec = json.loads(Path(spec_path).read_text())
-    observed = {r["run_id"]: r for r in rows if r["run_id"].startswith("R6-")}
-    root = Path(next(iter(observed.values()))["record"]).parents[2] if observed else Path(".")
-    jobs = {j["run_id"]: j for j in plan(spec, root)}
-    if len(observed) != sum(r["run_id"].startswith("R6-") for r in rows) or observed.keys() - jobs.keys():
-        raise ValueError("Duplicate or unknown R6 run")
+    first = next((r for r in rows if r["run_id"].startswith("R6-")), None)
+    root = Path(first["record"]).parents[2] if first else Path(".")
+    resolved, superseded = resolve_attempts(plan(spec, root), rows, root)
+    jobs = {j["run_id"]: j for j in resolved}
+    observed = {r["run_id"]: r for r in rows if r["run_id"] in jobs}
     if observed:
         check_inputs(spec, root)
     scores, systems, training = {}, [], []
@@ -286,6 +287,7 @@ def comparison(rows, spec_path=SPEC):
         systems=systems,
         assessment="incomplete",
         comparisons={},
+        superseded_training_attempts=sorted(superseded),
     )
     if complete:
         result["comparisons"], result["assessment"] = assess(scores, spec["guardrail_max_drop"])
@@ -320,6 +322,8 @@ def main():
     check_inputs(spec, root)
     jobs = plan(spec, root)
     ledger = json.loads((root / "resource_usage.json").read_text())
+    recent = ledger[spec["budget_baseline"]["run_count"]:]
+    jobs, _ = resolve_attempts(jobs, ledger_attempts(recent), root)
     if args.dry_run:
         print(
             json.dumps(

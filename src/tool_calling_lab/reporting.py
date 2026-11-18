@@ -28,6 +28,8 @@ def collect(root, report_path="reports/experiments.json", manifest_path="artifac
                "protocol": record.get("protocol", "legacy"),
                "selection_seed": record.get("selection_seed", 42),
                "record": str(record_path)}
+        if record.get("resume_from"):
+            row["resumed_from"] = record["resume_from"]["run_id"]
         if "prompt_profile" in record:
             row["prompt_profile"] = record["prompt_profile"]
         metrics_path = run_dir/"metrics.json"

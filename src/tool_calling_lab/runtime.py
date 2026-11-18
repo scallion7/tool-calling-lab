@@ -49,7 +49,7 @@ def execution_source_hashes():
              "expanded_tools.py", "selection.py", "data.py", "remediation_selection.py", "recovery.py",
              "retry_selection.py", "retry_campaign.py", "prompt_campaign.py", "campaign_runner.py",
              "runtime.py", "external.py", "external_worker.py", "demo.py",
-             "training_checkpoint.py", "reliability_campaign.py")
+             "training_checkpoint.py", "reliability_campaign.py", "reliability_attempts.py")
     return {name: sha256(directory / name) for name in names if (directory / name).exists()}
 
 
