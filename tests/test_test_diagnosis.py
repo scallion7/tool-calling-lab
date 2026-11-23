@@ -133,3 +133,87 @@ def test_native_batches_preserve_assistant_call_ids(tmp_path, monkeypatch):
     task["max_actions"] = 1
     row = comparison._execute(task, meta, source)
     assert row["actions"] == ["ACTION_LIMIT"] and not row["calls"]
+
+
+def test_ordered_tools_require_successful_observation_and_replay(tmp_path, monkeypatch):
+    task = junit_tasks(REPORT)[1]
+    trace = task["reference_trace"]
+    requests = []
+
+    def chat(_, payload, protocol):
+        assert protocol == "chat_tools"
+        index = len(requests)
+        available = [item["function"]["name"] for item in payload["tools"]]
+        requests.append(available)
+        action = trace[index]
+        if index == 2:
+            assert json.loads(payload["messages"][-1]["content"])["error"] == "transient_error"
+        if action["type"] == "answer":
+            return encode_json({"role": "assistant", "content": encode_json(action)})
+        return encode_json(call_message([(str(index), action["tool"], encode_json(action["arguments"]))]))
+
+    monkeypatch.setattr(comparison, "_chat", chat)
+    config = tmp_path / "model.json"
+    write_json(config, {"endpoint": "http://localhost/chat", "model": "fixture", "protocol": "chat_tools",
+                        "tool_sequence": ["inspect_test", "read_failure_log"]})
+    tasks = tmp_path / "tasks.jsonl"
+    write_jsonl(tasks, [task])
+    report = comparison.compare("reference", str(config), tasks)
+    assert requests == [["inspect_test"], ["read_failure_log"], ["read_failure_log"], []]
+    assert report["candidate"]["pytest_diagnosis"] == {"read_success": 1, "fault_exposed": 1, "observed_retry": 1}
+    assert comparison.replay_case(report, task["id"])["candidate"]["success"]
+
+    batch = call_message([("a", "inspect_test", '{"case_id":"T001"}'),
+                          ("b", "read_failure_log", '{"log_id":"L001"}')])
+    monkeypatch.setattr(comparison, "_chat", lambda *_: encode_json(batch))
+    rejected = comparison.compare("reference", str(config), tasks)
+    case = comparison.replay_case(rejected, task["id"])["candidate"]
+    assert case["actions"] == ["TOOL_UNAVAILABLE"]
+    assert not case["controlled_recovery"]["injected"]
+    assert case["failure"] == "tool_unavailable"
+
+
+def test_ordered_tools_do_not_advance_after_lookup_error(tmp_path, monkeypatch):
+    task = junit_tasks(REPORT)[0]
+    requests = []
+    responses = [call_message([("a", "inspect_test", '{"case_id":"missing"}')]),
+                 call_message([("b", "read_failure_log", '{"log_id":"L001"}')])]
+    def chat(_, payload, _protocol):
+        requests.append([tool["function"]["name"] for tool in payload["tools"]])
+        return encode_json(responses.pop(0))
+    monkeypatch.setattr(comparison, "_chat", chat)
+    config = tmp_path / "model.json"
+    write_json(config, {"endpoint": "http://localhost/chat", "model": "fixture", "protocol": "chat_tools",
+                        "tool_sequence": ["inspect_test", "read_failure_log"]})
+    meta, source = comparison._source(str(config), {task["id"]: task})
+    row = comparison._execute(task, meta, source)
+    assert requests == [["inspect_test"], ["inspect_test"]]
+    assert row["actions"][-1] == "TOOL_UNAVAILABLE"
+    assert len(row["calls"]) == 1
+
+
+def test_structured_answer_schema_is_checked_before_scoring_and_replay(tmp_path, monkeypatch):
+    task = junit_tasks(REPORT)[0]
+    task["goal"] = {"terminal": {"type": "answer", "value": {"total": 17}}, "required_calls": []}
+    task["family"] = "structured_answer_fixture"
+    config = tmp_path / "model.json"
+    write_json(config, {"endpoint": "http://localhost/chat", "model": "fixture", "protocol": "chat_tools",
+                        "answer_field": "total", "omit_tools": ["read_failure_log"]})
+    tasks = tmp_path / "tasks.jsonl"
+    write_jsonl(tasks, [task])
+    for args, expected in (('{"total":17}', True), ('{"total":true}', False), ('{"total":"17"}', False),
+                           ('{"total":17,"extra":0}', False), ('{"total":18}', False)):
+        def chat(_, payload, _protocol):
+            specs = {tool["function"]["name"]: tool["function"]["parameters"] for tool in payload["tools"]}
+            assert set(specs) == {"inspect_test", "submit_answer"}
+            assert specs["submit_answer"]["properties"] == {"total": {"type": "integer"}}
+            return encode_json(call_message([("final", "submit_answer", args)]))
+        monkeypatch.setattr(comparison, "_chat", chat)
+        report = comparison.compare(str(config), str(config), tasks)
+        case = comparison.replay_case(report, task["id"])["candidate"]
+        assert case["success"] == expected
+        assert len(case["timeline"]) == 1 and "observation" not in case["timeline"][0]
+
+    standalone = encode_json({"role": "assistant", "content": '{"type":"answer","value":{"total":17}}'})
+    with pytest.raises(ValueError, match="submit_answer"):
+        parse_model_actions(standalone, "chat_tools", answer_field="total")

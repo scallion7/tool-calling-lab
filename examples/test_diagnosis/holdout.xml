@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="c6941f2^" errors="0" failures="1" skipped="0" tests="1">
+    <testcase classname="tests.test_sandbox" name="test_numeric_equivalence_without_boolean_coercion">
+      <failure message="AssertionError: assert False&#10; +  where False = equal({'total': 144}, {'total': 144.0})">tests/test_sandbox.py:67: in test_numeric_equivalence_without_boolean_coercion
+    assert equal({"total": 144}, {"total": 144.0})
+E   AssertionError: assert False
+E    +  where False = equal({'total': 144}, {'total': 144.0})</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="da17124^" errors="0" failures="1" skipped="0" tests="1">
+    <testcase classname="tests.test_remediation_analysis" name="test_complete_matrix_keeps_seed_and_category_denominators">
+      <failure message="AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]&#10;  &#10;  Left contains one more item: ('random_added-original', 'test')&#10;  Use -v to get more diff">tests/test_remediation_analysis.py:139: in test_complete_matrix_keeps_seed_and_category_denominators
+    assert [(c["contrast"], c["split"]) for c in result["paired_comparisons"] if c["primary"]] == [
+E   AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]
+E     
+E     Left contains one more item: ('random_added-original', 'test')
+E     Use -v to get more diff</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="2eb36e6^" errors="0" failures="1" skipped="0" tests="1">
+    <testcase classname="tests.test_test_diagnosis" name="test_all_regressions_in_report_and_viewer_including_legacy_reports">
+      <failure message="TypeError: make_server() got an unexpected keyword argument 'comparison_path'">tests/test_test_diagnosis.py:88: in test_all_regressions_in_report_and_viewer_including_legacy_reports
+    server = make_server(port=0, comparison_path=file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: make_server() got an unexpected keyword argument 'comparison_path'</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

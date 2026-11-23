@@ -18,6 +18,8 @@ from .protocol import (PROTOCOLS, apply_generation_failure, chat_template_kwargs
 from .replay import validate_raw_actions
 from .sandbox import Sandbox
 
+CHAT_OPTIONS = {"tool_sequence", "omit_tools", "answer_field"}
+
 
 def _by_id(rows, field):
     result = {}
@@ -59,8 +61,8 @@ def _source(spec, tasks):
     path = Path(spec).expanduser()
     if path.suffix == ".json":
         cfg = json.loads(path.read_text())
-        if not isinstance(cfg, dict) or set(cfg) - {"endpoint", "model", "system_suffix", "protocol"}:
-            raise ValueError("Model config accepts endpoint, model, system_suffix and protocol")
+        if not isinstance(cfg, dict) or set(cfg) - ({"endpoint", "model", "system_suffix", "protocol"} | CHAT_OPTIONS):
+            raise ValueError("Unrecognized model config fields")
         parsed = urlsplit(cfg.get("endpoint", ""))
         if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError("Supply an explicit HTTP chat completions endpoint")
@@ -69,8 +71,10 @@ def _source(spec, tasks):
         protocol = cfg.get("protocol", "legacy")
         if protocol not in ("legacy", "chat_tools"):
             raise ValueError("Endpoint protocol must be legacy or chat_tools")
+        options = {key: cfg[key] for key in sorted(CHAT_OPTIONS & cfg.keys())}
+        _validate_chat_options(options, protocol, tasks.values())
         return {"kind": "chat_endpoint", "protocol": protocol, "model": cfg["model"],
-                "config_sha256": sha256(path)}, cfg
+                "config_sha256": sha256(path), **options}, cfg
 
     archive = None
     if path.is_dir():
@@ -90,11 +94,28 @@ def _source(spec, tasks):
     return metadata, rows
 
 
-def _payload(model, messages, task, protocol):
+def _validate_chat_options(options, protocol, tasks):
+    if options and protocol != "chat_tools":
+        raise ValueError("Tool and answer controls require the chat_tools protocol")
+    if "tool_sequence" in options and "omit_tools" in options:
+        raise ValueError("Use either tool_sequence or omit_tools")
+    for key in ("tool_sequence", "omit_tools"):
+        if key in options:
+            names = options[key]
+            if (not isinstance(names, list) or not names or any(not isinstance(name, str) or not name for name in names)
+                    or len(set(names)) != len(names) or any(not set(names) <= task["tools"].keys() for task in tasks)):
+                raise ValueError(f"{key} needs distinct declared tools")
+    if "answer_field" in options:
+        name = options["answer_field"]
+        if not isinstance(name, str) or not name or any("submit_answer" in task["tools"] for task in tasks):
+            raise ValueError("answer_field needs a field name and reserves the submit_answer tool")
+
+
+def _payload(model, messages, tools, protocol):
     payload = {"model": model, "messages": messages, "temperature": 0,
                "max_tokens": 160, "stream": False}
     if protocol == "chat_tools":
-        payload.update(chat_template_kwargs(task, "native_multi"))
+        payload.update(chat_template_kwargs({"tools": tools}, "native_multi"))
     return payload
 
 
@@ -160,20 +181,46 @@ def _execute(task, meta, source):
             system += "\n可用工具：" + encode_json(list(task["tools"].values()))
         messages[0]["content"] = system
     request_info = source if kind == "chat_endpoint" else saved.get("chat_requests")
+    options = {key: request_info[key] for key in sorted(CHAT_OPTIONS) if request_info and key in request_info}
+    _validate_chat_options(options, protocol, (task,))
+    sequence = options.get("tool_sequence")
+    omitted = options.get("omit_tools", ())
+    answer_field = options.get("answer_field")
+    sequence_step = 0
+    tools_by_turn = [] if sequence or omitted else None
     request_hashes = []
     if request_info and request_info.get("system_suffix"):
         messages[0]["content"] += "\n" + request_info["system_suffix"]
+    if answer_field is not None:
+        messages[0]["content"] += f"\n最终答复必须调用 submit_answer，提交整数 {answer_field}，不输出文字或 JSON 答案。"
+        answer_tool = {"name": "submit_answer", "description": "提交最终答案并结束任务",
+                       "parameters": {"type": "object", "properties": {answer_field: {"type": "integer"}},
+                                      "required": [answer_field], "additionalProperties": False}}
     more = True
     for turn in range(task["max_actions"]):
         if kind != "chat_endpoint" and turn >= len(outputs):
             break
+        available = None
+        if sequence:
+            available = {name: task["tools"][name] for name in sequence[sequence_step:sequence_step + 1]}
+        elif omitted:
+            available = {name: spec for name, spec in task["tools"].items() if name not in omitted}
+        if tools_by_turn is not None:
+            tools_by_turn.append(list(available))
         if request_info:
-            payload = _payload(request_info["model"], messages, task, protocol)
+            tools = task["tools"] if available is None else available
+            if answer_field is not None:
+                tools = {**tools, "submit_answer": answer_tool}
+            payload = _payload(request_info["model"], messages, tools, protocol)
             request_hashes.append(hashlib.sha256(encode_json(payload).encode()).hexdigest())
             if kind == "chat_endpoint":
                 outputs.append(_chat(source, payload, protocol))
+        before_observations = len(messages)
         more = execute_model_turn(outputs[turn].strip(), protocol, actions, turns, messages, env,
-                                  turn, task["max_actions"])
+                                  turn, task["max_actions"], available_tools=available, answer_field=answer_field)
+        if sequence and any("error" not in json.loads(message["content"])
+                            for message in messages[before_observations:] if message["role"] == "tool"):
+            sequence_step += 1
         if not more:
             if turn + 1 < len(outputs):
                 raise ValueError("Recorded output continues after termination or action limit")
@@ -182,7 +229,7 @@ def _execute(task, meta, source):
     if kind == "recorded_outputs" and more and saved.get("actions", [])[-1:] != ["CONTEXT_LIMIT"]:
         raise ValueError(f"Incomplete model turns for {task['id']}: missing the next completion")
     if "actions" in saved:
-        validate_raw_actions(saved, protocol, task["max_actions"])
+        validate_raw_actions(saved, protocol, task["max_actions"], tools_by_turn=tools_by_turn, answer_field=answer_field)
         if saved["actions"][-1:] == ["CONTEXT_LIMIT"] and saved["actions"][:-1] == actions:
             actions.append("CONTEXT_LIMIT")
             turns.append(len(outputs))
@@ -190,9 +237,10 @@ def _execute(task, meta, source):
     if request_info:
         row["chat_requests"] = {"model": request_info["model"], "system_suffix": request_info.get("system_suffix", ""),
                                 "initial_system": messages[0]["content"], "turn_sha256": request_hashes}
+        row["chat_requests"].update(options)
         if "chat_requests" in saved and saved["chat_requests"] != row["chat_requests"]:
             raise ValueError("Recorded request sequence differs from replay")
-    validate_raw_actions(row, protocol, task["max_actions"])
+    validate_raw_actions(row, protocol, task["max_actions"], tools_by_turn=tools_by_turn, answer_field=answer_field)
     for key in ("actions", "action_turns", "success", "failure", "calls", "controlled_recovery"):
         if key in saved and not equal(row.get(key), saved[key]):
             raise ValueError(f"Supplied evidence disagrees with replay for {task['id']}: {key}")
@@ -203,9 +251,18 @@ def _side_summary(rows):
     stats = summarize(rows)
     recovery = stats.get("controlled_recovery", {})
     assigned = recovery.get("fault_assignment_success", {"numerator": 0, "denominator": 0})
-    return {"successes": stats["successes"], "tasks": stats["tasks"], "success_rate": stats["task_success_rate"],
+    summary = {"successes": stats["successes"], "tasks": stats["tasks"], "success_rate": stats["task_success_rate"],
             "fault_assignment_success": assigned,
             "recovery_given_exposure": recovery.get("recovery_given_exposure", {"numerator": 0, "denominator": 0})}
+    diagnosis = [row for row in rows if row["family"] == "pytest_diagnosis"]
+    if diagnosis:
+        summary["pytest_diagnosis"] = {
+            "read_success": sum(any(call["tool"] == "read_failure_log" and "error" not in call["result"]
+                                    for call in row["calls"]) for row in diagnosis),
+            "fault_exposed": sum(bool(row.get("controlled_recovery", {}).get("injected")) for row in diagnosis),
+            "observed_retry": sum(bool(row.get("controlled_recovery", {}).get("observed_retries")) for row in diagnosis),
+        }
+    return summary
 
 
 def _difference(before, after):

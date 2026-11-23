@@ -68,3 +68,17 @@ def test_numeric_equivalence_without_boolean_coercion():
     assert not equal({"eligible": True}, {"eligible": 1})
     assert not equal(144, "144")
     assert not equal(float("nan"), float("nan"))
+
+
+def test_integer_calculator_is_pure_and_requires_real_integers():
+    from tool_calling_lab.sandbox import INTEGER_CALCULATOR
+
+    tool = INTEGER_CALCULATOR["name"]
+    env = Sandbox({}, {tool: INTEGER_CALCULATOR})
+    assert env.call(tool, {"operation": "add", "left": 7, "right": -9}) == {"result": -2}
+    assert env.call(tool, {"operation": "subtract", "left": 7, "right": 9}) == {"result": -2}
+    assert env.call(tool, {"operation": "multiply", "left": 7003, "right": 991}) == {"result": 6939973}
+    assert env.call(tool, {"operation": "subtract", "left": True, "right": 9}) == {"error": "invalid_arguments"}
+    assert env.call(tool, {"operation": "divide", "left": 7, "right": 9}) == {"error": "invalid_arguments"}
+    assert env.call(tool, {"operation": "add", "left": 7, "right": 9.0}) == {"error": "invalid_arguments"}
+    assert not env.state

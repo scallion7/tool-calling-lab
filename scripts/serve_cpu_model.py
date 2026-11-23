@@ -57,7 +57,7 @@ def main():
                                             pad_token_id=tokenizer.eos_token_id)
                 raw = tokenizer.decode(output[0, ids.shape[1]:], skip_special_tokens=True)
                 message = {"role": "assistant", "content": raw}
-                if req.get("tools") and raw.lstrip().startswith("<tool_call>"):
+                if "tools" in req and raw.lstrip().startswith("<tool_call>"):
                     try:
                         actions = parse_model_actions(raw, "native_multi")
                     except (ValueError, TypeError):

@@ -1,5 +1,6 @@
 """Read-only deterministic commerce tools; every episode gets fresh state."""
 from copy import deepcopy
+from operator import add, mul, sub
 
 VERSION = "commerce-v1"
 TASK_CLOCK = "2026-11-16"
@@ -20,6 +21,24 @@ SEEN_TOOLS = {
     "get_stock": schema("get_stock", "查询商品库存数量", "product_id"),
     "get_store_hours": schema("get_store_hours", "查询城市门店营业时间", "city"),
 }
+
+INTEGER_CALCULATOR = {
+    "name": "calculate_integer",
+    "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+    "parameters": {"type": "object", "properties": {
+        "operation": {"type": "string", "enum": ["add", "subtract", "multiply"]},
+        "left": {"type": "integer"}, "right": {"type": "integer"},
+    }, "required": ["operation", "left", "right"], "additionalProperties": False},
+}
+
+
+def _calculate_integer(arguments):
+    operations = {"add": add, "subtract": sub, "multiply": mul}
+    if (not isinstance(arguments, dict) or arguments.keys() != {"operation", "left", "right"}
+            or not isinstance(arguments["operation"], str) or arguments["operation"] not in operations
+            or any(type(arguments[key]) is not int for key in ("left", "right"))):
+        return {"error": "invalid_arguments"}
+    return {"result": operations[arguments["operation"]](arguments["left"], arguments["right"])}
 
 
 class Sandbox:
@@ -63,6 +82,8 @@ class Sandbox:
     def _execute(self, name, arguments):
         if name not in self.tools:
             return {"error": "tool_not_allowed"}
+        if name == INTEGER_CALCULATOR["name"]:
+            return _calculate_integer(arguments)
         tables = self.state.get("read_only_tables", {})
         if name in tables:
             spec = self.tools[name]["parameters"]

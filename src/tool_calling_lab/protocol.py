@@ -158,7 +158,7 @@ def parse_model_action(raw, protocol="legacy"):
     return action
 
 
-def parse_model_actions(raw, protocol="legacy"):
+def parse_model_actions(raw, protocol="legacy", *, answer_field=None):
     """Parse one real model turn; only native_multi may contain several calls.
 
     Decode each JSON payload before reading its closing delimiter, so literal
@@ -178,6 +178,8 @@ def parse_model_actions(raw, protocol="legacy"):
             action = parse_action(strict_json_loads(content.strip()))
             if action["type"] == "call":
                 raise ValueError("Use a structured tool_call")
+            if answer_field is not None and action["type"] == "answer":
+                raise ValueError("Use submit_answer for the final answer")
             return [action]
         if not isinstance(calls, list):
             raise ValueError("Invalid tool_calls")
@@ -192,6 +194,11 @@ def parse_model_actions(raw, protocol="legacy"):
             ids.add(ident)
             actions.append(parse_action({"type": "call", "tool": function.get("name"),
                                          "arguments": strict_json_loads(function["arguments"])}))
+        if answer_field is not None and any(action["tool"] == "submit_answer" for action in actions):
+            value = actions[0]["arguments"]
+            if len(actions) != 1 or value.keys() != {answer_field} or type(value[answer_field]) is not int:
+                raise ValueError("submit_answer must be the only call and supply the required integer field")
+            return [{"type": "answer", "value": value}]
         return actions
     _check_protocol(protocol)
     if protocol != "native_multi":
@@ -228,14 +235,15 @@ def apply_generation_failure(result, actions):
     """Give generated-budget/context sentinels their explicit diagnostic meaning."""
     if actions and actions[-1] == "CONTEXT_LIMIT":
         result["failure"] = "context_limit"
-    elif actions and actions[-1] == "ACTION_LIMIT":
-        # The whole over-budget batch was well-formed but was not executed.
+    elif actions and actions[-1] in ("ACTION_LIMIT", "TOOL_UNAVAILABLE"):
+        failure = {"ACTION_LIMIT": "action_limit", "TOOL_UNAVAILABLE": "tool_unavailable"}[actions[-1]]
+        # Rejected batches were well-formed and did not execute.
         result["success"] = False
         result["format_valid"] = True
-        result["failure"] = "action_limit"
+        result["failure"] = failure
         result["errors"] = [error for error in result["errors"] if error != "invalid_format"]
-        if "action_limit" not in result["errors"]:
-            result["errors"].append("action_limit")
+        if failure not in result["errors"]:
+            result["errors"].append(failure)
     return result
 
 
@@ -270,7 +278,17 @@ def append_observations(messages, actions, results, protocol="legacy"):
         messages.append({"role": "tool", "name": action["tool"], "content": encode_json(result)})
 
 
-def execute_model_turn(raw, protocol, actions, action_turns, messages, env, turn, max_actions):
+def rejected_batch(batch, remaining_actions, available_tools=None):
+    if len(batch) > remaining_actions:
+        return "ACTION_LIMIT"
+    if available_tools is not None and any(
+            action["type"] == "call" and action["tool"] not in available_tools for action in batch):
+        return "TOOL_UNAVAILABLE"
+    return None
+
+
+def execute_model_turn(raw, protocol, actions, action_turns, messages, env, turn, max_actions,
+                       *, available_tools=None, answer_field=None):
     """Parse a whole turn, then execute an accepted batch within a shared cap.
 
     Invalid or over-budget batches execute zero calls. Tool functions are local
@@ -281,13 +299,14 @@ def execute_model_turn(raw, protocol, actions, action_turns, messages, env, turn
     if len(actions) >= max_actions:
         raise ValueError("No model turn is permitted after exhausting the action budget")
     try:
-        batch = parse_model_actions(raw, protocol)
+        batch = parse_model_actions(raw, protocol, answer_field=answer_field)
     except (ValueError, TypeError):
         actions.append(raw if protocol == "legacy" else "PROTOCOL_ERROR")
         action_turns.append(turn)
         return False
-    if len(batch) > max_actions - len(actions):
-        actions.append("ACTION_LIMIT")
+    rejected = rejected_batch(batch, max_actions - len(actions), available_tools)
+    if rejected:
+        actions.append(rejected)
         action_turns.append(turn)
         return False
     actions.extend([raw] if protocol == "legacy" else [encode_json(action) for action in batch])

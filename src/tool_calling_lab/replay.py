@@ -5,7 +5,7 @@ import subprocess
 
 from .evaluation import evaluate, evaluator_version, summarize
 from .io import read_jsonl, sha256, write_json, write_jsonl
-from .protocol import (PROTOCOL_VERSION, MULTI_PROTOCOL_VERSION, encode_json,
+from .protocol import (PROTOCOL_VERSION, MULTI_PROTOCOL_VERSION, encode_json, rejected_batch,
                        parse_model_actions, apply_generation_failure, prompt_profile_metadata)
 
 
@@ -19,7 +19,7 @@ def validate_prompt_profile(row, prompt_profile="standard", require_metadata=Fal
             raise ValueError(f"Prompt-profile evidence disagrees with instructions: {key}")
 
 
-def validate_raw_actions(row, protocol, max_actions=4):
+def validate_raw_actions(row, protocol, max_actions=4, *, tools_by_turn=None, answer_field=None):
     """Reject contradictions between preserved model text and executed actions."""
     if row.get("protocol", protocol) != protocol:
         raise ValueError("Trajectory protocol does not match the run")
@@ -38,7 +38,7 @@ def validate_raw_actions(row, protocol, max_actions=4):
             raise ValueError("Raw model outputs must be text")
         raw = decoded.strip()
         try:
-            batch = parse_model_actions(raw, protocol)
+            batch = parse_model_actions(raw, protocol, answer_field=answer_field)
         except (ValueError, TypeError):
             reconstructed.append(raw if protocol == "legacy" else "PROTOCOL_ERROR")
             reconstructed_turns.append(index)
@@ -46,12 +46,14 @@ def validate_raw_actions(row, protocol, max_actions=4):
             if index != len(row["raw_outputs"]) - 1:
                 raise ValueError("Model output continues after a protocol failure")
             break
-        if len(batch) > max_actions - len(reconstructed):
-            reconstructed.append("ACTION_LIMIT")
+        available_tools = tools_by_turn[index] if tools_by_turn is not None else None
+        rejected = rejected_batch(batch, max_actions - len(reconstructed), available_tools)
+        if rejected:
+            reconstructed.append(rejected)
             reconstructed_turns.append(index)
             can_continue = False
             if index != len(row["raw_outputs"]) - 1:
-                raise ValueError("Model output continues after an over-budget batch")
+                raise ValueError("Model output continues after a rejected batch")
             break
         reconstructed.extend([raw] if protocol == "legacy" else [encode_json(action) for action in batch])
         reconstructed_turns.extend([index] * len(batch))

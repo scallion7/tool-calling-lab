@@ -121,3 +121,13 @@ R6离线参考检查覆盖112条成功轨迹与592个应失败变体。正式协
 使用真实历史 pytest 报告验证了任务导入、只读工具、原生消息、跨轮返回和完整离线回放。验收覆盖重复调用 ID、同轮调用的动作上限、请求摘要重建、零暴露、遗漏重试自动反例和旧版报告兼容。Firefox 中打开 R5 同一模型两版提示词的历史比较，三个退化 ID 均能逐一查看基线成功与候选失败、首个分歧动作及后续时间线。启动参数加载与浏览器本地文件选择均已验证。模型观察结果见[实验记录](../docs/EXPERIMENT_LOG.md#真实-pytest-日志与在线工具调用验证)。
 
 完整训练依赖环境 483 项测试通过。干净 CPU 环境 482 项通过、1 项可选训练测试跳过；仓库外独立 wheel 安装及其中 27 项参考检查通过。既有 GPU 账本与历史审计输入的 SHA-256 逐一核对一致。
+
+## CPU 调用时序、答案约束与远端验收
+
+| 阶段 | 验收入口 |
+|---|---|
+| F0 现有比较入口 | `tool-lab compare --baseline reference --candidate reference --junit examples/test_diagnosis/pytest.xml`，两侧均 4/4 |
+| F1 调用时序 | `python -m pytest -q tests/test_test_diagnosis.py` |
+| F2 运算和输出 | `python -m pytest -q tests/test_comparison.py tests/test_sandbox.py` |
+| F3 数据与实测 | CPU 对照脚本、参考执行、全量离线重放 |
+| F4 CI | 私有仓库手动 `CPU validation` |
