@@ -29,8 +29,24 @@ def main():
     # Dynamic int8 linear layers keep CPU decoding practical on AVX2/AVX512.
     if args.precision == "int8":
         model = torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
+    model_info = {"model": cfg["model_id"], "model_revision": cfg["revision"],
+                  "precision": args.precision, "device": model.device.type}
 
     class Handler(BaseHTTPRequestHandler):
+        def send_json(self, payload):
+            data = json.dumps(payload).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            if self.path == "/cpu-model-info":
+                self.send_json(model_info)
+            else:
+                self.send_error(404)
+
         def do_POST(self):
             if self.path != "/v1/chat/completions":
                 self.send_error(404)
@@ -66,12 +82,7 @@ def main():
                         message = {"role": "assistant", "content": None, "tool_calls": [
                             {"id": "call_" + uuid4().hex, "type": "function", "function": {
                                 "name": a["tool"], "arguments": encode_json(a["arguments"])}} for a in actions]}
-                data = json.dumps({"choices": [{"message": message}]}).encode()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
+                self.send_json({"choices": [{"message": message}]})
             except (ValueError, KeyError, TypeError) as exc:
                 self.send_error(400, str(exc))
 

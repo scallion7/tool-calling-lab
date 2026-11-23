@@ -6,8 +6,12 @@ import json
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+from urllib.request import ProxyHandler, build_opener
 
-from tool_calling_lab.comparison import compare, replay_case
+from tool_calling_lab.comparison import CHAT_OPTIONS, compare, replay_case
+from tool_calling_lab.demo_server import is_loopback
+from tool_calling_lab.evaluation import equal
 from tool_calling_lab.io import sha256, write_json, write_jsonl
 from tool_calling_lab.protocol import encode_json
 from tool_calling_lab.sandbox import INTEGER_CALCULATOR, SEEN_TOOLS
@@ -19,6 +23,7 @@ DIAGNOSIS = Path("reports/test_diagnosis_sequence.json")
 ARITHMETIC = Path("reports/cpu_arithmetic.json")
 HOLDOUT_SHA256 = "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649"
 PROFILES = ("diagnosis", "arithmetic")
+ARITHMETIC_ANSWERS = {"json_answer": {}, "structured_answer": {"answer_field": "total"}}
 SCENARIOS = (
     ("add", "商品价与运费之和", "price_cents", "shipping_cents", 18765, 8764, 27529),
     ("add", "商品价与运费之和", "price_cents", "shipping_cents", 53978, 1598, 55576),
@@ -63,11 +68,53 @@ def check_inputs():
     return diagnosis, arithmetic
 
 
-def checked_cases(report):
-    ids = report["regressed_task_ids"] + list(report["other_live_cases"])
-    if len(set(ids)) != len(ids) or len(ids) != report["baseline"]["tasks"]:
+def checked_cases(report, tasks):
+    expected = {task["id"]: task for task in tasks}
+    stored = dict(report["additional_regressions"])
+    if report["first_regression"]:
+        stored[report["first_regression"]["task"]["id"]] = report["first_regression"]
+    other = report["other_live_cases"]
+    regressed = report["regressed_task_ids"]
+    if (len(regressed) != len(stored) or set(regressed) != stored.keys() or stored.keys() & other.keys()
+            or set(stored) | other.keys() != expected.keys()):
         raise ValueError("Comparison lacks complete paired evidence")
-    return [replay_case(report, task_id) for task_id in ids]
+    stored.update(other)
+    if any(not equal(case["task"], expected[task_id]) for task_id, case in stored.items()):
+        raise ValueError("A saved case disagrees with the frozen task")
+    cases = [replay_case(report, task_id) for task_id in expected]
+    if report["improved_task_ids"] != [
+            case["task_id"] for case in cases if case["candidate"]["success"] and not case["baseline"]["success"]]:
+        raise ValueError("Improved case index disagrees with replay")
+    for label in ("baseline", "candidate"):
+        results = [case[label] for case in cases]
+        successes = sum(result["success"] for result in results)
+        side = report[label]
+        if (side["tasks"], side["successes"], side["success_rate"]) != (len(cases), successes, successes / len(cases)):
+            raise ValueError(f"{label} summary disagrees with the replayed cases")
+        for result in results:
+            requests = result["chat_requests"]
+            if any(side.get(key) != requests.get(key) for key in ("model", *CHAT_OPTIONS)):
+                raise ValueError(f"{label} settings disagree with the replayed requests")
+        if all(task["family"] == "pytest_diagnosis" for task in tasks):
+            recovery = [result["controlled_recovery"] for result in results]
+            reads = sum(any(event.get("kind") == "call" and event["action"]["tool"] == "read_failure_log"
+                            and "error" not in event["observation"] for event in result["timeline"])
+                        for result in results)
+            counters = {
+                "read_success": reads,
+                "fault_exposed": sum(bool(row["injected"]) for row in recovery),
+                "observed_retry": sum(bool(row["observed_retries"]) for row in recovery),
+            }
+            fault = [result for result in results if result["controlled_recovery"]["condition"] == "fault"]
+            assigned = {"numerator": sum(result["success"] for result in fault), "denominator": len(fault)}
+            recovered = {"numerator": sum(row["recovered"] for row in recovery),
+                         "denominator": counters["fault_exposed"]}
+            if (side["pytest_diagnosis"], side["fault_assignment_success"], side["recovery_given_exposure"]) != (
+                    counters, assigned, recovered):
+                raise ValueError(f"{label} diagnosis counts disagree with replay")
+    if report["delta_success_rate"] != report["candidate"]["success_rate"] - report["baseline"]["success_rate"]:
+        raise ValueError("Success-rate difference disagrees with replay")
+    return cases
 
 
 def arithmetic_metrics(cases, side):
@@ -90,26 +137,48 @@ def verify(profile):
         tasks = junit_tasks(HOLDOUT)
         if report["suite_sha256"] != hashlib.sha256(encode_json(tasks).encode()).hexdigest():
             raise ValueError("Diagnosis report was generated from a different suite")
-        return len(checked_cases(report))
+        if (report["baseline"].get("tool_sequence") is not None
+                or report["candidate"].get("tool_sequence") != ["inspect_test", "read_failure_log"]):
+            raise ValueError("Diagnosis report does not contain the frozen tool sequence comparison")
+        return len(checked_cases(report, tasks))
     matrix = json.loads(ARITHMETIC.read_text())
-    expected = hashlib.sha256(encode_json(arithmetic_tasks()).encode()).hexdigest()
+    tasks = arithmetic_tasks()
+    expected = hashlib.sha256(encode_json(tasks).encode()).hexdigest()
+    if matrix["comparisons"].keys() != ARITHMETIC_ANSWERS.keys():
+        raise ValueError("Arithmetic report does not include both answer conditions")
     count = 0
-    for report in matrix["comparisons"].values():
+    for name, report in matrix["comparisons"].items():
         if report["suite_sha256"] != expected:
             raise ValueError("Arithmetic report was generated from a different suite")
-        cases = checked_cases(report)
+        cases = checked_cases(report, tasks)
         count += len(cases)
         for side in ("baseline", "candidate"):
-            if report[side]["arithmetic_diagnostics"] != arithmetic_metrics(cases, side):
+            settings = report[side]
+            if (settings.get("answer_field") != ARITHMETIC_ANSWERS[name].get("answer_field")
+                    or settings.get("omit_tools") != (["calculate_integer"] if side == "baseline" else None)
+                    or settings["arithmetic_diagnostics"] != arithmetic_metrics(cases, side)):
                 raise ValueError("Arithmetic diagnostics disagree with replay")
     return count
 
 
-def run(profile, endpoint, arithmetic):
+def model_info(endpoint):
+    parsed = urlsplit(endpoint)
+    if parsed.scheme != "http" or not parsed.hostname or not is_loopback(parsed.hostname):
+        raise ValueError("CPU interventions require a local HTTP model server")
+    url = parsed._replace(path="/cpu-model-info", query="", fragment="").geturl()
+    with build_opener(ProxyHandler({})).open(url, timeout=10) as response:
+        info = json.load(response)
     model = json.loads(Path("configs/model.json").read_text())
-    config = {"endpoint": endpoint, "model": model["model_id"], "protocol": "chat_tools"}
-    environment = {"model_revision": model["revision"], "precision": "float32",
-                   "device": "cpu", "model_server": "scripts/serve_cpu_model.py", "temperature": 0,
+    if info != {"model": model["model_id"], "model_revision": model["revision"],
+                "precision": "float32", "device": "cpu"}:
+        raise ValueError("The server does not identify as the pinned FP32 CPU model")
+    return info
+
+
+def run(profile, endpoint, diagnosis, arithmetic):
+    info = model_info(endpoint)
+    config = {"endpoint": endpoint, "model": info["model"], "protocol": "chat_tools"}
+    environment = info | {"model_server": "scripts/serve_cpu_model.py", "temperature": 0,
                    "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()}
     with TemporaryDirectory(prefix="tool-lab-cpu-compare-") as directory:
         baseline, candidate, tasks = (Path(directory) / name for name in ("baseline.json", "candidate.json", "tasks.jsonl"))
@@ -120,19 +189,19 @@ def run(profile, endpoint, arithmetic):
             write_json(candidate, baseline_config | {"tool_sequence": ["inspect_test", "read_failure_log"]})
             report = compare(str(baseline), str(candidate), junit_path=HOLDOUT)
             report["verification_environment"] = environment | {"junit_sha256": sha256(HOLDOUT)}
-            checked_cases(report)
+            checked_cases(report, diagnosis)
             write_json(DIAGNOSIS, report)
             print(f"Diagnosis {report['baseline']['successes']} → {report['candidate']['successes']}", flush=True)
             return
 
         write_jsonl(tasks, arithmetic)
         matrix = {"verification_environment": environment, "comparisons": {}}
-        for name, answer in (("json_answer", {}), ("structured_answer", {"answer_field": "total"})):
+        for name, answer in ARITHMETIC_ANSWERS.items():
             write_json(baseline, config | answer | {"omit_tools": ["calculate_integer"]})
             write_json(candidate, config | answer)
             report = compare(str(baseline), str(candidate), task_path=tasks)
             report["suite"] = "cpu-arithmetic-v1"
-            cases = checked_cases(report)
+            cases = checked_cases(report, arithmetic)
             for side in ("baseline", "candidate"):
                 report[side]["arithmetic_diagnostics"] = arithmetic_metrics(cases, side)
             matrix["comparisons"][name] = report
@@ -156,7 +225,7 @@ def main():
         if args.verify:
             print(f"{phase}: {verify(phase)} paired cases replayed")
         else:
-            run(phase, args.endpoint, arithmetic)
+            run(phase, args.endpoint, diagnosis, arithmetic)
 
 
 if __name__ == "__main__":

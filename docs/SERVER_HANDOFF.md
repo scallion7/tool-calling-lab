@@ -2,11 +2,11 @@
 
 R6已在本地完成30项，累计280项，按账本计入5.51641/12 GPU小时，剩余6.48359小时。R6使用GPU 0；既有250项运行原始文件均经校验。当前入口及断点续训命令见[R6接续](#r6-本地复现与接续)。项目采用自动数据校验。
 
-R5执行来源为`48f4623`，外部和现场演示为`6c34764`；均为服务器本地提交，未推送GitHub。R5的历史运行与严格复用约束见[模型验证完成交接](#模型验证完成交接)。下文首轮至R4的预算、GPU占用及自动推送约定均是各自历史时点，不代表当前状态或推送授权。
+R5执行来源为`48f4623`，外部和现场演示为`6c34764`。R5的历史运行与严格复用约束见[模型验证完成交接](#模型验证完成交接)。下文早期阶段的预算、设备和发布状态是当时记录。当前的 CPU 验证见[验收入口](#cpu-对照与-github-验收)。
 
 本项目采用本地与服务器各持有一份 Git 克隆、通过 GitHub 交换提交的方式。Git 同步已提交的文件；运行中的训练进程、环境和服务器硬件状态需要另外记录。
 
-私有仓库地址为 [scallion7/tool-calling-lab](https://github.com/scallion7/tool-calling-lab)，创建日期为 2026-11-16。服务器已接续，开发位于主分支 `main`；历史实验分支 `codex/baseline` 的已验证内容已同步到 `main`。用户要求先不提交GitHub，随后要求利用服务器GPU和本地模型验证；当前为满足代码来源门槛仅建立本地提交，不推送。下文历史阶段的自动推送约定继续暂停。实际阶段以实验记录和下方运行入口为准。首次克隆命令仅供新机器使用。
+私有仓库为 `scallion7/tool-calling-lab`。当前开发和远端 CPU 验收都使用 `main`。历史实验分支 `codex/baseline` 保留为既有记录。[GitHub 仓库](https://github.com/scallion7/tool-calling-lab)
 
 ## 文件如何存放
 
@@ -24,7 +24,7 @@ GitHub 普通 Git 存储会阻止大于 100 MiB 的单文件；大产物适合�
 
 ## 仓库与分支
 
-仓库所有者为 `scallion7`，可见性为私有。主分支为 `main`，首轮开发和实验使用 `codex/baseline`。此前阶段直接在 `main` 开发、验证后提交并推送；当前模型验证阶段只建立本地提交，不推送GitHub。保留 `codex/baseline` 作为历史实验分支。
+仓库所有者为 `scallion7`，可见性为私有。首轮开发和实验使用 `codex/baseline`，后续使用 `main`。新克隆可用 `git log -1` 和 `git ls-remote origin refs/heads/main` 确认实际版本。
 
 本地 Mac 项目目录为 `/Users/mxc/Documents/实习，简历，项目/tool-calling-lab`。它是独立仓库，其他项目不属于本次同步范围。服务器直接克隆远端，无需重新初始化仓库。
 
@@ -72,7 +72,7 @@ df -h .
 
 每次开始工作时，在要使用的那台机器上检查当前分支和未提交修改。工作区干净且分支已关联上游时，可运行 `git pull --ff-only` 获取更新。出现分歧时先检查双方提交并处理冲突。
 
-以下是此前双端同步的历史操作说明；当前只允许本地提交，未推送GitHub。待用户恢复推送授权后，才使用明确的文件列表暂存、检查差异并推送主分支：
+推送经授权的开发改动时，使用明确的文件列表暂存，检查差异后更新主分支。
 
 ```bash
 git push origin main
@@ -373,8 +373,21 @@ CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q tests/test_training_checkp
 
 单次 `tool-lab run --kind train` 可附加 `--checkpoint-every 10` 在优化步边界保存断点，也可用 `--stop-after-steps 20` 主动暂停并返回75。续训沿用相同的配置、数据、选样、训练种子、设备及活动，指定新的 `--run-id` 和 `--resume-from 原运行ID`。新尝试验证父断点哈希与打乱后的样本顺序，恢复优化器、适配器和随机状态。训练计数跨两次累计，每次尝试各自结算。重新执行R6活动时，已完成的续训适配器会接回原方法、种子及两个评测划分。每个父尝试只允许一个后继，所有尝试留在账本中。
 
-远端仅验证已发布的main。已发布提交 `a0ae862` 的手动触发被GitHub以HTTP 422拒绝，作业环境里的 `runner.temp` 无法解析；仓库也没有注册runner。本地工作流已改为在步骤中读取 `RUNNER_TEMP`。远端执行记录须对应实际发布提交。[已有运行](https://github.com/scallion7/tool-calling-lab/actions/runs/44121240805)
+R6 阶段，提交 `a0ae862` 的手动触发因作业环境无法解析 `runner.temp` 返回 HTTP 422。当时仓库尚未注册 runner，后来工作流改为在步骤中读取 `RUNNER_TEMP`。[历史运行](https://github.com/scallion7/tool-calling-lab/actions/runs/44121240805)
 
 ## 测试日志诊断与在线原生工具调用
 
 本机验证服务绑定回环接口，默认端口 18765，使用本项目模型配置固定的 revision、离线权重和 CPU。对比的两个配置仅在提示后缀上不同。JSON 报告保存每轮实际模型消息、原生调用 ID、执行结果，以及初始提示、模型标识和各轮请求的 SHA-256。可用报告内冻结的任务、模型配置字段和历史轨迹重建并校验请求摘要，不需要重新推理。网页文件选择仅在浏览器预览；启动时传入 `--comparison` 会先用 Python 评分器重放所有已保存案例。具体命令见[使用说明](../README.md#用真实测试日志比较两个版本)。
+
+## CPU 对照与 GitHub 验收
+
+在仓库根目录执行以下命令，检查冻结任务并重放两份最新 CPU 对照。用 `tool-lab serve-demo --comparison reports/test_diagnosis_sequence.json` 可浏览诊断逐题轨迹。
+
+```bash
+.venv/bin/python scripts/run_cpu_interventions.py --check-inputs
+.venv/bin/python scripts/run_cpu_interventions.py --verify
+```
+
+需要重新生成模型轨迹时，先以 `CUDA_VISIBLE_DEVICES='' .venv/bin/python scripts/serve_cpu_model.py --precision float32` 启动本机模型服务，再运行 `.venv/bin/python scripts/run_cpu_interventions.py`。两份规范报告内含各侧的请求摘要和实际轨迹。用 `.venv/bin/python scripts/capture_diagnosis_holdout.py` 可以在历史提交的临时检出上重现 JUnit，生成的失败体与冻结输入对应。
+
+远端工作流使用私有仓库级 Linux x64 CPU runner。注册时使用 `--ephemeral`，启动后执行 `gh workflow run ci.yml --ref main`。一个作业完成后，GitHub 自动注销 runner。工作流步骤在独立环境中运行，并回放已提交的 CPU 证据。[工作流配置](../.github/workflows/ci.yml) · [临时 runner 文档](https://docs.github.com/en/actions/reference/runners/self-hosted-runners#ephemeral-runners-for-autoscaling)

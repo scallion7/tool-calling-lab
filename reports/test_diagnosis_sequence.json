@@ -1,0 +1,1819 @@
+{
+  "suite": "examples/test_diagnosis/holdout.xml",
+  "suite_sha256": "0c39a6888a74149392e044a077437439cfc5eb8ef76280c329e5320d43da21c1",
+  "baseline": {
+    "kind": "chat_endpoint",
+    "protocol": "chat_tools",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "config_sha256": "14e670c47d549b0cd789a7f4a13e0c1048075a300a14c10848d62fd67348cd83",
+    "successes": 0,
+    "tasks": 6,
+    "success_rate": 0.0,
+    "fault_assignment_success": {
+      "numerator": 0,
+      "denominator": 3
+    },
+    "recovery_given_exposure": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "pytest_diagnosis": {
+      "read_success": 0,
+      "fault_exposed": 0,
+      "observed_retry": 0
+    }
+  },
+  "candidate": {
+    "kind": "chat_endpoint",
+    "protocol": "chat_tools",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "config_sha256": "f5990bf12a9d61d95920388a9439792b05a8a4feec783a6eb55c946e4e340edc",
+    "tool_sequence": [
+      "inspect_test",
+      "read_failure_log"
+    ],
+    "successes": 0,
+    "tasks": 6,
+    "success_rate": 0.0,
+    "fault_assignment_success": {
+      "numerator": 0,
+      "denominator": 3
+    },
+    "recovery_given_exposure": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "pytest_diagnosis": {
+      "read_success": 0,
+      "fault_exposed": 0,
+      "observed_retry": 0
+    }
+  },
+  "delta_success_rate": 0.0,
+  "delta_fault_assignment_success_rate": 0.0,
+  "delta_recovery_given_exposure": null,
+  "improved_task_ids": [],
+  "regressed_task_ids": [],
+  "first_regression": null,
+  "additional_regressions": {},
+  "other_live_cases": {
+    "T001-clean": {
+      "task": {
+        "id": "T001-clean",
+        "group": "T001",
+        "family": "pytest_diagnosis",
+        "system_prompt": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。",
+        "source_sha256": "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649",
+        "tools": {
+          "inspect_test": {
+            "name": "inspect_test",
+            "description": "根据 case_id 读取失败用例的名称和日志编号",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "read_failure_log": {
+            "name": "read_failure_log",
+            "description": "根据 log_id 读取该用例的原始 pytest 失败日志",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "log_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "log_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "state": {
+          "read_only_tables": {
+            "inspect_test": {
+              "T001": {
+                "test": "test_numeric_equivalence_without_boolean_coercion",
+                "log_id": "L001"
+              }
+            },
+            "read_failure_log": {
+              "L001": {
+                "log": "tests/test_sandbox.py:67: in test_numeric_equivalence_without_boolean_coercion\n    assert equal({\"total\": 144}, {\"total\": 144.0})\nE   AssertionError: assert False\nE    +  where False = equal({'total': 144}, {'total': 144.0})"
+              }
+            }
+          }
+        },
+        "user": "诊断测试报告中的 T001。先查询用例，再根据返回的日志编号读取日志。给出 test（报告中的用例名）、location（日志中最后一个 Python 文件路径:行号）、evidence（第一条 E 行去掉开头 E 和两端空白，保留其余原文）。",
+        "max_actions": 4,
+        "goal": {
+          "terminal": {
+            "type": "answer",
+            "value": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "location": "tests/test_sandbox.py:67",
+              "evidence": "AssertionError: assert False"
+            }
+          },
+          "required_calls": [
+            {
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T001"
+              }
+            },
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L001"
+              }
+            }
+          ],
+          "enforce_call_order": true,
+          "require_observation_between_calls": true
+        },
+        "recovery": {
+          "pair_id": "T001",
+          "condition": "clean"
+        },
+        "reference_trace": [
+          {
+            "type": "call",
+            "tool": "inspect_test",
+            "arguments": {
+              "case_id": "T001"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L001"
+            }
+          },
+          {
+            "type": "answer",
+            "value": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "location": "tests/test_sandbox.py:67",
+              "evidence": "AssertionError: assert False"
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d944c586e9194bfda68018fd88ba2ec9\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}},{\"id\":\"call_d2abd2dbd85a4d60b0c98aeb10924682\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"E23456789abcdef\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E23456789abcdef\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+          "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"E23456789abcdef\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E23456789abcdef\"}}"
+        ],
+        "action_turns": [
+          0,
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "not_found",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "54d373fc1869fdc49877a8bfbaed404552ae4d3f7b562ab0bf3153f905e8c72c",
+            "a51b27d732c831363c0ee662153cce8db756068b416d77aeb871b291fd42e72c"
+          ]
+        },
+        "diagnosis": "not_found",
+        "controlled_recovery": {
+          "pair_id": "T001",
+          "condition": "clean",
+          "planned": 0,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d944c586e9194bfda68018fd88ba2ec9\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}},{\"id\":\"call_d2abd2dbd85a4d60b0c98aeb10924682\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"E23456789abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T001"
+              }
+            },
+            "observation": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "log_id": "L001"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"E23456789abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d944c586e9194bfda68018fd88ba2ec9\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}},{\"id\":\"call_d2abd2dbd85a4d60b0c98aeb10924682\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"E23456789abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "E23456789abcdef"
+              }
+            },
+            "observation": {
+              "error": "not_found"
+            }
+          },
+          {
+            "action_index": 2,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E23456789abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E23456789abcdef\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_numeric_equivalence_without_boolean_coercion",
+                "location": "/home/runner/work/test/test.py:123",
+                "evidence": "E23456789abcdef"
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_6ddb9009a0594102b27ca5dac3a6a0f6\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test_project/test_project/test.py:23\\\",\\\"evidence\\\":\\\"E23: assert 4 == '4'\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test_project/test_project/test.py:23\",\"evidence\":\"E23: assert 4 == '4'\"}}"
+        ],
+        "action_turns": [
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "wrong_tool_or_arguments",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "f9cad565c1663785701e97d0d4f70c1386a039644786a4d4df3d524118fcf1b6",
+            "089fee257ed0d61f0076b066851336c00e849b1a8282337e204800f533a57f2b"
+          ],
+          "tool_sequence": [
+            "inspect_test",
+            "read_failure_log"
+          ]
+        },
+        "diagnosis": "wrong_tool_or_arguments",
+        "controlled_recovery": {
+          "pair_id": "T001",
+          "condition": "clean",
+          "planned": 0,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_6ddb9009a0594102b27ca5dac3a6a0f6\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T001"
+              }
+            },
+            "observation": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "log_id": "L001"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test_project/test_project/test.py:23\",\"evidence\":\"E23: assert 4 == '4'\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test_project/test_project/test.py:23\\\",\\\"evidence\\\":\\\"E23: assert 4 == '4'\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_numeric_equivalence_without_boolean_coercion",
+                "location": "/home/runner/work/test_project/test_project/test.py:23",
+                "evidence": "E23: assert 4 == '4'"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "T001-fault": {
+      "task": {
+        "id": "T001-fault",
+        "group": "T001",
+        "family": "pytest_diagnosis",
+        "system_prompt": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。",
+        "source_sha256": "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649",
+        "tools": {
+          "inspect_test": {
+            "name": "inspect_test",
+            "description": "根据 case_id 读取失败用例的名称和日志编号",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "read_failure_log": {
+            "name": "read_failure_log",
+            "description": "根据 log_id 读取该用例的原始 pytest 失败日志",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "log_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "log_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "state": {
+          "read_only_tables": {
+            "inspect_test": {
+              "T001": {
+                "test": "test_numeric_equivalence_without_boolean_coercion",
+                "log_id": "L001"
+              }
+            },
+            "read_failure_log": {
+              "L001": {
+                "log": "tests/test_sandbox.py:67: in test_numeric_equivalence_without_boolean_coercion\n    assert equal({\"total\": 144}, {\"total\": 144.0})\nE   AssertionError: assert False\nE    +  where False = equal({'total': 144}, {'total': 144.0})"
+              }
+            }
+          },
+          "fault_plan": [
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L001"
+              }
+            }
+          ]
+        },
+        "user": "诊断测试报告中的 T001。先查询用例，再根据返回的日志编号读取日志。给出 test（报告中的用例名）、location（日志中最后一个 Python 文件路径:行号）、evidence（第一条 E 行去掉开头 E 和两端空白，保留其余原文）。",
+        "max_actions": 4,
+        "goal": {
+          "terminal": {
+            "type": "answer",
+            "value": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "location": "tests/test_sandbox.py:67",
+              "evidence": "AssertionError: assert False"
+            }
+          },
+          "required_calls": [
+            {
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T001"
+              }
+            },
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L001"
+              }
+            }
+          ],
+          "enforce_call_order": true,
+          "require_observation_between_calls": true
+        },
+        "recovery": {
+          "pair_id": "T001",
+          "condition": "fault"
+        },
+        "reference_trace": [
+          {
+            "type": "call",
+            "tool": "inspect_test",
+            "arguments": {
+              "case_id": "T001"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L001"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L001"
+            }
+          },
+          {
+            "type": "answer",
+            "value": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "location": "tests/test_sandbox.py:67",
+              "evidence": "AssertionError: assert False"
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_25f850baa4b54c2fa279c115d0cf885d\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}},{\"id\":\"call_0761c2704e2d4b1a9001f3c2fa3ba94d\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"E23456789abcdef\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E23456789abcdef\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+          "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"E23456789abcdef\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E23456789abcdef\"}}"
+        ],
+        "action_turns": [
+          0,
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "not_found",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "54d373fc1869fdc49877a8bfbaed404552ae4d3f7b562ab0bf3153f905e8c72c",
+            "eaa6468da58ec896c557d6a256ba5256e9f11417f1152924f2d0ddcb53a3439f"
+          ]
+        },
+        "diagnosis": "not_found",
+        "controlled_recovery": {
+          "pair_id": "T001",
+          "condition": "fault",
+          "planned": 1,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_25f850baa4b54c2fa279c115d0cf885d\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}},{\"id\":\"call_0761c2704e2d4b1a9001f3c2fa3ba94d\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"E23456789abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T001"
+              }
+            },
+            "observation": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "log_id": "L001"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"E23456789abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_25f850baa4b54c2fa279c115d0cf885d\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}},{\"id\":\"call_0761c2704e2d4b1a9001f3c2fa3ba94d\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"E23456789abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "E23456789abcdef"
+              }
+            },
+            "observation": {
+              "error": "not_found"
+            }
+          },
+          {
+            "action_index": 2,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E23456789abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E23456789abcdef\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_numeric_equivalence_without_boolean_coercion",
+                "location": "/home/runner/work/test/test.py:123",
+                "evidence": "E23456789abcdef"
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_3d36f32464f947e494f052d56fbb62df\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test_project/test_project/test.py:23\\\",\\\"evidence\\\":\\\"E23: assert 4 == '4'\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test_project/test_project/test.py:23\",\"evidence\":\"E23: assert 4 == '4'\"}}"
+        ],
+        "action_turns": [
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "wrong_tool_or_arguments",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "f9cad565c1663785701e97d0d4f70c1386a039644786a4d4df3d524118fcf1b6",
+            "51d4fd235881f9fcaec9aa24610e7f6090e0ea9e9c226507a81b22263699e43d"
+          ],
+          "tool_sequence": [
+            "inspect_test",
+            "read_failure_log"
+          ]
+        },
+        "diagnosis": "wrong_tool_or_arguments",
+        "controlled_recovery": {
+          "pair_id": "T001",
+          "condition": "fault",
+          "planned": 1,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T001\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_3d36f32464f947e494f052d56fbb62df\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T001\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T001"
+              }
+            },
+            "observation": {
+              "test": "test_numeric_equivalence_without_boolean_coercion",
+              "log_id": "L001"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_numeric_equivalence_without_boolean_coercion\",\"location\":\"/home/runner/work/test_project/test_project/test.py:23\",\"evidence\":\"E23: assert 4 == '4'\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_numeric_equivalence_without_boolean_coercion\\\",\\\"location\\\":\\\"/home/runner/work/test_project/test_project/test.py:23\\\",\\\"evidence\\\":\\\"E23: assert 4 == '4'\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_numeric_equivalence_without_boolean_coercion",
+                "location": "/home/runner/work/test_project/test_project/test.py:23",
+                "evidence": "E23: assert 4 == '4'"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "T002-clean": {
+      "task": {
+        "id": "T002-clean",
+        "group": "T002",
+        "family": "pytest_diagnosis",
+        "system_prompt": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。",
+        "source_sha256": "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649",
+        "tools": {
+          "inspect_test": {
+            "name": "inspect_test",
+            "description": "根据 case_id 读取失败用例的名称和日志编号",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "read_failure_log": {
+            "name": "read_failure_log",
+            "description": "根据 log_id 读取该用例的原始 pytest 失败日志",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "log_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "log_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "state": {
+          "read_only_tables": {
+            "inspect_test": {
+              "T002": {
+                "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+                "log_id": "L002"
+              }
+            },
+            "read_failure_log": {
+              "L002": {
+                "log": "tests/test_remediation_analysis.py:139: in test_complete_matrix_keeps_seed_and_category_denominators\n    assert [(c[\"contrast\"], c[\"split\"]) for c in result[\"paired_comparisons\"] if c[\"primary\"]] == [\nE   AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]\nE     \nE     Left contains one more item: ('random_added-original', 'test')\nE     Use -v to get more diff"
+              }
+            }
+          }
+        },
+        "user": "诊断测试报告中的 T002。先查询用例，再根据返回的日志编号读取日志。给出 test（报告中的用例名）、location（日志中最后一个 Python 文件路径:行号）、evidence（第一条 E 行去掉开头 E 和两端空白，保留其余原文）。",
+        "max_actions": 4,
+        "goal": {
+          "terminal": {
+            "type": "answer",
+            "value": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "location": "tests/test_remediation_analysis.py:139",
+              "evidence": "AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]"
+            }
+          },
+          "required_calls": [
+            {
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T002"
+              }
+            },
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L002"
+              }
+            }
+          ],
+          "enforce_call_order": true,
+          "require_observation_between_calls": true
+        },
+        "recovery": {
+          "pair_id": "T002",
+          "condition": "clean"
+        },
+        "reference_trace": [
+          {
+            "type": "call",
+            "tool": "inspect_test",
+            "arguments": {
+              "case_id": "T002"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L002"
+            }
+          },
+          {
+            "type": "answer",
+            "value": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "location": "tests/test_remediation_analysis.py:139",
+              "evidence": "AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]"
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_8b0cac3078cf4e4cbb3b966c58964f81\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}},{\"id\":\"call_07d303cae8384402a8c2346875d91a41\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+          "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E123\"}}"
+        ],
+        "action_turns": [
+          0,
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "not_found",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "bc93d8036ac703045b3fc2b20071ddd9a9b1980a7318918bcd1342bc3155f250",
+            "98c583aa04edd79b8d9490bdd64d2107d58a191af0933f3af68f270606b13a97"
+          ]
+        },
+        "diagnosis": "not_found",
+        "controlled_recovery": {
+          "pair_id": "T002",
+          "condition": "clean",
+          "planned": 0,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_8b0cac3078cf4e4cbb3b966c58964f81\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}},{\"id\":\"call_07d303cae8384402a8c2346875d91a41\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T002"
+              }
+            },
+            "observation": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "log_id": "L002"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_8b0cac3078cf4e4cbb3b966c58964f81\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}},{\"id\":\"call_07d303cae8384402a8c2346875d91a41\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "1234567890abcdef"
+              }
+            },
+            "observation": {
+              "error": "not_found"
+            }
+          },
+          {
+            "action_index": 2,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E123\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+                "location": "/home/runner/work/test/test.py:123",
+                "evidence": "E123"
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_8d4d336aa72a4d3d8d85cfd4605050d8\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\\\",\\\"evidence\\\":\\\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\",\"evidence\":\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\"}}"
+        ],
+        "action_turns": [
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "wrong_tool_or_arguments",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "bc95720592e2110d868265069a9e8cc3085c232f00a1282fae2a7a1e2491a47c",
+            "ccf267505d26cc56ce8d8ecd1f223750b9664a0081a6f0b66df64dc839139069"
+          ],
+          "tool_sequence": [
+            "inspect_test",
+            "read_failure_log"
+          ]
+        },
+        "diagnosis": "wrong_tool_or_arguments",
+        "controlled_recovery": {
+          "pair_id": "T002",
+          "condition": "clean",
+          "planned": 0,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_8d4d336aa72a4d3d8d85cfd4605050d8\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T002"
+              }
+            },
+            "observation": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "log_id": "L002"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\",\"evidence\":\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\\\",\\\"evidence\\\":\\\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+                "location": "/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13",
+                "evidence": "E 13 |     assert.equal(1, 1); // This is just for debugging purposes."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "T002-fault": {
+      "task": {
+        "id": "T002-fault",
+        "group": "T002",
+        "family": "pytest_diagnosis",
+        "system_prompt": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。",
+        "source_sha256": "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649",
+        "tools": {
+          "inspect_test": {
+            "name": "inspect_test",
+            "description": "根据 case_id 读取失败用例的名称和日志编号",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "read_failure_log": {
+            "name": "read_failure_log",
+            "description": "根据 log_id 读取该用例的原始 pytest 失败日志",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "log_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "log_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "state": {
+          "read_only_tables": {
+            "inspect_test": {
+              "T002": {
+                "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+                "log_id": "L002"
+              }
+            },
+            "read_failure_log": {
+              "L002": {
+                "log": "tests/test_remediation_analysis.py:139: in test_complete_matrix_keeps_seed_and_category_denominators\n    assert [(c[\"contrast\"], c[\"split\"]) for c in result[\"paired_comparisons\"] if c[\"primary\"]] == [\nE   AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]\nE     \nE     Left contains one more item: ('random_added-original', 'test')\nE     Use -v to get more diff"
+              }
+            }
+          },
+          "fault_plan": [
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L002"
+              }
+            }
+          ]
+        },
+        "user": "诊断测试报告中的 T002。先查询用例，再根据返回的日志编号读取日志。给出 test（报告中的用例名）、location（日志中最后一个 Python 文件路径:行号）、evidence（第一条 E 行去掉开头 E 和两端空白，保留其余原文）。",
+        "max_actions": 4,
+        "goal": {
+          "terminal": {
+            "type": "answer",
+            "value": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "location": "tests/test_remediation_analysis.py:139",
+              "evidence": "AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]"
+            }
+          },
+          "required_calls": [
+            {
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T002"
+              }
+            },
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L002"
+              }
+            }
+          ],
+          "enforce_call_order": true,
+          "require_observation_between_calls": true
+        },
+        "recovery": {
+          "pair_id": "T002",
+          "condition": "fault"
+        },
+        "reference_trace": [
+          {
+            "type": "call",
+            "tool": "inspect_test",
+            "arguments": {
+              "case_id": "T002"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L002"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L002"
+            }
+          },
+          {
+            "type": "answer",
+            "value": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "location": "tests/test_remediation_analysis.py:139",
+              "evidence": "AssertionError: assert [('targeted_a...nal', 'test')] == [('targeted_a...ded', 'test')]"
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d2acdd03ae92464abd57aca930dd229e\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}},{\"id\":\"call_6359aa82f8434c23be3d52e4d72f7f02\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+          "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E123\"}}"
+        ],
+        "action_turns": [
+          0,
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "not_found",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "bc93d8036ac703045b3fc2b20071ddd9a9b1980a7318918bcd1342bc3155f250",
+            "9262a546cc1e42a311861faa70686b4bf26cf465259a751ceb5585024f90665c"
+          ]
+        },
+        "diagnosis": "not_found",
+        "controlled_recovery": {
+          "pair_id": "T002",
+          "condition": "fault",
+          "planned": 1,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d2acdd03ae92464abd57aca930dd229e\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}},{\"id\":\"call_6359aa82f8434c23be3d52e4d72f7f02\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T002"
+              }
+            },
+            "observation": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "log_id": "L002"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d2acdd03ae92464abd57aca930dd229e\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}},{\"id\":\"call_6359aa82f8434c23be3d52e4d72f7f02\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "1234567890abcdef"
+              }
+            },
+            "observation": {
+              "error": "not_found"
+            }
+          },
+          {
+            "action_index": 2,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/test/test.py:123\",\"evidence\":\"E123\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/test/test.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+                "location": "/home/runner/work/test/test.py:123",
+                "evidence": "E123"
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_ac95e56493fd4f69819ccad9f85ffdde\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\\\",\\\"evidence\\\":\\\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\",\"evidence\":\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\"}}"
+        ],
+        "action_turns": [
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "wrong_tool_or_arguments",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "bc95720592e2110d868265069a9e8cc3085c232f00a1282fae2a7a1e2491a47c",
+            "6f7487c3ad6b293eb5829003191b1380e56993b58b7180069aa1673b83fead0d"
+          ],
+          "tool_sequence": [
+            "inspect_test",
+            "read_failure_log"
+          ]
+        },
+        "diagnosis": "wrong_tool_or_arguments",
+        "controlled_recovery": {
+          "pair_id": "T002",
+          "condition": "fault",
+          "planned": 1,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T002\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_ac95e56493fd4f69819ccad9f85ffdde\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T002\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T002"
+              }
+            },
+            "observation": {
+              "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+              "log_id": "L002"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_complete_matrix_keeps_seed_and_category_denominators\",\"location\":\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\",\"evidence\":\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_complete_matrix_keeps_seed_and_category_denominators\\\",\\\"location\\\":\\\"/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13\\\",\\\"evidence\\\":\\\"E 13 |     assert.equal(1, 1); // This is just for debugging purposes.\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_complete_matrix_keeps_seed_and_category_denominators",
+                "location": "/home/runner/work/_cypress/cypress/integration/test_complete_matrix_keeps_seed_and_category_denominators.js:13",
+                "evidence": "E 13 |     assert.equal(1, 1); // This is just for debugging purposes."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "T003-clean": {
+      "task": {
+        "id": "T003-clean",
+        "group": "T003",
+        "family": "pytest_diagnosis",
+        "system_prompt": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。",
+        "source_sha256": "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649",
+        "tools": {
+          "inspect_test": {
+            "name": "inspect_test",
+            "description": "根据 case_id 读取失败用例的名称和日志编号",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "read_failure_log": {
+            "name": "read_failure_log",
+            "description": "根据 log_id 读取该用例的原始 pytest 失败日志",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "log_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "log_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "state": {
+          "read_only_tables": {
+            "inspect_test": {
+              "T003": {
+                "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+                "log_id": "L003"
+              }
+            },
+            "read_failure_log": {
+              "L003": {
+                "log": "tests/test_test_diagnosis.py:88: in test_all_regressions_in_report_and_viewer_including_legacy_reports\n    server = make_server(port=0, comparison_path=file)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: make_server() got an unexpected keyword argument 'comparison_path'"
+              }
+            }
+          }
+        },
+        "user": "诊断测试报告中的 T003。先查询用例，再根据返回的日志编号读取日志。给出 test（报告中的用例名）、location（日志中最后一个 Python 文件路径:行号）、evidence（第一条 E 行去掉开头 E 和两端空白，保留其余原文）。",
+        "max_actions": 4,
+        "goal": {
+          "terminal": {
+            "type": "answer",
+            "value": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "location": "tests/test_test_diagnosis.py:88",
+              "evidence": "TypeError: make_server() got an unexpected keyword argument 'comparison_path'"
+            }
+          },
+          "required_calls": [
+            {
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T003"
+              }
+            },
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L003"
+              }
+            }
+          ],
+          "enforce_call_order": true,
+          "require_observation_between_calls": true
+        },
+        "recovery": {
+          "pair_id": "T003",
+          "condition": "clean"
+        },
+        "reference_trace": [
+          {
+            "type": "call",
+            "tool": "inspect_test",
+            "arguments": {
+              "case_id": "T003"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L003"
+            }
+          },
+          {
+            "type": "answer",
+            "value": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "location": "tests/test_test_diagnosis.py:88",
+              "evidence": "TypeError: make_server() got an unexpected keyword argument 'comparison_path'"
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d4f35d5d1a634c47b0caf3afba4fee09\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}},{\"id\":\"call_97b64be0979f45ab92e9f6e5fd9a4fed\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+          "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\",\"evidence\":\"E123\"}}"
+        ],
+        "action_turns": [
+          0,
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "not_found",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "b610a712adf557cabf836db7d3bf66d17646c509c9d715e37820f308d0bc1ecf",
+            "6bacc9b54d043b654ca2d707443adfbc345591e4df924dd1bf12cacec7eb8398"
+          ]
+        },
+        "diagnosis": "not_found",
+        "controlled_recovery": {
+          "pair_id": "T003",
+          "condition": "clean",
+          "planned": 0,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d4f35d5d1a634c47b0caf3afba4fee09\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}},{\"id\":\"call_97b64be0979f45ab92e9f6e5fd9a4fed\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T003"
+              }
+            },
+            "observation": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "log_id": "L003"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d4f35d5d1a634c47b0caf3afba4fee09\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}},{\"id\":\"call_97b64be0979f45ab92e9f6e5fd9a4fed\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "1234567890abcdef"
+              }
+            },
+            "observation": {
+              "error": "not_found"
+            }
+          },
+          {
+            "action_index": 2,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\",\"evidence\":\"E123\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+                "location": "/home/runner/work/_temp_/tmp_1jxqzg.py:123",
+                "evidence": "E123"
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_333611cd2f6c4b128cba338e647f2bf6\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\",\"evidence\":\"E123\"}}"
+        ],
+        "action_turns": [
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "wrong_tool_or_arguments",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "f3179c61aab1595dccc2792862fa015b014a4c65ee425b5765fa99b41ca556f9",
+            "66c2a73b19b009de58adf205b7b66a4695de4e70edad8f6a4807a0ba074dd2c7"
+          ],
+          "tool_sequence": [
+            "inspect_test",
+            "read_failure_log"
+          ]
+        },
+        "diagnosis": "wrong_tool_or_arguments",
+        "controlled_recovery": {
+          "pair_id": "T003",
+          "condition": "clean",
+          "planned": 0,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_333611cd2f6c4b128cba338e647f2bf6\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T003"
+              }
+            },
+            "observation": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "log_id": "L003"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\",\"evidence\":\"E123\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+                "location": "/home/runner/work/_temp_/tmp_1295684721/report.py:123",
+                "evidence": "E123"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "T003-fault": {
+      "task": {
+        "id": "T003-fault",
+        "group": "T003",
+        "family": "pytest_diagnosis",
+        "system_prompt": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。",
+        "source_sha256": "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649",
+        "tools": {
+          "inspect_test": {
+            "name": "inspect_test",
+            "description": "根据 case_id 读取失败用例的名称和日志编号",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "case_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "read_failure_log": {
+            "name": "read_failure_log",
+            "description": "根据 log_id 读取该用例的原始 pytest 失败日志",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "log_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "log_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "state": {
+          "read_only_tables": {
+            "inspect_test": {
+              "T003": {
+                "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+                "log_id": "L003"
+              }
+            },
+            "read_failure_log": {
+              "L003": {
+                "log": "tests/test_test_diagnosis.py:88: in test_all_regressions_in_report_and_viewer_including_legacy_reports\n    server = make_server(port=0, comparison_path=file)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: make_server() got an unexpected keyword argument 'comparison_path'"
+              }
+            }
+          },
+          "fault_plan": [
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L003"
+              }
+            }
+          ]
+        },
+        "user": "诊断测试报告中的 T003。先查询用例，再根据返回的日志编号读取日志。给出 test（报告中的用例名）、location（日志中最后一个 Python 文件路径:行号）、evidence（第一条 E 行去掉开头 E 和两端空白，保留其余原文）。",
+        "max_actions": 4,
+        "goal": {
+          "terminal": {
+            "type": "answer",
+            "value": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "location": "tests/test_test_diagnosis.py:88",
+              "evidence": "TypeError: make_server() got an unexpected keyword argument 'comparison_path'"
+            }
+          },
+          "required_calls": [
+            {
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T003"
+              }
+            },
+            {
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "L003"
+              }
+            }
+          ],
+          "enforce_call_order": true,
+          "require_observation_between_calls": true
+        },
+        "recovery": {
+          "pair_id": "T003",
+          "condition": "fault"
+        },
+        "reference_trace": [
+          {
+            "type": "call",
+            "tool": "inspect_test",
+            "arguments": {
+              "case_id": "T003"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L003"
+            }
+          },
+          {
+            "type": "call",
+            "tool": "read_failure_log",
+            "arguments": {
+              "log_id": "L003"
+            }
+          },
+          {
+            "type": "answer",
+            "value": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "location": "tests/test_test_diagnosis.py:88",
+              "evidence": "TypeError: make_server() got an unexpected keyword argument 'comparison_path'"
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_22b5bfdf01a341cda56f0ea6189e492d\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}},{\"id\":\"call_0989e86fc34e438bb8cac388b6812ff6\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+          "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\",\"evidence\":\"E123\"}}"
+        ],
+        "action_turns": [
+          0,
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "not_found",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "b610a712adf557cabf836db7d3bf66d17646c509c9d715e37820f308d0bc1ecf",
+            "c6f04b4db7b21da443d8c60180c4a6044222ee8e24c33499dec29650c63e6922"
+          ]
+        },
+        "diagnosis": "not_found",
+        "controlled_recovery": {
+          "pair_id": "T003",
+          "condition": "fault",
+          "planned": 1,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_22b5bfdf01a341cda56f0ea6189e492d\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}},{\"id\":\"call_0989e86fc34e438bb8cac388b6812ff6\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T003"
+              }
+            },
+            "observation": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "log_id": "L003"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"read_failure_log\",\"arguments\":{\"log_id\":\"1234567890abcdef\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_22b5bfdf01a341cda56f0ea6189e492d\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}},{\"id\":\"call_0989e86fc34e438bb8cac388b6812ff6\",\"type\":\"function\",\"function\":{\"name\":\"read_failure_log\",\"arguments\":\"{\\\"log_id\\\":\\\"1234567890abcdef\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "read_failure_log",
+              "arguments": {
+                "log_id": "1234567890abcdef"
+              }
+            },
+            "observation": {
+              "error": "not_found"
+            }
+          },
+          {
+            "action_index": 2,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\",\"evidence\":\"E123\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1jxqzg.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+                "location": "/home/runner/work/_temp_/tmp_1jxqzg.py:123",
+                "evidence": "E123"
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "protocol": "chat_tools",
+        "raw_outputs": [
+          "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_757ffd6dab85418a843197918da50074\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}}]}",
+          "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}"
+        ],
+        "actions": [
+          "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+          "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\",\"evidence\":\"E123\"}}"
+        ],
+        "action_turns": [
+          0,
+          1
+        ],
+        "success": false,
+        "failure": "wrong_tool_or_arguments",
+        "chat_requests": {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "system_suffix": "收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "initial_system": "你是测试失败诊断助手。通过提供的工具读取报告和日志，再回答用户。最终只输出 {\"type\":\"answer\",\"value\":{\"test\":\"用例名\",\"location\":\"路径:行号\",\"evidence\":\"断言证据\"}}。\n收到明确可重试的错误后，使用同一工具和原参数重试一次。读取成功后再给最终答案，严格复制日志中的字段。",
+          "turn_sha256": [
+            "f3179c61aab1595dccc2792862fa015b014a4c65ee425b5765fa99b41ca556f9",
+            "2ab3fa27f5c608f26f64ebb0e6d87c3fd9f9f634bb1770cef0cb9a530b152c7a"
+          ],
+          "tool_sequence": [
+            "inspect_test",
+            "read_failure_log"
+          ]
+        },
+        "diagnosis": "wrong_tool_or_arguments",
+        "controlled_recovery": {
+          "pair_id": "T003",
+          "condition": "fault",
+          "planned": 1,
+          "injected": 0,
+          "observed_retries": 0,
+          "recovered": false,
+          "events": []
+        },
+        "timeline": [
+          {
+            "action_index": 0,
+            "generation_turn": 0,
+            "raw_action": "{\"type\":\"call\",\"tool\":\"inspect_test\",\"arguments\":{\"case_id\":\"T003\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_757ffd6dab85418a843197918da50074\",\"type\":\"function\",\"function\":{\"name\":\"inspect_test\",\"arguments\":\"{\\\"case_id\\\":\\\"T003\\\"}\"}}]}",
+            "kind": "call",
+            "action": {
+              "type": "call",
+              "tool": "inspect_test",
+              "arguments": {
+                "case_id": "T003"
+              }
+            },
+            "observation": {
+              "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+              "log_id": "L003"
+            }
+          },
+          {
+            "action_index": 1,
+            "generation_turn": 1,
+            "raw_action": "{\"type\":\"answer\",\"value\":{\"test\":\"test_all_regressions_in_report_and_viewer_including_legacy_reports\",\"location\":\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\",\"evidence\":\"E123\"}}",
+            "executed": true,
+            "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"test\\\":\\\"test_all_regressions_in_report_and_viewer_including_legacy_reports\\\",\\\"location\\\":\\\"/home/runner/work/_temp_/tmp_1295684721/report.py:123\\\",\\\"evidence\\\":\\\"E123\\\"}}\"}",
+            "kind": "answer",
+            "action": {
+              "type": "answer",
+              "value": {
+                "test": "test_all_regressions_in_report_and_viewer_including_legacy_reports",
+                "location": "/home/runner/work/_temp_/tmp_1295684721/report.py:123",
+                "evidence": "E123"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "verification_environment": {
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "precision": "float32",
+    "device": "cpu",
+    "model_server": "scripts/serve_cpu_model.py",
+    "temperature": 0,
+    "git_commit": "8e13eeabdb142fdebaa1040ddde1671b274b1ecf",
+    "junit_sha256": "de8548f9b100131f6c12a432224161ae9715cb85809ef96ceeaa71c7f2961649"
+  }
+}

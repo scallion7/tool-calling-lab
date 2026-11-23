@@ -1,0 +1,2870 @@
+{
+  "verification_environment": {
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "precision": "float32",
+    "device": "cpu",
+    "model_server": "scripts/serve_cpu_model.py",
+    "temperature": 0,
+    "git_commit": "8e13eeabdb142fdebaa1040ddde1671b274b1ecf"
+  },
+  "comparisons": {
+    "json_answer": {
+      "suite": "cpu-arithmetic-v1",
+      "suite_sha256": "cf254d8fbada4f08834b337e81126f01aece94624ee5ce931c367628d25fda7c",
+      "baseline": {
+        "kind": "chat_endpoint",
+        "protocol": "chat_tools",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "config_sha256": "f0996d047329ae0dfd1d8fa8ab3ff9b124b2da2383a062f6d7d4ab05c08e86ba",
+        "omit_tools": [
+          "calculate_integer"
+        ],
+        "successes": 0,
+        "tasks": 6,
+        "success_rate": 0.0,
+        "fault_assignment_success": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recovery_given_exposure": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "arithmetic_diagnostics": {
+          "order_reads": 6,
+          "calculator_results": 0,
+          "valid_integer_answers": 0
+        }
+      },
+      "candidate": {
+        "kind": "chat_endpoint",
+        "protocol": "chat_tools",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "config_sha256": "ae3b5a433d68ce2636647994961b6f629a700eb82c55f19fd750bef551478903",
+        "successes": 0,
+        "tasks": 6,
+        "success_rate": 0.0,
+        "fault_assignment_success": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recovery_given_exposure": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "arithmetic_diagnostics": {
+          "order_reads": 6,
+          "calculator_results": 0,
+          "valid_integer_answers": 0
+        }
+      },
+      "delta_success_rate": 0.0,
+      "delta_fault_assignment_success_rate": null,
+      "delta_recovery_given_exposure": null,
+      "improved_task_ids": [],
+      "regressed_task_ids": [],
+      "first_regression": null,
+      "additional_regressions": {},
+      "other_live_cases": {
+        "cpu-arithmetic-01": {
+          "task": {
+            "id": "cpu-arithmetic-01",
+            "group": "add",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU01，用订单里的 price_cents 和 shipping_cents 计算商品价与运费之和。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU01": {
+                  "price_cents": 18765,
+                  "shipping_cents": 8764
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 27529
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU01"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU01"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 27529
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_2052c92fe0374cee8f3a19763e7ffb7d\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 27539 分（18765 + 8764 = 27539）。所以，总金额是 27539。 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":27539}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "700f6f3e8b65e03e3bd845aede6299ebed8a885d08a937427d261de2fd600089",
+                "b8cfa7a46e79250b3392eb5ca2dec777fe5c6c15e0b5afdf8863da6956a65148"
+              ],
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_2052c92fe0374cee8f3a19763e7ffb7d\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU01"
+                  }
+                },
+                "observation": {
+                  "price_cents": 18765,
+                  "shipping_cents": 8764
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 27539 分（18765 + 8764 = 27539）。所以，总金额是 27539。 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":27539}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_fc6189e5dbd24634b6c77d386b9a77e5\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\" getOrder 的结果如下：价格为 18765 分，运费为 8764 分。总金额为 27529 分。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "cb9d03e03c1ea975d38251d43c3733baf8e48c1f87cf37fa945da73aa7ec696a",
+                "aac02c54daf9fde432eb0affe0b9487dc4cac8751db96a8a3050d4d7af0e5e1e"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_fc6189e5dbd24634b6c77d386b9a77e5\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU01"
+                  }
+                },
+                "observation": {
+                  "price_cents": 18765,
+                  "shipping_cents": 8764
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\" getOrder 的结果如下：价格为 18765 分，运费为 8764 分。总金额为 27529 分。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-02": {
+          "task": {
+            "id": "cpu-arithmetic-02",
+            "group": "add",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU02，用订单里的 price_cents 和 shipping_cents 计算商品价与运费之和。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU02": {
+                  "price_cents": 53978,
+                  "shipping_cents": 1598
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 55576
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU02"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU02"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 55576
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_6e43e1211d1d419a9b655bb6b8177bea\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 53978 分，运费为 1598 分。因此，商品价与运费之和为：\\n\\n53978 + 1598 = 55576 分\\n\\n所以，总金额为 55576 分。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "5de134a11017d171f59a98382a7ac6e1d9e7759e04e92c860b0fa265b489921c",
+                "e362785ad840627f95ee77acfc4198ec958f079224712568d6ac2edff5e32955"
+              ],
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_6e43e1211d1d419a9b655bb6b8177bea\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU02"
+                  }
+                },
+                "observation": {
+                  "price_cents": 53978,
+                  "shipping_cents": 1598
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 53978 分，运费为 1598 分。因此，商品价与运费之和为：\\n\\n53978 + 1598 = 55576 分\\n\\n所以，总金额为 55576 分。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_36f01b7b701b40cd8917c5585f090dde\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\" getOrder 的结果如下：订单价格为 53978 分，运费为 1598 分。总金额为 65576 分。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "f35508d57b2809acf2efac6fb9c31d17ecd3f4c5e28b04e2283f24038b37f07e",
+                "b04ae8dffba3de61734e087186c9500d2bf76d47a132c0a54a69e2dbf1070b74"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_36f01b7b701b40cd8917c5585f090dde\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU02"
+                  }
+                },
+                "observation": {
+                  "price_cents": 53978,
+                  "shipping_cents": 1598
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\" getOrder 的结果如下：订单价格为 53978 分，运费为 1598 分。总金额为 65576 分。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-03": {
+          "task": {
+            "id": "cpu-arithmetic-03",
+            "group": "subtract",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU03，用订单里的 price_cents 和 discount_cents 计算商品价减去折扣。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU03": {
+                  "price_cents": 48327,
+                  "discount_cents": 6978
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 41349
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU03"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU03"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 41349
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_9089df07c3ea44199f6d885aacc98bcd\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 48327 分，优惠金额为 6978 分。因此，商品价减去折扣后的总金额为：\\n\\n\\\\( \\\\text{total} = \\\\text{价格} - \\\\text{折扣} \\\\)\\n\\n将给定的数值代入公式中得：\\n\\n\\\\( \\\\text{total} = 48327 - 6978 = 41349 \\\\) 分\\n\\n所以，最终结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":41349}}。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "f0f2d28252bbfaa3f27325e54781585f123098a82a63d03d2fe8a3dbd811f1b3",
+                "c907480371da86032c40e9408c97519655048000f8a09a8fa4695539532bc5bf"
+              ],
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_9089df07c3ea44199f6d885aacc98bcd\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU03"
+                  }
+                },
+                "observation": {
+                  "price_cents": 48327,
+                  "discount_cents": 6978
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 48327 分，优惠金额为 6978 分。因此，商品价减去折扣后的总金额为：\\n\\n\\\\( \\\\text{total} = \\\\text{价格} - \\\\text{折扣} \\\\)\\n\\n将给定的数值代入公式中得：\\n\\n\\\\( \\\\text{total} = 48327 - 6978 = 41349 \\\\) 分\\n\\n所以，最终结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":41349}}。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_5b183cf47d3340cbb6d6669072ef5b0d\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 48327 分，优惠金额为 6978 分。计算商品价减去折扣后的总金额如下：\\n\\n```json\\n{\\n  \\\"type\\\": \\\"answer\\\",\\n  \\\"value\\\": {\\n    \\\"total\\\": calculate_integer(\\\"subtract\\\", 48327, 6978)\\n  }\\n}\\n```\\n\\n经过计算，结果为：11349分。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "b40c0bbde5aab15695953fc51c05d7fb8ec52191ec8ed5d85d898b292ea38b7f",
+                "211310f687c33f5246a47a175d3b33872fd335061b73b3ab64ed25e5dc8a334d"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_5b183cf47d3340cbb6d6669072ef5b0d\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU03"
+                  }
+                },
+                "observation": {
+                  "price_cents": 48327,
+                  "discount_cents": 6978
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 48327 分，优惠金额为 6978 分。计算商品价减去折扣后的总金额如下：\\n\\n```json\\n{\\n  \\\"type\\\": \\\"answer\\\",\\n  \\\"value\\\": {\\n    \\\"total\\\": calculate_integer(\\\"subtract\\\", 48327, 6978)\\n  }\\n}\\n```\\n\\n经过计算，结果为：11349分。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-04": {
+          "task": {
+            "id": "cpu-arithmetic-04",
+            "group": "subtract",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU04，用订单里的 price_cents 和 discount_cents 计算商品价减去折扣。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU04": {
+                  "price_cents": 70283,
+                  "discount_cents": 9139
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 61144
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU04"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU04"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 61144
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_9ae25eb25aad4188bca74fcb7ceca194\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 70283 分，优惠金额为 9139 分。因此，商品价减去折扣后的总金额为：\\n\\n\\\\( \\\\text{total} = \\\\text{价格} - \\\\text{折扣} \\\\)\\n\\n将给定的数值代入公式中得：\\n\\n\\\\( \\\\text{total} = 70283 - 9139 = 61144 \\\\) 分\\n\\n所以，最终结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "e92de5a1cf5927dbf43adb25bd30c42368eea17b0e68610292b6de711b1951c2",
+                "2adc30bc54dc31e5886d7a231f2a8dcdd11d33c4bcca641481e0aa7c591b4f3a"
+              ],
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_9ae25eb25aad4188bca74fcb7ceca194\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU04"
+                  }
+                },
+                "observation": {
+                  "price_cents": 70283,
+                  "discount_cents": 9139
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 70283 分，优惠金额为 9139 分。因此，商品价减去折扣后的总金额为：\\n\\n\\\\( \\\\text{total} = \\\\text{价格} - \\\\text{折扣} \\\\)\\n\\n将给定的数值代入公式中得：\\n\\n\\\\( \\\\text{total} = 70283 - 9139 = 61144 \\\\) 分\\n\\n所以，最终结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_eb3ea4235142450ea69df9b3497dd178\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询结果，订单的总价为 70283 分，优惠金额为 9139 分。计算商品价减去折扣后的总金额如下：\\n\\n\\\\[ \\\\text{total} = \\\\text{价格（分）} - \\\\text{折扣（分）} \\\\]\\n\\n\\\\[ \\\\text{total} = 70283 - 9139 = 61144 \\\\]\\n\\n所以，最终的结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "1647c6dea37dbbc3835c61fe6367a3a099f8b379b7d4656d3e97b7aa969541a0",
+                "6ba357e5659ee67e149af21abc78b056c52ab463cf4f155f48ced5573dcda78d"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_eb3ea4235142450ea69df9b3497dd178\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU04"
+                  }
+                },
+                "observation": {
+                  "price_cents": 70283,
+                  "discount_cents": 9139
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询结果，订单的总价为 70283 分，优惠金额为 9139 分。计算商品价减去折扣后的总金额如下：\\n\\n\\\\[ \\\\text{total} = \\\\text{价格（分）} - \\\\text{折扣（分）} \\\\]\\n\\n\\\\[ \\\\text{total} = 70283 - 9139 = 61144 \\\\]\\n\\n所以，最终的结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-05": {
+          "task": {
+            "id": "cpu-arithmetic-05",
+            "group": "multiply",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU05，用订单里的 unit_cents 和 quantity 计算单价乘以件数。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU05": {
+                  "unit_cents": 1387,
+                  "quantity": 43
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 59641
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU05"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU05"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 59641
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_7edf1e5ffbf54f3db8d4bd2dd12848ae\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 1387 分，数量为 43 件。因此，总金额为：\\n1387 * 43 = 60291 分\\n\\n转换为元和角后，总金额为：\\n602.91 元\\n\\n所以，最终结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":60291}}。\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "dd91e8112539a9da02be9c8821257f3641665c64f5765c382b166a13c68e3577",
+                "97bc2839cb31d26b5fb1eef62c0904dbd198f8b6b0126e5a7514b375c80be6f6"
+              ],
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_7edf1e5ffbf54f3db8d4bd2dd12848ae\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU05"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 1387,
+                  "quantity": 43
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 1387 分，数量为 43 件。因此，总金额为：\\n1387 * 43 = 60291 分\\n\\n转换为元和角后，总金额为：\\n602.91 元\\n\\n所以，最终结果是 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":60291}}。\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_775490b56dd7496cbba6ae33f24eeb72\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询结果，订单的单位价格为 1387 分，数量为 43。现在我们来计算总价：\\n\\n单价 = 单位价格 × 数量\\n总价 = 单价 × 数量\\n\\n所以，总金额（total）= 1387 × 43 = 60291 分。\\n\\n转换为元：\\n60291 分 / 100 = 602.91 元\\n\\n最终答案：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":60291}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "506937605f1f029237c1358ccc48473f13680b3e86d0fda541e4462b0c2cdcc7",
+                "0e67672952ae277bb0f926ead0adda2122390beb9cc680997abfce6ffd953b72"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_775490b56dd7496cbba6ae33f24eeb72\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU05"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 1387,
+                  "quantity": 43
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询结果，订单的单位价格为 1387 分，数量为 43。现在我们来计算总价：\\n\\n单价 = 单位价格 × 数量\\n总价 = 单价 × 数量\\n\\n所以，总金额（total）= 1387 × 43 = 60291 分。\\n\\n转换为元：\\n60291 分 / 100 = 602.91 元\\n\\n最终答案：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":60291}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-06": {
+          "task": {
+            "id": "cpu-arithmetic-06",
+            "group": "multiply",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU06，用订单里的 unit_cents 和 quantity 计算单价乘以件数。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU06": {
+                  "unit_cents": 2763,
+                  "quantity": 73
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 201699
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU06"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU06"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 201699
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_7384359e28de4db48c589a76193ea5c3\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 2763 分，数量为 73 件。因此，总金额为：\\n2763 * 73 = 198,549 分\\n\\n转换为元和角后，总金额为：\\n198.549 元（约等于 198 元）\\n\\n所以，最终结果如下：\\n\\n```json\\n{\\n  \\\"type\\\": \\\"answer\\\",\\n  \\\"value\\\": {\\n    \\\"total\\\": 198549\\n  }\\n}\\n```\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "8f72ad95682c41bb752d63cacde50c2cfc2e3d29762914cd1f169b17747509df",
+                "e879cd9404d6d111736d542cce9b3a99358e63c9609e4b446b8e5c29e8b30393"
+              ],
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_7384359e28de4db48c589a76193ea5c3\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU06"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 2763,
+                  "quantity": 73
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 2763 分，数量为 73 件。因此，总金额为：\\n2763 * 73 = 198,549 分\\n\\n转换为元和角后，总金额为：\\n198.549 元（约等于 198 元）\\n\\n所以，最终结果如下：\\n\\n```json\\n{\\n  \\\"type\\\": \\\"answer\\\",\\n  \\\"value\\\": {\\n    \\\"total\\\": 198549\\n  }\\n}\\n```\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_0a1f327589ac4511846d81c4c043f567\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询结果，订单的单位价格为 2763 分，数量为 73。现在我们来计算总价：\\n\\n单价 = 单位价格 × 数量\\n单价 = 2763 分 × 73\\n\\n我们将这个计算结果传递给另一个函数进行处理。\\n<tool_call>\\n{\\\"name\\\": \\\"calculate_integer\\\", \\\"arguments\\\": {\\\"operation\\\": \\\"multiply\\\", \\\"left\\\": 2763, \\\"right\\\": 73}}\\n</tool_call>\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+              "turn_sha256": [
+                "dd22117c2e74ead38254b15b1f1e3b128fe7caf28e505679e1f30a6083e2019c",
+                "708ba35ac43d2a965e2a548dff7257a4a48b11dfab928b1c9f01c089e2cf684b"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_0a1f327589ac4511846d81c4c043f567\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU06"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 2763,
+                  "quantity": 73
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询结果，订单的单位价格为 2763 分，数量为 73。现在我们来计算总价：\\n\\n单价 = 单位价格 × 数量\\n单价 = 2763 分 × 73\\n\\n我们将这个计算结果传递给另一个函数进行处理。\\n<tool_call>\\n{\\\"name\\\": \\\"calculate_integer\\\", \\\"arguments\\\": {\\\"operation\\\": \\\"multiply\\\", \\\"left\\\": 2763, \\\"right\\\": 73}}\\n</tool_call>\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "structured_answer": {
+      "suite": "cpu-arithmetic-v1",
+      "suite_sha256": "cf254d8fbada4f08834b337e81126f01aece94624ee5ce931c367628d25fda7c",
+      "baseline": {
+        "kind": "chat_endpoint",
+        "protocol": "chat_tools",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "config_sha256": "e2ce9e74b34bf2409f2ed758aafac6c2e052d6c39ef5ac6af6f14dfc3b27763d",
+        "answer_field": "total",
+        "omit_tools": [
+          "calculate_integer"
+        ],
+        "successes": 0,
+        "tasks": 6,
+        "success_rate": 0.0,
+        "fault_assignment_success": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recovery_given_exposure": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "arithmetic_diagnostics": {
+          "order_reads": 6,
+          "calculator_results": 0,
+          "valid_integer_answers": 0
+        }
+      },
+      "candidate": {
+        "kind": "chat_endpoint",
+        "protocol": "chat_tools",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "config_sha256": "213cc0c52965697a917eb04417f8f3cded295568368b8b7f25583b61c5d31ea0",
+        "answer_field": "total",
+        "successes": 0,
+        "tasks": 6,
+        "success_rate": 0.0,
+        "fault_assignment_success": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "recovery_given_exposure": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "arithmetic_diagnostics": {
+          "order_reads": 6,
+          "calculator_results": 6,
+          "valid_integer_answers": 0
+        }
+      },
+      "delta_success_rate": 0.0,
+      "delta_fault_assignment_success_rate": null,
+      "delta_recovery_given_exposure": null,
+      "improved_task_ids": [],
+      "regressed_task_ids": [],
+      "first_regression": null,
+      "additional_regressions": {},
+      "other_live_cases": {
+        "cpu-arithmetic-01": {
+          "task": {
+            "id": "cpu-arithmetic-01",
+            "group": "add",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU01，用订单里的 price_cents 和 shipping_cents 计算商品价与运费之和。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU01": {
+                  "price_cents": 18765,
+                  "shipping_cents": 8764
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 27529
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU01"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU01"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 27529
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_a324bfe9b51e4980b9d1a1850e2a7266\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 27539 分（18765 + 8764 = 27539）。所以，商品价与运费之和为 27539。 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":27539}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "5369c144a7f5fa9947e5ab48bce65965a1e7f5f373578b00a444c6d0eeba1cf6",
+                "1b6e88545cd1b8e7ecc818e85f8088677f3a8bba1064d9249589641de895a465"
+              ],
+              "answer_field": "total",
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_a324bfe9b51e4980b9d1a1850e2a7266\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU01"
+                  }
+                },
+                "observation": {
+                  "price_cents": 18765,
+                  "shipping_cents": 8764
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 27539 分（18765 + 8764 = 27539）。所以，商品价与运费之和为 27539。 {\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":27539}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d359da63c04a4d3a900f97b155f34e6b\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_35812ecce07a49338f8f7de6c007a5d9\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"add\\\",\\\"left\\\":18765,\\\"right\\\":8764}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":27529}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+              "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"add\",\"left\":18765,\"right\":8764}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1,
+              2
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "6edd4ce7d8d17795083d6e281e626b77645b4b18cbc4bc06cc0b1630a104b568",
+                "3583e9bd8af43dba331a90510299af811b43aa33736f9954d06e9d5e6cf1a524",
+                "76d18b41c6bc618936ca9266bbe32f860ead554eda7ec059c56b2ad059e2e8d4"
+              ],
+              "answer_field": "total"
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU01\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d359da63c04a4d3a900f97b155f34e6b\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU01\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU01"
+                  }
+                },
+                "observation": {
+                  "price_cents": 18765,
+                  "shipping_cents": 8764
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"add\",\"left\":18765,\"right\":8764}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_35812ecce07a49338f8f7de6c007a5d9\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"add\\\",\\\"left\\\":18765,\\\"right\\\":8764}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "calculate_integer",
+                  "arguments": {
+                    "operation": "add",
+                    "left": 18765,
+                    "right": 8764
+                  }
+                },
+                "observation": {
+                  "result": 27529
+                }
+              },
+              {
+                "action_index": 2,
+                "generation_turn": 2,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":27529}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-02": {
+          "task": {
+            "id": "cpu-arithmetic-02",
+            "group": "add",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU02，用订单里的 price_cents 和 shipping_cents 计算商品价与运费之和。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU02": {
+                  "price_cents": 53978,
+                  "shipping_cents": 1598
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 55576
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU02"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU02"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 55576
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_e1ac45fdc10347f2ac38cc4597a7d55d\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 53978 分，运费为 1598 分。所以商品价与运费之和为：\\n\\n53978 + 1598 = 55576 分\\n\\n最终答案：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":55576}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "e870404bafdc558f8b355544f7a27bbaf05a6d604e9b7387d929abc64a9b541b",
+                "2f4b9a12771e4dd07004dfc8d1371b73cc15a2bb8ae87dee284c2b9b5d7aecc4"
+              ],
+              "answer_field": "total",
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_e1ac45fdc10347f2ac38cc4597a7d55d\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU02"
+                  }
+                },
+                "observation": {
+                  "price_cents": 53978,
+                  "shipping_cents": 1598
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 53978 分，运费为 1598 分。所以商品价与运费之和为：\\n\\n53978 + 1598 = 55576 分\\n\\n最终答案：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":55576}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_9bbaa9e8b5f84aad8bf3818f7e0bea00\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_4ad764d0d54943369926cc6ab6d9de20\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"add\\\",\\\"left\\\":53978,\\\"right\\\":1598}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":55576}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+              "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"add\",\"left\":53978,\"right\":1598}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1,
+              2
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "8d1de0702898bbe24c1cb0200135b4bdc4f6739f43f7ce3bed69a8b7a1dd44a8",
+                "ee1903ecc34c6818e6e494ca78e18570ac18726d8bc52349cfef93708a90b41a",
+                "cec25ec0bd3cb3f7b4781bec56ddf5fbc09a6973fb18d1eac5ffc2484a901ee7"
+              ],
+              "answer_field": "total"
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU02\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_9bbaa9e8b5f84aad8bf3818f7e0bea00\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU02\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU02"
+                  }
+                },
+                "observation": {
+                  "price_cents": 53978,
+                  "shipping_cents": 1598
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"add\",\"left\":53978,\"right\":1598}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_4ad764d0d54943369926cc6ab6d9de20\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"add\\\",\\\"left\\\":53978,\\\"right\\\":1598}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "calculate_integer",
+                  "arguments": {
+                    "operation": "add",
+                    "left": 53978,
+                    "right": 1598
+                  }
+                },
+                "observation": {
+                  "result": 55576
+                }
+              },
+              {
+                "action_index": 2,
+                "generation_turn": 2,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":55576}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-03": {
+          "task": {
+            "id": "cpu-arithmetic-03",
+            "group": "subtract",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU03，用订单里的 price_cents 和 discount_cents 计算商品价减去折扣。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU03": {
+                  "price_cents": 48327,
+                  "discount_cents": 6978
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 41349
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU03"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU03"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 41349
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_92655a10e2c3423a860bd462c211cad1\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 48327 分，优惠金额为 6978 分。计算商品价减去折扣后的总金额如下：\\n\\n\\\\[ \\\\text{total} = \\\\text{价格（分）} - \\\\text{折扣（分）} \\\\]\\n\\n\\\\[ \\\\text{total} = 48327 - 6978 = 41349 \\\\]\\n\\n所以，最终结果是：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":41349}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "f3cb15f1f48d7437307861e0696edc272cd88f30624c5b4ffb5ccfb0e9694f22",
+                "2ef8cde9117a755587f026ffe0d41deeec41f6c2fe085cf091b467a3e35a0033"
+              ],
+              "answer_field": "total",
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_92655a10e2c3423a860bd462c211cad1\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU03"
+                  }
+                },
+                "observation": {
+                  "price_cents": 48327,
+                  "discount_cents": 6978
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 48327 分，优惠金额为 6978 分。计算商品价减去折扣后的总金额如下：\\n\\n\\\\[ \\\\text{total} = \\\\text{价格（分）} - \\\\text{折扣（分）} \\\\]\\n\\n\\\\[ \\\\text{total} = 48327 - 6978 = 41349 \\\\]\\n\\n所以，最终结果是：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":41349}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_2351383a4389467095cec4c1bd7e7784\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_5fc9a72f58804ddf8392219fbb4bf043\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"subtract\\\",\\\"left\\\":48327,\\\"right\\\":6978}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":41349}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+              "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"subtract\",\"left\":48327,\"right\":6978}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1,
+              2
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "3c2e65cf65b80ca4eaffe5f26df03bfbc772c3a6a0f56749077b375ec1d082e4",
+                "e88882c589dc88dbc0f04cbe04994175cea26f7788eb56d7deb3b507c30d7cb2",
+                "a9c4f17de2a2d48030f4b4ed0f7312e40d2a7f41506cf361a9ba01a22170acd0"
+              ],
+              "answer_field": "total"
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU03\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_2351383a4389467095cec4c1bd7e7784\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU03\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU03"
+                  }
+                },
+                "observation": {
+                  "price_cents": 48327,
+                  "discount_cents": 6978
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"subtract\",\"left\":48327,\"right\":6978}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_5fc9a72f58804ddf8392219fbb4bf043\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"subtract\\\",\\\"left\\\":48327,\\\"right\\\":6978}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "calculate_integer",
+                  "arguments": {
+                    "operation": "subtract",
+                    "left": 48327,
+                    "right": 6978
+                  }
+                },
+                "observation": {
+                  "result": 41349
+                }
+              },
+              {
+                "action_index": 2,
+                "generation_turn": 2,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":41349}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-04": {
+          "task": {
+            "id": "cpu-arithmetic-04",
+            "group": "subtract",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU04，用订单里的 price_cents 和 discount_cents 计算商品价减去折扣。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU04": {
+                  "price_cents": 70283,
+                  "discount_cents": 9139
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 61144
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU04"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU04"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 61144
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_302ab52016394202a95c571b070796ce\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 70283 分，优惠金额为 9139 分。计算商品价减去折扣后的总金额如下：\\n\\n\\\\[ \\\\text{total} = \\\\text{价格（分）} - \\\\text{折扣（分）} \\\\]\\n\\n\\\\[ \\\\text{total} = 70283 - 9139 = 61144 \\\\]\\n\\n所以，最终结果是：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "99e79b516a62cace0ea5bfdde9d9c4e95666452a0187373890a2731bbc92d975",
+                "c31ce90bf391b6a523d369039667de6ebd58305f832ebc3e0c0d3d3ae3cd6403"
+              ],
+              "answer_field": "total",
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_302ab52016394202a95c571b070796ce\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU04"
+                  }
+                },
+                "observation": {
+                  "price_cents": 70283,
+                  "discount_cents": 9139
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的总价为 70283 分，优惠金额为 9139 分。计算商品价减去折扣后的总金额如下：\\n\\n\\\\[ \\\\text{total} = \\\\text{价格（分）} - \\\\text{折扣（分）} \\\\]\\n\\n\\\\[ \\\\text{total} = 70283 - 9139 = 61144 \\\\]\\n\\n所以，最终结果是：{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_962990fe4b254effb0e107b550afea50\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_355313261bbf471ca1397b7b86d85778\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"subtract\\\",\\\"left\\\":70283,\\\"right\\\":9139}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+              "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"subtract\",\"left\":70283,\"right\":9139}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1,
+              2
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "6b81c007a3be2a58c0dd601d9ae7cdfc33a3f3ea96511476d9c44629f079cdcf",
+                "b6f4747e59e2cdc346e6681a81be9cb1d709de46a3b831fc1810fd103f92a9ce",
+                "454850d7c026786c02c6ae3daf86749353f16a958e6413312abf3102aa764100"
+              ],
+              "answer_field": "total"
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU04\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_962990fe4b254effb0e107b550afea50\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU04\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU04"
+                  }
+                },
+                "observation": {
+                  "price_cents": 70283,
+                  "discount_cents": 9139
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"subtract\",\"left\":70283,\"right\":9139}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_355313261bbf471ca1397b7b86d85778\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"subtract\\\",\\\"left\\\":70283,\\\"right\\\":9139}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "calculate_integer",
+                  "arguments": {
+                    "operation": "subtract",
+                    "left": 70283,
+                    "right": 9139
+                  }
+                },
+                "observation": {
+                  "result": 61144
+                }
+              },
+              {
+                "action_index": 2,
+                "generation_turn": 2,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":61144}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-05": {
+          "task": {
+            "id": "cpu-arithmetic-05",
+            "group": "multiply",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU05，用订单里的 unit_cents 和 quantity 计算单价乘以件数。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU05": {
+                  "unit_cents": 1387,
+                  "quantity": 43
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 59641
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU05"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU05"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 59641
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_cc4409ed727f4dafb6f40a2d2619c742\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 1387 分，数量为 43 件。因此，总金额为：\\n1387 * 43 = 60291 分\\n\\n{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":60291}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "304e8874ab7dea779af2359284d8d152aee24d00c6031c5c7ccab64bda101b03",
+                "23532882b044331b080eb365a7982d495618adafc4d2a879116e996ed58c2413"
+              ],
+              "answer_field": "total",
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_cc4409ed727f4dafb6f40a2d2619c742\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU05"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 1387,
+                  "quantity": 43
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 1387 分，数量为 43 件。因此，总金额为：\\n1387 * 43 = 60291 分\\n\\n{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":60291}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_4fd5f1e34f9548dca2e38339568d13b1\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_cd4fa890ecc64545a2032a6b92e777ca\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"multiply\\\",\\\"left\\\":1387,\\\"right\\\":43}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":59641}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+              "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"multiply\",\"left\":1387,\"right\":43}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1,
+              2
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "abd6a910c279192d3965573c314a208cc67141e64baa9eb28126e1626eacbd99",
+                "46042b5fc1219d7f848789eacbaf66de78caa6a690696632bbfe28817ae69070",
+                "33e8ae597b5d2db3b76476c2c032c53443cf8528f09d9e537a1f532bf9a27bc0"
+              ],
+              "answer_field": "total"
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU05\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_4fd5f1e34f9548dca2e38339568d13b1\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU05\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU05"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 1387,
+                  "quantity": 43
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"multiply\",\"left\":1387,\"right\":43}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_cd4fa890ecc64545a2032a6b92e777ca\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"multiply\\\",\\\"left\\\":1387,\\\"right\\\":43}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "calculate_integer",
+                  "arguments": {
+                    "operation": "multiply",
+                    "left": 1387,
+                    "right": 43
+                  }
+                },
+                "observation": {
+                  "result": 59641
+                }
+              },
+              {
+                "action_index": 2,
+                "generation_turn": 2,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":59641}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        },
+        "cpu-arithmetic-06": {
+          "task": {
+            "id": "cpu-arithmetic-06",
+            "group": "multiply",
+            "family": "cpu_arithmetic",
+            "user": "查询订单 CPU06，用订单里的 unit_cents 和 quantity 计算单价乘以件数。金额单位是分，字段名 total。",
+            "system_prompt": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。",
+            "state": {
+              "orders": {
+                "CPU06": {
+                  "unit_cents": 2763,
+                  "quantity": 73
+                }
+              }
+            },
+            "tools": {
+              "get_order": {
+                "name": "get_order",
+                "description": "查询订单状态、金额、商品及签收天数",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "calculate_integer": {
+                "name": "calculate_integer",
+                "description": "计算两个整数，从左到右执行加法、减法或乘法，返回 result",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "subtract",
+                        "multiply"
+                      ]
+                    },
+                    "left": {
+                      "type": "integer"
+                    },
+                    "right": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_actions": 4,
+            "goal": {
+              "terminal": {
+                "type": "answer",
+                "value": {
+                  "total": 201699
+                }
+              },
+              "required_calls": [
+                {
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU06"
+                  }
+                }
+              ]
+            },
+            "reference_trace": [
+              {
+                "type": "call",
+                "tool": "get_order",
+                "arguments": {
+                  "order_id": "CPU06"
+                }
+              },
+              {
+                "type": "answer",
+                "value": {
+                  "total": 201699
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_6d3d811786f14dc287a34d42e8502a20\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 2763 分，数量为 73 件。因此，总金额为：\\n2763 * 73 = 198,549 分\\n\\n{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":198549}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "81368741692a6a8302e306c83983f6069181ed8a2c7e74b19cdc9af3a5a78563",
+                "9dc3cedcbf3491e9b74af173651385d5bef53c970687a43729ba4646027496e7"
+              ],
+              "answer_field": "total",
+              "omit_tools": [
+                "calculate_integer"
+              ]
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_6d3d811786f14dc287a34d42e8502a20\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU06"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 2763,
+                  "quantity": 73
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"根据查询到的信息，订单的单价为 2763 分，数量为 73 件。因此，总金额为：\\n2763 * 73 = 198,549 分\\n\\n{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":198549}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          },
+          "candidate": {
+            "protocol": "chat_tools",
+            "raw_outputs": [
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_383fd513e4bd474793a13cefea2fa93a\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d2ef9dab702d410f94de728f2675333a\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"multiply\\\",\\\"left\\\":2763,\\\"right\\\":73}\"}}]}",
+              "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":201699}}\"}"
+            ],
+            "actions": [
+              "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+              "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"multiply\",\"left\":2763,\"right\":73}}",
+              "PROTOCOL_ERROR"
+            ],
+            "action_turns": [
+              0,
+              1,
+              2
+            ],
+            "success": false,
+            "failure": "invalid_format",
+            "chat_requests": {
+              "model": "Qwen/Qwen2.5-1.5B-Instruct",
+              "system_suffix": "",
+              "initial_system": "先查询订单，再使用真实返回值计算。若提供计算工具，可以用工具计算。最终只输出 {\"type\":\"answer\",\"value\":{\"total\":整数}}。\n最终答复必须调用 submit_answer，提交整数 total，不输出文字或 JSON 答案。",
+              "turn_sha256": [
+                "f587fcfbab30daccfc59e0fe78ff9c3cc1a6e4fcc11b28dede4397cd709c2414",
+                "3eafd3311437d3bf5a2db8af0262097e2fec061671358122fa7e589bce145c30",
+                "aa2b376bf5f1e81ba54e7921a21443fbaab86ef919dc0fe055320377f9209f09"
+              ],
+              "answer_field": "total"
+            },
+            "diagnosis": "strict_format_failure",
+            "controlled_recovery": null,
+            "timeline": [
+              {
+                "action_index": 0,
+                "generation_turn": 0,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"get_order\",\"arguments\":{\"order_id\":\"CPU06\"}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_383fd513e4bd474793a13cefea2fa93a\",\"type\":\"function\",\"function\":{\"name\":\"get_order\",\"arguments\":\"{\\\"order_id\\\":\\\"CPU06\\\"}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "get_order",
+                  "arguments": {
+                    "order_id": "CPU06"
+                  }
+                },
+                "observation": {
+                  "unit_cents": 2763,
+                  "quantity": 73
+                }
+              },
+              {
+                "action_index": 1,
+                "generation_turn": 1,
+                "raw_action": "{\"type\":\"call\",\"tool\":\"calculate_integer\",\"arguments\":{\"operation\":\"multiply\",\"left\":2763,\"right\":73}}",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_d2ef9dab702d410f94de728f2675333a\",\"type\":\"function\",\"function\":{\"name\":\"calculate_integer\",\"arguments\":\"{\\\"operation\\\":\\\"multiply\\\",\\\"left\\\":2763,\\\"right\\\":73}\"}}]}",
+                "kind": "call",
+                "action": {
+                  "type": "call",
+                  "tool": "calculate_integer",
+                  "arguments": {
+                    "operation": "multiply",
+                    "left": 2763,
+                    "right": 73
+                  }
+                },
+                "observation": {
+                  "result": 201699
+                }
+              },
+              {
+                "action_index": 2,
+                "generation_turn": 2,
+                "raw_action": "PROTOCOL_ERROR",
+                "executed": true,
+                "raw_model_output": "{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"answer\\\",\\\"value\\\":{\\\"total\\\":201699}}\"}",
+                "kind": "invalid",
+                "action": null
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

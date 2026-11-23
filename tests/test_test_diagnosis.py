@@ -201,7 +201,7 @@ def test_structured_answer_schema_is_checked_before_scoring_and_replay(tmp_path,
                         "answer_field": "total", "omit_tools": ["read_failure_log"]})
     tasks = tmp_path / "tasks.jsonl"
     write_jsonl(tasks, [task])
-    for args, expected in (('{"total":17}', True), ('{"total":true}', False), ('{"total":"17"}', False),
+    for args, expected in (('{"total":17}', True), ('{"total":17.0}', False), ('{"total":true}', False), ('{"total":"17"}', False),
                            ('{"total":17,"extra":0}', False), ('{"total":18}', False)):
         def chat(_, payload, _protocol):
             specs = {tool["function"]["name"]: tool["function"]["parameters"] for tool in payload["tools"]}

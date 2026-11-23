@@ -82,6 +82,18 @@ tool-lab serve-demo --comparison comparison.json
 
 要诊断自己的项目，使用 `python -m pytest --tb=short --junitxml=pytest.xml` 采集结果，向 `--junit` 传入该文件。当前导入器支持在 JUnit 的 failure/error 正文中含 Python 位置和 `E` 证据行的 pytest 失败；遇到无法评分的用例会报出编号。引入其他只读查询时，可在任务 JSONL 的 `tools` 中声明一个单字符串参数的工具，在 `state.read_only_tables` 下以工具名、参数值索引返回对象，并用 `system_prompt` 提供场景指令。执行、故障注入和离线重放共用这份输入。
 
+### 按结果开放依赖工具
+
+在原生 `chat_tools` 模型配置中加入 `"tool_sequence":["inspect_test","read_failure_log"]` 后，首轮只提供用例查询。收到成功返回后，下一轮才能读取日志。临时错误保留当前工具供重试。模型若在一轮中发出任何尚未开放的调用，比较器拒绝整轮并保留原始输出。评分继续核对执行顺序、跨轮观察和日志证据。
+
+用 `tool-lab serve-demo --comparison reports/test_diagnosis_sequence.json` 浏览冻结对照。新版对照与 CPU 算术实验均可以离线重放。
+
+```bash
+.venv/bin/python scripts/run_cpu_interventions.py --verify
+```
+
+算术实验用同六道合成题交叉比较计算工具和答案提交方式。任务可以声明 `calculate_integer` 做加、减、乘，模型配置用 `omit_tools` 去掉该工具。配置 `"answer_field":"total"` 后，终止动作要求单独调用 `submit_answer`，只接受指定整数字段。比较器仍按原任务目标判断数值和所需工具证据。[算术对照与原始轨迹](reports/cpu_arithmetic.json)
+
 ## 技术贡献与展示顺序
 
 | 模块 | 实现的工程问题 | 入口 |
@@ -97,11 +109,11 @@ tool-lab serve-demo --comparison comparison.json
 ## 当前状态
 
 - R6已完成30项预定作业，包括6次LoRA训练和24次评测。专项组与随机组在正常测试上均为每种子5/48，未达到预定收益判据。故障测试保留每个种子全部32个故障分配任务。详见下方[R6结果](#r6-运算与严格输出)。
-- 项目累计280项运行，33个正式训练适配器，索引涵盖1,219个文件。R6在GPU 0执行，本轮计入0.99257 GPU小时，累计5.51641/12小时。一次评测的监督进程退出码缺失，完整输出经重放核验，按其0.25小时预留额保守计费。[运行索引](artifacts/manifests/runs.json)
-- 当前采用自动数据校验。最新实验核验记录见[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)，R5和早期阶段的审计可按本地提交追溯。
+- GPU 账本累计280项运行，33个正式训练适配器，索引涵盖1,219个文件。R6在GPU 0执行，本轮计入0.99257 GPU小时，累计5.51641/12小时。一次评测的监督进程退出码缺失，完整输出经重放核验，按其0.25小时预留额保守计费。[运行索引](artifacts/manifests/runs.json)
+- 当前采用自动数据校验。GPU 实验核验记录见[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)，R5和早期阶段的审计可按本地提交追溯。
 - R5实际运行 **48/48**：显式重试提示未满足预定收益判据。原始模型native两提示词的故障成功均0/24，正常成功从8/48降至5/48；完整结果与限制见下文。
 - 交互演示、独立安装、40题外部评分和现场模型入口均已验证。8项外部静态匹配为32–34/40；两个现场夹具分别展示真实失败与成功，不作为新的独立测试。
-- 本轮开发只提交本地 `main`。GitHub 已发布的 `a0ae862` 手动触发返回 HTTP 422，仓库注册的 runner 数为零。本地 CPU 工作流与断点续训的验证入口见[服务器交接](docs/SERVER_HANDOFF.md#r6-本地复现与接续)。
+- 私有 GitHub `main` 提供单次自托管 CPU 验收。配置与运行入口见[服务器交接](docs/SERVER_HANDOFF.md#cpu-对照与-github-验收)。
 
 ## 研究结果
 
@@ -249,4 +261,4 @@ uv run --frozen --offline python scripts/check_install.py --offline
 
 安装检查构建wheel，进入仓库之外的临时CPU环境安装，在无torch/transformers时执行27项语义检查并验证页面资源，退出后删除临时构建物，不创建永久副本。空缓存机器去掉`--offline`。历史完整模型复现仍需获取原始artifact或按冻结提交重跑，最小CPU验证不冒充模型复现。
 
-[CI配置](.github/workflows/ci.yml)执行同类CPU检查，仅手动触发自托管runner以保持外部费用为0。已发布main的手动触发返回HTTP 422，仓库注册runner数为0。本地修正已通过actionlint、CPU测试和独立wheel安装。动作配置依据[setup-uv官方文档](https://github.com/astral-sh/setup-uv)及[checkout官方文档](https://github.com/actions/checkout)。
+[CI 配置](.github/workflows/ci.yml)采用手动触发的自托管 CPU runner，运行单元测试、参考检查、CPU 证据重放及独立 wheel 安装。验收只需一个临时 runner。

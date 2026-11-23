@@ -1,27 +1,53 @@
 {
   "review_independence": "same-family",
   "acceptance_status": "provisional",
-  "reviewed_commit": "ff3f307",
-  "previous_sweep": "a0ae862:implement-stage/SILENT_ASSUMPTION_SWEEP.json",
-  "undeclared": [],
-  "stale_rows": [],
-  "semantic_undeclared": 0,
-  "verdict": "clean",
-  "code_findings": [],
+  "base_commit": "2eb36e6",
+  "reviewed_comparison_commit": "8e13eea",
+  "previous_sweep": "2eb36e6:implement-stage/SILENT_ASSUMPTION_SWEEP.json",
   "first_round": {
-    "verdict": "gaps",
-    "semantic_undeclared": 1,
-    "findings": [
-      "R6-02 token-only budget completion disclosure",
-      "R6-05 published CI attempt versus local verification",
-      "R6-08 archived validation metadata and read-only CLI alias",
-      "R6-09 resumed adapter must rejoin its original train and evaluation slots"
-    ]
+    "undeclared": [
+      {
+        "site": "src/tool_calling_lab/protocol.py:197; src/tool_calling_lab/sandbox.py:39",
+        "decision": "New calculator inputs and submit_answer values require Python int representation, rejecting integral JSON floats such as 17.0.",
+        "why_it_matters": "A plain answer containing 17.0 remains equivalent to 17 under A-019 and passes scoring; the structured-answer condition rejects it before scoring. C-003 does not declare this numeric-representation exception, so the format comparison also changes acceptance semantics.",
+        "class": "semantic"
+      },
+      {
+        "site": "scripts/run_cpu_interventions.py:108",
+        "decision": "verification_environment asserts the configured revision, float32 precision, CPU execution and repository server without verifying the selected endpoint.",
+        "why_it_matters": "--endpoint can target another server, and the repository server itself supports int8. Saved requests and responses establish replayable behavior, but these records alone cannot establish the fixed FP32 checkpoint asserted by C-002; that requires separately recorded execution evidence or an explicit operator-attestation assumption.",
+        "class": "semantic"
+      },
+      {
+        "site": "scripts/run_cpu_interventions.py:66; scripts/run_cpu_interventions.py:87",
+        "decision": "Offline verification trusts report headers and verifies only present cases and comparison entries, without requiring the complete intervention matrix or recomputing aggregate results.",
+        "why_it_matters": "A read-only probe showed verify('arithmetic') succeeds with zero cases for an empty comparisons object. checked_cases also accepted an existing four-case report after its summary was changed in memory to 104 successes and rate 8.0. Thus successful verification establishes case-level consistency for supplied evidence, not the complete 2×2 evaluation or accuracy of reported totals.",
+        "class": "semantic"
+      }
+    ],
+    "stale_rows": [
+      {
+        "id": "C-003",
+        "reason": "The fixed-scoring statement needs to distinguish unchanged numeric equality from the structured condition's stricter representation gate; no exception to A-019 is recorded."
+      }
+    ],
+    "semantic_undeclared": 3,
+    "verdict": "gaps"
   },
-  "resolved": [
-    "R6-02",
-    "R6-05",
-    "R6-08",
-    "R6-09"
-  ]
+  "second_round": {
+    "undeclared": [],
+    "stale_rows": [
+      {
+        "id": "C-005",
+        "reason": "The ledger points to this run's service-launch record in EXPERIMENT_LOG.md, but that record is not yet present. Explicitly identify the 8e13eea run as operator-witnessed: the pinned offline FP32 service launch was observed, while the frozen comparison code did not request model-info. Distinguish this from future service-reported model-info checks and from offline trajectory verification. This requires completing the provenance record, not rerunning the model."
+      }
+    ],
+    "semantic_undeclared": 0,
+    "verdict": "gaps"
+  },
+  "executor_resolution": {
+    "C-003": "The ledger states the stricter representation rule. Regression tests cover an integral float, a boolean, a number string and extra fields.",
+    "C-005": "The experiment log records the observed local service launch for the frozen run. Future comparisons query the service before inference.",
+    "C-006": "Replay requires the declared full matrix, compares saved tasks to frozen inputs, and rechecks scores and diagnostics."
+  }
 }

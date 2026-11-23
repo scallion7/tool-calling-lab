@@ -131,3 +131,7 @@ R6离线参考检查覆盖112条成功轨迹与592个应失败变体。正式协
 | F2 运算和输出 | `python -m pytest -q tests/test_comparison.py tests/test_sandbox.py` |
 | F3 数据与实测 | CPU 对照脚本、参考执行、全量离线重放 |
 | F4 CI | 私有仓库手动 `CPU validation` |
+
+F0 两侧参考执行各通过 4/4。F1 和 F2 的累计定向检查通过 38 项，训练依赖环境全量通过 487 项。独立 wheel 安装通过 27 项参考检查。F3 冻结的两套输入各有六题，全部通过参考执行。两份规范报告的 18 个双侧对照可重放，重放入口同时核对汇总。 [实验记录](../docs/EXPERIMENT_LOG.md#cpu-依赖工具与答案约束)
+
+F4 使用仓库级临时 runner 手动运行 `CPU validation`。远端作业可在私有主分支的 [Actions 记录](https://github.com/scallion7/tool-calling-lab/actions/workflows/ci.yml) 核对运行提交。独立假设审查记录于 [SILENT_ASSUMPTION_SWEEP.json](SILENT_ASSUMPTION_SWEEP.json)，同模型家族审查为 provisional。

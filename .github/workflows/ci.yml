@@ -12,6 +12,8 @@ jobs:
   cpu:
     runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ""
     steps:
       - name: Select isolated CPU environment
         run: echo "UV_PROJECT_ENVIRONMENT=$RUNNER_TEMP/tool-lab-ci-env" >> "$GITHUB_ENV"
@@ -29,5 +31,7 @@ jobs:
         run: uv run --no-sync pytest -q
       - name: Portable reference smoke
         run: uv run --no-sync tool-lab smoke
+      - name: Replay CPU comparison evidence
+        run: uv run --no-sync python scripts/run_cpu_interventions.py --verify
       - name: Build and validate isolated wheel install
         run: uv run --no-sync python scripts/check_install.py
