@@ -113,7 +113,7 @@ tool-lab serve-demo --comparison comparison.json
 - 当前采用自动数据校验。GPU 实验核验记录见[EXPERIMENT_AUDIT.json](EXPERIMENT_AUDIT.json)，R5和早期阶段的审计可按本地提交追溯。
 - R5实际运行 **48/48**：显式重试提示未满足预定收益判据。原始模型native两提示词的故障成功均0/24，正常成功从8/48降至5/48；完整结果与限制见下文。
 - 交互演示、独立安装、40题外部评分和现场模型入口均已验证。8项外部静态匹配为32–34/40；两个现场夹具分别展示真实失败与成功，不作为新的独立测试。
-- 私有 GitHub `main` 提供单次自托管 CPU 验收。配置与运行入口见[服务器交接](docs/SERVER_HANDOFF.md#cpu-对照与-github-验收)。
+- GitHub `main` 提供单次自托管 CPU 验收。配置与运行入口见[服务器交接](docs/SERVER_HANDOFF.md#cpu-对照与-github-验收)。
 
 ## 研究结果
 

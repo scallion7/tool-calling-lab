@@ -6,7 +6,7 @@ R5执行来源为`48f4623`，外部和现场演示为`6c34764`。R5的历史运�
 
 本项目采用本地与服务器各持有一份 Git 克隆、通过 GitHub 交换提交的方式。Git 同步已提交的文件；运行中的训练进程、环境和服务器硬件状态需要另外记录。
 
-私有仓库为 `scallion7/tool-calling-lab`。当前开发和远端 CPU 验收都使用 `main`。历史实验分支 `codex/baseline` 保留为既有记录。[GitHub 仓库](https://github.com/scallion7/tool-calling-lab)
+公开仓库为 `scallion7/tool-calling-lab`。当前开发和远端 CPU 验收都使用 `main`。历史实验分支 `codex/baseline` 保留为既有记录。[GitHub 仓库](https://github.com/scallion7/tool-calling-lab)
 
 ## 文件如何存放
 
@@ -24,35 +24,23 @@ GitHub 普通 Git 存储会阻止大于 100 MiB 的单文件；大产物适合�
 
 ## 仓库与分支
 
-仓库所有者为 `scallion7`，可见性为私有。首轮开发和实验使用 `codex/baseline`，后续使用 `main`。新克隆可用 `git log -1` 和 `git ls-remote origin refs/heads/main` 确认实际版本。
+仓库所有者为 `scallion7`。首轮开发和实验使用 `codex/baseline`，后续使用 `main`。新克隆可用 `git log -1` 和 `git ls-remote origin refs/heads/main` 确认实际版本。
 
 本地 Mac 项目目录为 `/Users/mxc/Documents/实习，简历，项目/tool-calling-lab`。它是独立仓库，其他项目不属于本次同步范围。服务器直接克隆远端，无需重新初始化仓库。
 
 ## 服务器首次接续
 
-私有仓库需要服务器自身具备 GitHub 访问权限。已配置 GitHub SSH 认证时，在服务器执行下列命令；目标目录若已存在，先检查其中内容和 Git remote，再决定复用或选择其他位置。
+公开仓库可通过 HTTPS 匿名克隆。目标目录若已存在，先检查其中内容和 Git remote，再决定复用或选择其他位置。
 
 ```bash
 mkdir -p ~/projects
 cd ~/projects
-git clone git@github.com:scallion7/tool-calling-lab.git
+git clone https://github.com/scallion7/tool-calling-lab.git
 cd tool-calling-lab
 git switch main
 ```
 
-如果服务器尚未配置 SSH，但已安装 GitHub CLI，可以通过 HTTPS 登录和克隆。两种克隆方式选择一种即可；登录时使用有仓库访问权限的账号，通过交互式浏览器认证，不把令牌写入 URL：
-
-```bash
-gh auth login --hostname github.com --git-protocol https --web
-gh auth setup-git --hostname github.com
-mkdir -p ~/projects
-cd ~/projects
-gh repo clone scallion7/tool-calling-lab
-cd tool-calling-lab
-git switch main
-```
-
-GitHub CLI 的浏览器认证流程见[官方登录说明](https://cli.github.com/manual/gh_auth_login)。服务器上没有 GitHub CLI 且没有 SSH 认证时，先依据实际系统配置其中一种方式，无需复制本机私钥。
+向远端推送时，使用具备写入权限的账号，通过 GitHub CLI 或 SSH 认证。[GitHub CLI 登录说明](https://cli.github.com/manual/gh_auth_login)
 
 克隆完成后，在服务器项目目录检查状态和资源：
 
@@ -94,7 +82,7 @@ git pull --ff-only
 
 ## 交给服务器端助手的接续文本
 
-> 这是一个面向大模型和 Agent 算法岗位的工具调用训练项目，私有远端为 scallion7/tool-calling-lab。先阅读 README.md、docs/PROJECT_PLAN.md 和 docs/EXPERIMENT_LOG.md，并核对当前文件与分支状态。服务器 GPU 用户报告为 3090，现场核验数量、显存、驱动和可用资源。初始交付只有规划文档，后续接续以仓库实际内容为准。先明确全项目 GPU 小时或费用上限，完成任务 schema、确定性沙箱、数据划分和评测器，再运行原始模型及随机选样 SFT 基线。首轮选样实验从同一个固定候选池取样，控制训练 token 预算，开发集用于改进，冻结测试集用于比较。所有实测结果记录版本、配置、随机种子、资源和原始产物索引。后续按用户在服务器会话中的授权提交代码、配置、规划更新和小型结果，保持仓库私有；权重、原始数据和运行日志保留在服务器并记录产物清单。
+> 这是一个面向大模型和 Agent 算法岗位的工具调用训练项目，远端为公开仓库 scallion7/tool-calling-lab。先阅读 README.md、docs/PROJECT_PLAN.md 和 docs/EXPERIMENT_LOG.md，并核对当前文件与分支状态。服务器 GPU 用户报告为 3090，现场核验数量、显存、驱动和可用资源。初始交付只有规划文档，后续接续以仓库实际内容为准。先明确全项目 GPU 小时或费用上限，完成任务 schema、确定性沙箱、数据划分和评测器，再运行原始模型及随机选样 SFT 基线。首轮选样实验从同一个固定候选池取样，控制训练 token 预算，开发集用于改进，冻结测试集用于比较。所有实测结果记录版本、配置、随机种子、资源和原始产物索引。后续按用户在服务器会话中的授权提交代码、配置、规划更新和小型结果。权重、原始数据和运行日志保留在服务器并记录产物清单。
 
 ## 当前服务器运行入口
 
@@ -390,4 +378,4 @@ R6 阶段，提交 `a0ae862` 的手动触发因作业环境无法解析 `runner.
 
 需要重新生成模型轨迹时，先以 `CUDA_VISIBLE_DEVICES='' .venv/bin/python scripts/serve_cpu_model.py --precision float32` 启动本机模型服务，再运行 `.venv/bin/python scripts/run_cpu_interventions.py`。两份规范报告内含各侧的请求摘要和实际轨迹。用 `.venv/bin/python scripts/capture_diagnosis_holdout.py` 可以在历史提交的临时检出上重现 JUnit，生成的失败体与冻结输入对应。
 
-远端工作流使用私有仓库级 Linux x64 CPU runner。注册时使用 `--ephemeral`，启动后执行 `gh workflow run ci.yml --ref main`。一个作业完成后，GitHub 自动注销 runner。工作流步骤在独立环境中运行，并回放已提交的 CPU 证据。[工作流配置](../.github/workflows/ci.yml) · [临时 runner 文档](https://docs.github.com/en/actions/reference/runners/self-hosted-runners#ephemeral-runners-for-autoscaling)
+远端工作流使用仓库级 Linux x64 CPU runner。注册时使用 `--ephemeral`，启动后执行 `gh workflow run ci.yml --ref main`。一个作业完成后，GitHub 自动注销 runner。工作流步骤在独立环境中运行，并回放已提交的 CPU 证据。[工作流配置](../.github/workflows/ci.yml) · [临时 runner 文档](https://docs.github.com/en/actions/reference/runners/self-hosted-runners#ephemeral-runners-for-autoscaling)
